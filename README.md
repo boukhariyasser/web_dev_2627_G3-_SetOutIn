@@ -38,4 +38,4 @@ This folder contains the team's initial project-ideation documents for Shifa. Th
 - [ ] All required files present and readable.
 - [ ] Changes committed and pushed to `web_dev_2627_G3_set-out-in`.
 
-**Status note:** This package is a prepared working draft. It does not claim that interviews, voting, or a GitHub upload have taken place.
+
