@@ -9,9 +9,9 @@
 
 ## Team members
 - Boukhari Yasser Abdallah
-- Alaa Belabbas
-- Israa Benabdelkrim
-- Chiraz Fateh Hadil
+- Belabbas Alaa
+- Benabdelkrim Israa
+- Fateh Chiraz Hadil
 - Benaziza Selma
 
 ## Project
@@ -27,5 +27,3 @@ Shifa is a healthcare services platform that helps patients discover healthcare 
 - `docs/scoring-matrix.md` — provisional example scores and a section for the team's actual evaluation.
 - `UPLOAD_TO_GITHUB.md` — manual upload instructions for GitHub's website.
 
-## Before submission
-The empathy-map and scoring/voting records contain blanks or provisional examples where the team must add real results. Do not invent interview findings or claim that the team voted if it has not happened. Review the documents together before submitting.
