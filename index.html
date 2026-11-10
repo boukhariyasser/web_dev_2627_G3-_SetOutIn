@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f9fc" />
+  <title>Shifaa — Lab 6 Workspace</title>
+  <style>
+    :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#111827;background:#f7f9fc;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:36px 20px;display:grid;place-items:center}.wrap{width:min(900px,100%)}.brand{width:140px;height:66px;object-fit:contain;margin:0 0 22px}.panel{background:#fff;border:1px solid #d5e0ed;border-radius:20px;padding:28px;box-shadow:0 8px 28px rgba(17,24,39,.07)}.eyebrow{margin:0 0 8px;color:#3e6678;font-size:10px;font-weight:700;letter-spacing:.1em}.title{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.04em}.intro{margin:0 0 24px;color:#64748b;font-size:14px;line-height:1.6}.group{margin-top:24px}.group-title{font-size:15px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.link{display:block;padding:17px;border:1px solid #d5e0ed;border-radius:12px;text-decoration:none;color:#111827;transition:background .15s,border-color .15s}.link:hover{background:#f4f8fd;border-color:#8ba5c1}.link strong{display:block;font-size:14px}.link span{display:block;margin-top:6px;color:#64748b;font-size:12px;line-height:1.5}.tag{display:inline-flex;margin-top:11px;padding:4px 7px;border-radius:5px;background:#e8f1ff;color:#3e6678;font-size:10px;font-weight:650}.note{margin:22px 0 0;padding-top:16px;border-top:1px solid #e1e8f0;color:#64748b;font-size:11px;line-height:1.6}@media(max-width:600px){body{padding:18px 12px}.panel{padding:20px;border-radius:16px}.title{font-size:24px}.grid{grid-template-columns:1fr}.brand{width:126px;height:auto}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="brand" src="assets/logo.svg" alt="Shifaa" width="140" height="66" />
+    <section class="panel">
+      <p class="eyebrow">WEB DEVELOPMENT · LAB 6 · 2026–2027</p>
+      <h1 class="title">Shifaa project workspace</h1>
+      <p class="intro">Choose a page and a lab stage. Week 7 shows the data-to-DOM work without events or createElement. The complete pages include the Week 8 interactions.</p>
+      <section class="group">
+        <h2 class="group-title">Complete interactive pages</h2>
+        <div class="grid">
+          <a class="link" href="doctor-patients/index.html"><strong>Doctor · Patients</strong><span>Patient directory with search, referral filters, sorting, pagination, profile preview and add-patient demo.</span><b class="tag">Week 7 + Week 8</b></a>
+          <a class="link" href="patient-my-health-file/index.html"><strong>Patient · My Health File</strong><span>Health overview, medical details, care timeline, documents, tab switching and dialogs.</span><b class="tag">Week 7 + Week 8</b></a>
+        </div>
+      </section>
+      <section class="group">
+        <h2 class="group-title">Week 7 demonstration · Tasks 1–3</h2>
+        <div class="grid">
+          <a class="link" href="week7/doctor-patients.html"><strong>Doctor · Patients</strong><span>Existing HTML rows filled from siteData using DOM selection, text, attributes, classes and computed values.</span><b class="tag">No events · No createElement</b></a>
+          <a class="link" href="week7/my-health-file.html"><strong>Patient · My Health File</strong><span>Patient profile, medical information, document slots and timeline placeholders filled from siteData.</span><b class="tag">No events · No createElement</b></a>
+        </div>
+      </section>
+      <p class="note">All records are fictional front-end demo data. The project runs locally without a framework or build step. Open README.md and LEARNING-GUIDE-AR.md for setup and Lab 6 explanations.</p>
+    </section>
+  </main>
+</body>
+</html>
