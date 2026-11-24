@@ -2097,3 +2097,58 @@ input:focus-visible {
   height: 100%;
   object-fit: contain;
 }
+
+/* ===== Unread notifications (uses the :root variables) ===== */
+
+/* Soft blue background and a bar on the left */
+.notification.is-unread { 
+  background: var(--color-blue-light);
+  box-shadow: none;
+  position: relative;
+}
+
+.notification.is-unread::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  width: 4px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-secondary);
+}
+
+.notification__content {
+  box-sizing: border-box;
+  padding-inline: var(--space-4);
+}
+/* Filled icon: dark circle, white symbol */
+.notification.is-unread .notification__icon {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+/* Bold title */
+.notification.is-unread .notification__title {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Dot after the title */
+.notification.is-unread .notification__title::after {
+  content: "";
+  display: inline-block;
+  width: var(--space-2);
+  height: var(--space-2);
+  margin-left: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+
+/* Read notifications: calmer, so unread ones stand out */
+.notification:not(.is-unread) .notification__title {
+  font-weight: var(--font-weight-medium);
+}
+.notification:not(.is-unread) .notification__description,
+.notification:not(.is-unread) .notification__time {
+  color: var(--color-text-muted);
+}
