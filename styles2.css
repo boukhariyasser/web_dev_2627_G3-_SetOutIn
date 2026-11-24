@@ -2791,3 +2791,7 @@ input:focus-visible {
   .page-encounter-details .details-layout .panel,
   .page-encounter-details .details-activity.panel { padding: var(--space-4); }
 }
+.form-message { margin: 0 0 16px; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; }
+.form-message--error   { background: #fef3f2; color: #b42318; border: 1px solid #fecdca; }
+.form-message--success { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+.document-unavailable td { opacity: 0.7; }
