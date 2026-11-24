@@ -2264,6 +2264,12 @@ input:focus-visible {
    To apply it to the whole portal, move these tokens into :root.
    Nothing on this page goes below 12px. */
 
+/* Reserve space for the vertical scrollbar so the layout keeps the same
+   width whether the list is long ("All") or short (a single filter). */
+html:has(.page-followups) {
+  scrollbar-gutter: stable;
+}
+
 .page-followups {
   --font-size-2xs: 12px;
   --font-size-xs: 13px;
