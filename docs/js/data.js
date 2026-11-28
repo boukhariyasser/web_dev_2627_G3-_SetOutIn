@@ -45,6 +45,19 @@ const siteData = {
     { id: 1, patientId: 2, date: "2026-10-22", title: "Referral sent",         text: "Your doctor sent a referral." },
     { id: 2, patientId: 2, date: "2026-10-24", title: "Awaiting response",     text: "The receiving doctor has been notified; a response is pending." },
     { id: 3, patientId: 2, date: "2026-11-02", title: "Consultation recorded", text: "Your visit was documented by Dr. Samir Bensaid." },
+        // Lina Haddad (3)
+    { id: 4, patientId: 3, date: "2026-10-18", title: "Referral sent",         text: "Your doctor sent a referral." },
+    { id: 5, patientId: 3, date: "2026-10-23", title: "Referral accepted",     text: "Dr. Nadia accepted your referral." },
+    { id: 6, patientId: 3, date: "2026-11-02", title: "Consultation recorded", text: "Your visit was documented by Dr. Samir Bensaid." },
+
+    // Yacine Karim (4)
+    { id: 7, patientId: 4, date: "2026-10-15", title: "Referral sent",         text: "Your doctor sent a referral." },
+    { id: 8, patientId: 4, date: "2026-10-24", title: "Referral in progress",  text: "Dr. Amine's clinic is handling your referral." },
+    { id: 9, patientId: 4, date: "2026-11-02", title: "Consultation recorded", text: "Your visit was documented by Dr. Samir Bensaid." },
+
+    // Meriem Ali (5)
+    { id: 10, patientId: 5, date: "2026-10-21", title: "Referral completed",   text: "Your referral was completed." },
+    { id: 11, patientId: 5, date: "2026-11-02", title: "Consultation recorded", text: "Your visit was documented by Dr. Samir Bensaid." },
   ],
 
   // audience: "doctor" | "patient"   icon: key used in notifications.js

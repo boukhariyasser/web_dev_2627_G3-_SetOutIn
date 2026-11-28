@@ -60,12 +60,15 @@ function visibleNotifications() {
 
 function render() {
   const items = visibleNotifications();
-
+  const empty = el("li", "notifications-empty", filter === "unread" ? "You are all caught up." : "No notifications.");
   if (items.length === 0) {
-    const empty = el("li", "notifications-empty", filter === "unread" ? "You are all caught up." : "No notifications.");
-    list.replaceChildren(empty);
+    let message = "No notifications.";
+    if (query) message = "No notification matches your search.";
+    else if (filter === "unread") message = "You are all caught up.";
+
+    list.replaceChildren(el("li", "notifications-empty", message));
     return;
-  }
+}
   list.replaceChildren(...items.map(createNotification));
 }
 

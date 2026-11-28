@@ -59,7 +59,7 @@ function renderLatestVisit() {
   visitDate.querySelector("strong").textContent = day;
   visitTime.dateTime = latest.time;
   visitTime.textContent = latest.time;
-  visitType.textContent = `${latest.type} consultation`;
+  visitType.textContent = latest.type;
   visitDoctor.textContent = `Recorded by ${latest.doctor}`;
 }
 
@@ -82,6 +82,10 @@ function renderTimeline() {
   const events = siteData.careEvents
     .filter((e) => e.patientId === patient.id)
     .sort((a, b) => a.date.localeCompare(b.date));
+  if (events.length === 0) {
+    timeline.replaceChildren(el("li", "patient-update-empty", "No care updates yet."));
+    return;
+  }
   timeline.replaceChildren(...events.map(createUpdate));
 }
 
