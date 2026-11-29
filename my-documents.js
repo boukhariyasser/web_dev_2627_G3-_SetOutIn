@@ -23,8 +23,8 @@
 
     const action = el("td");
     if (doc.available) {
-      const link = el("a", "documents-link", "View");
-      link.href = "#";
+      const link = el("button", "documents-link", "View");
+      link.type = "button";
       link.dataset.id = doc.id;
       action.append(link);
     } else {
@@ -69,7 +69,6 @@
   tbody.addEventListener("click", function (e) {
     const link = e.target.closest(".documents-link");
     if (!link) return;
-    e.preventDefault();
     const doc = siteData.documents.find(function (d) { return d.id === Number(link.dataset.id); });
     preview.textContent = "Opening preview of “" + doc.name + "” (prototype: no file attached).";
     preview.hidden = false;

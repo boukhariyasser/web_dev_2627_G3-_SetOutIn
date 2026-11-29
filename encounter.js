@@ -16,7 +16,9 @@
       o.value = p.id;
       patientSel.append(o);
     });
-    patientSel.value = siteData.currentPatientId;
+    const requestedPatient = new URLSearchParams(window.location.search).get("patient");
+    const patientExists = siteData.patients.some(function (patient) { return patient.id === requestedPatient; });
+    patientSel.value = patientExists ? requestedPatient : siteData.currentPatientId;
   }
   function fillTypes() {
     typeSel.textContent = "";
