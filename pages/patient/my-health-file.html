@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f7f9fc" />
   <title>Week 7 DOM — My Health File — Shifaa</title>
-  <link rel="stylesheet" href="../../patient-my-health-file/css/styles.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
   <script src="../../assets/js/data.js" defer></script>
   <script src="../../assets/js/auth.js" defer></script>
   <script src="../../patient-my-health-file/js/app.js" defer></script>
 </head>
-<body>
+<body class="app-patient-demo">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 8.8c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6zM14 3.5V8h4.5M9 12h6M9 16h6"/></symbol>
@@ -28,13 +28,13 @@
       <div class="workspace-label">PATIENT SPACE</div>
       <div class="sidebar-divider"></div>
       <nav class="primary-nav" aria-label="Main navigation">
-        <a class="nav-link" href="#overview" title="Overview" aria-label="Overview" data-demo-nav><svg class="nav-icon"><use href="#i-heart"/></svg><span>Overview</span></a>
-        <a class="nav-link active" href="../../index.html" title="Patients" aria-label="Patients"><svg class="nav-icon"><use href="#i-file"/></svg><span>Health File</span></a>
-        <a class="nav-link" href="#referrals" title="Referrals" aria-label="Referrals" data-demo-nav><svg class="nav-icon"><use href="#i-referral"/></svg><span>Referrals</span></a>
-        <a class="nav-link" href="#appointments" title="Appointments" aria-label="Appointments" data-demo-nav><svg class="nav-icon"><use href="#i-calendar"/></svg><span>Appointments</span></a>
-        <a class="nav-link" href="#notifications" title="Notifications" aria-label="Notifications" data-demo-nav><svg class="nav-icon"><use href="#i-bell"/></svg><span>Notifications</span></a>
+        <a class="nav-link" href="../../index.html" title="Overview" aria-label="Overview" data-demo-nav><svg class="nav-icon"><use href="#i-heart"/></svg><span>Overview</span></a>
+        <a class="nav-link active" href="my-health-file.html" title="Patients" aria-label="Patients"><svg class="nav-icon"><use href="#i-file"/></svg><span>Health File</span></a>
+        <a class="nav-link" title="Referrals" aria-label="Referrals" data-demo-nav aria-disabled="true"><svg class="nav-icon"><use href="#i-referral"/></svg><span>Referrals</span></a>
+        <a class="nav-link" title="Appointments" aria-label="Appointments" data-demo-nav aria-disabled="true"><svg class="nav-icon"><use href="#i-calendar"/></svg><span>Appointments</span></a>
+        <a class="nav-link" href="../../docs/notif.html" title="Notifications" aria-label="Notifications" data-demo-nav><svg class="nav-icon"><use href="#i-bell"/></svg><span>Notifications</span></a>
       </nav>
-      <div class="sidebar-bottom"><div class="sidebar-divider"></div><a class="nav-link profile-link" href="#profile" title="Profile and settings" aria-label="Profile and settings" data-demo-nav><svg class="nav-icon"><use href="#i-user"/></svg><span>Profile &amp; settings</span></a></div>
+      <div class="sidebar-bottom"><div class="sidebar-divider"></div><a class="nav-link profile-link" title="Profile and settings" aria-label="Profile and settings" data-demo-nav aria-disabled="true"><svg class="nav-icon"><use href="#i-user"/></svg><span>Profile &amp; settings</span></a></div>
       <div class="sidebar-foot">Your care, connected.</div>
     </aside>
     <div class="workspace">
