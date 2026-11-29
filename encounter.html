@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F9FC">
+  <title>SHIFAA | Record Encounter</title>
+  <link rel="stylesheet" href="styles2.css">
+</head>
+
+<body class="page-encounter page-readable">
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="logo" aria-label="Home">
+        <img src="logo.png" alt="Shifaa">
+      </a>
+
+      <p class="sidebar__caption">DOCTOR WORKSPACE</p>
+
+      <nav class="sidebar__nav" aria-label="Main navigation">
+        <ul class="sidebar__menu">
+          <li>
+            <a href="index.html" class="sidebar__link">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+              <span>Overview</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="sidebar__link">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"/>
+                <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19"/>
+                <path d="M16 5.5a3 3 0 0 1 0 5.5"/>
+                <path d="M18 14a5 5 0 0 1 2.5 4.5"/>
+              </svg>
+              <span>Patients</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="sidebar__link">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h5l3 10h8"/>
+                <path d="m16 13 4 4-4 4"/>
+                <path d="m8 4 2 3-3 3"/>
+              </svg>
+              <span>Referrals</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="sidebar__link sidebar__link--active"
+               aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M7 3v4M17 3v4M3 10h18"/>
+                <path d="m8 15 2 2 4-4"/>
+              </svg>
+              <span>Appointments</span>
+            </a>
+          </li>
+
+         
+
+          <li>
+            <a href="notif.html" class="sidebar__link">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+              </svg>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <footer class="sidebar__footer">
+        <a href="#" class="sidebar__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3"/>
+            <path d="M5 20v-2a7 7 0 0 1 14 0v2"/>
+          </svg>
+          <span>Profile &amp; settings</span>
+        </a>
+        <p class="sidebar__brand">SHIFAA · CARE COORDINATION</p>
+      </footer>
+    </aside>
+
+    <!-- Workspace -->
+    <div class="workspace">
+
+      <header class="topbar">
+        <h1 class="topbar__title">Record Encounter</h1>
+
+        <form class="search" role="search">
+          <label class="search__label" for="patient-search">
+            Search patients or referrals
+          </label>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+          <input id="patient-search" type="search"
+                 placeholder="Search patients or referrals">
+        </form>
+
+        <button class="account" type="button" aria-label="Doctor account">
+          <span>Dr. Samir Bensaid</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m7 10 5 5 5-5"/>
+          </svg>
+        </button>
+      </header>
+
+      <main class="main">
+
+        <section class="dashboard-intro" aria-labelledby="encounter-title">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="#">Appointments</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Record encounter</span>
+          </nav>
+          <h2 id="encounter-title">Record a clinical encounter</h2>
+          <p>Document a completed clinical interaction and keep it connected to the patient's health record.</p>
+        </section>
+
+        <div class="encounter-layout">
+
+          <!-- Form -->
+          <section class="panel encounter-form-panel" aria-labelledby="details-title">
+            <h2 id="details-title" class="encounter-panel__title">Encounter details</h2>
+
+            <form class="encounter-form" id="encounter-form">
+
+              <div class="field">
+                <label class="field__label" for="patient">Patient</label>
+                <div class="field__control field__control--select">
+                  <select id="patient" name="patient" required>
+                    <option value="Ahmed Benali" data-id="SH-00124" selected>Ahmed Benali · SH-00124</option>
+                    <option value="Lina Haddad" data-id="SH-00125">Lina Haddad · SH-00125</option>
+                    <option value="Yacine Karim" data-id="SH-00126">Yacine Karim · SH-00126</option>
+                    <option value="Meriem Ali" data-id="SH-00127">Meriem Ali · SH-00127</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="type">Encounter type</label>
+                <div class="field__control field__control--select">
+                  <select id="type" name="type" required>
+                    <option selected>Follow-up consultation</option>
+                    <option>Consultation</option>
+                    <option>Referral review</option>
+                    <option>Specialist assessment</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="date">Date of encounter</label>
+                  <div class="field__control field__control--icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="16" rx="2"/>
+                      <path d="M7 3v4M17 3v4M3 10h18"/>
+                    </svg>
+                    <input id="date" name="date" type="date" value="2026-11-02" required>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="time">Time of encounter</label>
+                  <div class="field__control field__control--icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M12 7v5l3 2"/>
+                    </svg>
+                    <input id="time" name="time" type="time" value="10:30" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="location">Clinic / location</label>
+                <div class="field__control">
+                  <input id="location" name="location" type="text" value="Shifaa partner clinic" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="referral">Related referral (optional)</label>
+                <div class="field__control field__control--select">
+                  <select id="referral" name="referral">
+                    <option selected>REF-00124 · Specialist assessment</option>
+                    <option>No related referral</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="summary">Clinical summary</label>
+                <div class="field__control field__control--textarea">
+                  <textarea id="summary" name="summary" rows="4"
+                            placeholder="Record the reason for the visit, assessment and relevant clinical observations."></textarea>
+                </div>
+              </div>
+
+              <div class="encounter-form__actions">
+                <a href="#" class="button button--secondary">Back to visits</a>
+                <button type="submit" class="button button--primary">Save encounter</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Side column -->
+          <aside class="encounter-side" aria-label="Encounter overview">
+
+            <section class="panel encounter-summary" aria-labelledby="summary-title">
+              <h2 id="summary-title" class="encounter-panel__title">Encounter summary</h2>
+
+              <div class="encounter-summary__when">
+                <div class="encounter-summary__date" aria-hidden="true">
+                  <span id="sum-month">NOV</span>
+                  <strong id="sum-day">02</strong>
+                </div>
+                <div>
+                  <strong class="encounter-summary__time" id="sum-time">10:30</strong>
+                  <p id="sum-type">Follow-up consultation</p>
+                </div>
+              </div>
+
+              <dl class="encounter-summary__list">
+                <div>
+                  <dt>PATIENT</dt>
+                  <dd id="sum-patient">Ahmed Benali</dd>
+                </div>
+                <div>
+                  <dt>LOCATION</dt>
+                  <dd id="sum-location">Shifaa partner clinic</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="encounter-note" aria-labelledby="note-title">
+              <h2 id="note-title">Before saving</h2>
+              <p>Confirm the correct patient, enter the actual visit date and clinical note, and link a related referral when relevant.</p>
+            </section>
+
+          </aside>
+        </div>
+
+        <p class="encounter-footnote">
+          A saved encounter appears in the patient's central health file and care timeline.
+        </p>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Keeps the summary card in sync with the form (prototype only).
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+
+      function sync() {
+        $('sum-patient').textContent = $('patient').value;
+        $('sum-type').textContent = $('type').value;
+        $('sum-time').textContent = $('time').value || '--:--';
+        $('sum-location').textContent = $('location').value || '—';
+
+        var d = $('date').value.split('-');
+        if (d.length === 3) {
+          $('sum-month').textContent = months[parseInt(d[1], 10) - 1];
+          $('sum-day').textContent = d[2];
+        }
+      }
+
+      ['patient', 'type', 'date', 'time', 'location'].forEach(function (id) {
+        $(id).addEventListener('input', sync);
+      });
+
+      $('encounter-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+      });
+
+      sync();
+    })();
+  </script>
+</body>
+</html>
