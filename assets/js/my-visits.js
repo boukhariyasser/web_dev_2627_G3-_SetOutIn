@@ -18,7 +18,9 @@
     when.append(el("span", "", parts), el("strong", "", enc.time));
 
     const details = el("div", "visits-item__details");
-    details.append(el("strong", "", enc.type), el("p", "", enc.location));
+    const encounterLink = el("a", "visits-item__link", enc.type);
+    encounterLink.href = "encounter-details.html?id=" + encodeURIComponent(enc.id);
+    details.append(encounterLink, el("p", "", enc.location));
     li.dataset.id = enc.id;
 
     li.append(when, details, statusBadge("Completed", isLatest ? "completed" : "muted"));
