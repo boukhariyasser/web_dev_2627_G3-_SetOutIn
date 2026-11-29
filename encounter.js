@@ -9,7 +9,7 @@
   const refSel = $("referral");
 
   /* ---------- Build the selects from the data (createElement) ---------- */
-  function fillPatients() {
+  function fillPatients() {//This function dynamically creates the options inside the patient dropdown
     patientSel.textContent = "";
     siteData.patients.forEach(function (p) {
       const o = el("option", "", p.name + " · " + p.id);
@@ -62,7 +62,7 @@
   form.querySelector(".encounter-form__actions").before(message);
 
   /* ---------- Rules ---------- */
-  function validate() {
+  function validate() { //Validating the form
     if (!patientSel.value) return "Choose a patient.";
     if (!$("date").value) return "Enter the date of the encounter.";
     if ($("date").value > todayISO()) return "The encounter date cannot be in the future.";

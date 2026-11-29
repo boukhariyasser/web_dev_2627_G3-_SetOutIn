@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#F7F9FC">
   <title>SHIFAA | Record Encounter</title>
   <link rel="stylesheet" href="styles2.css">
+   <script src="data.js" defer></script> 
+  <script src="utils.js" defer></script>
+  <script src="encounter.js" defer></script>
 </head>
 
 <body class="page-encounter page-readable">
@@ -265,35 +268,6 @@
     </div>
   </div>
 
-  <script>
-    // Keeps the summary card in sync with the form (prototype only).
-    (function () {
-      var $ = function (id) { return document.getElementById(id); };
-      var months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-
-      function sync() {
-        $('sum-patient').textContent = $('patient').value;
-        $('sum-type').textContent = $('type').value;
-        $('sum-time').textContent = $('time').value || '--:--';
-        $('sum-location').textContent = $('location').value || '—';
-
-        var d = $('date').value.split('-');
-        if (d.length === 3) {
-          $('sum-month').textContent = months[parseInt(d[1], 10) - 1];
-          $('sum-day').textContent = d[2];
-        }
-      }
-
-      ['patient', 'type', 'date', 'time', 'location'].forEach(function (id) {
-        $(id).addEventListener('input', sync);
-      });
-
-      $('encounter-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-      });
-
-      sync();
-    })();
-  </script>
+  
 </body>
 </html>
