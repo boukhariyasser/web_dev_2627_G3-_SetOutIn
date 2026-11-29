@@ -23,3 +23,7 @@ function simulateLogin(username, password) {
     accountId: account.id
   };
 }
+
+
+function clearShifaaSession(){localStorage.removeItem("shifaaSession");}
+document.addEventListener("click",function(event){const signOut=event.target.closest("[data-shifaa-logout]");if(signOut){clearShifaaSession();}});
