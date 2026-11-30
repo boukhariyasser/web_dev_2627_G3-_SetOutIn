@@ -90,3 +90,120 @@ body[data-shifaa-role] aside.sidebar.shifaa-sidebar .sidebar-bottom {
     align-items: center !important;
   }
 }
+
+
+/* Final responsive contract for the shared workspace navigation.
+   Desktop: vertical sidebar. Mobile: horizontal, scrollable navigation. */
+@media (max-width: 820px) {
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar {
+    position: sticky !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 10px 14px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--shifaa-line) !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .brand {
+    flex: 0 0 auto;
+    width: 130px;
+    height: 48px;
+    margin: 0 12px 0 0 !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .workspace-label {
+    margin: 0 auto 0 0 !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar > .sidebar-divider {
+    display: none !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .primary-nav {
+    order: 5;
+    display: flex !important;
+    flex: 1 0 100%;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    padding: 8px 0 2px !important;
+    scrollbar-width: thin;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .primary-nav .nav-link {
+    flex: 0 0 auto;
+    width: auto !important;
+    min-width: max-content !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    font-size: 13px;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .sidebar-bottom {
+    display: flex !important;
+    flex: 0 0 auto;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: auto !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .sidebar-bottom .sidebar-divider,
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .sidebar-foot {
+    display: none !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .sidebar-bottom .nav-link {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .shifaa-logout {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  body[data-shifaa-role] .workspace {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+}
+@media (max-width: 520px) {
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .brand {
+    width: 106px;
+    height: 44px;
+    margin-right: 7px !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .brand img {
+    max-width: 100px !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .workspace-label {
+    font-size: 9px;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .sidebar-bottom .profile-link span,
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .shifaa-logout span {
+    display: inline !important;
+    font-size: 12px !important;
+  }
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .sidebar-bottom .profile-link,
+  body[data-shifaa-role] aside.sidebar.shifaa-sidebar .shifaa-logout {
+    padding: 8px !important;
+  }
+  body[data-shifaa-role] .topbar {
+    min-height: 60px;
+    padding: 12px 16px;
+  }
+  body[data-shifaa-role] .topbar-title,
+  body[data-shifaa-role] .topbar__title {
+    font-size: 17px;
+  }
+  body[data-shifaa-role] .main-content,
+  body[data-shifaa-role] .main,
+  body[data-shifaa-role] .main.patient-main {
+    padding: 18px 14px !important;
+  }
+}
