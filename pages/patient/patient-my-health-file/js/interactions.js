@@ -260,5 +260,36 @@ document.querySelector("#accountButton").addEventListener("click", function () {
     if (event.target === dialog) closeHealthDialog(dialog);
   });
 });
+function renderPatientFollowups() {
+  const list = document.querySelector("[data-patient-followups]");
+  const patientId = siteData.patientProfile.id;
+  const tasks = siteData.followUpTasks
+    .filter(function (task) { return task.patientId === patientId; })
+    .sort(function (a, b) { return (a.date + "T" + a.time).localeCompare(b.date + "T" + b.time); });
+  list.replaceChildren();
+  if (!tasks.length) {
+    const empty = document.createElement("li");
+    empty.className = "patient-followup-empty";
+    empty.textContent = "Your care team has not added any follow-up tasks.";
+    list.append(empty);
+    return;
+  }
+  tasks.forEach(function (task) {
+    const item = document.createElement("li");
+    item.className = "patient-followup-item";
+    const copy = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = task.reason;
+    const when = document.createElement("p");
+    when.textContent = task.date + " · " + task.time;
+    const status = document.createElement("span");
+    status.className = "patient-followup-status";
+    status.textContent = task.status.charAt(0).toUpperCase() + task.status.slice(1);
+    copy.append(title, when);
+    item.append(copy, status);
+    list.append(item);
+  });
+}
 buildDynamicPatientLists();
+renderPatientFollowups();
 activateTab("overview");
