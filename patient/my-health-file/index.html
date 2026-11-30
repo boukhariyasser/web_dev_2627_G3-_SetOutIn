@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2e6973">
+  <meta name="description" content="Review health information shared by your care team.">
+  <title>My Health File | Shifaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../shared/css/variables.css">
+  <link rel="stylesheet" href="../../../../shared/css/base.css">
+  <link rel="stylesheet" href="../../../../shared/css/typography.css">
+  <link rel="stylesheet" href="../../../../shared/css/layout.css">
+  <link rel="stylesheet" href="../../../../shared/css/components.css">
+  <link rel="stylesheet" href="../../../../shared/css/navigation.css">
+  <link rel="stylesheet" href="../../../../shared/css/shifaa.css">
+  <link rel="stylesheet" href="../../../../shared/css/responsive.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@1.62.0/dist/umd/lucide.js" defer></script>
+  <script src="../../../../shared/js/data.js" defer></script>
+  <script src="../../../../shared/js/storage.js" defer></script>
+  <script src="../../../../shared/js/utils.js" defer></script>
+  <script src="../../../../shared/js/notifications.js" defer></script>
+  <script src="../../../../shared/js/auth.js" defer></script>
+  <script src="../../../../shared/js/navigation.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="page-patient-health-file" data-page="patient-health-file" data-default-route="patient-health-file" data-role="patient" data-login-href="../../../israa/login/index.html" data-doctor-home="../../../selma/doctor/overview/index.html" data-patient-home="../../../selma/patient/my-care-overview/index.html">
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Patient navigation">
+    <a class="brand" href="../../../../index.html"><img class="brand-logo" src="../../../../shared/assets/logo/shifaa.webp" alt="Shifaa"></a>
+    <p class="workspace-label">PATIENT WORKSPACE</p>
+    <nav class="nav-list" aria-label="Primary"><a class="nav-link" href="../../../selma/patient/my-care-overview/index.html" data-role-link="true" data-page-link="patient-care"><span class="nav-icon" aria-hidden="true"><i data-lucide="house"></i></span><span>My Care</span></a>
+<a class="nav-link active" href="index.html" data-role-link="true" data-page-link="patient-health-file" aria-current="page"><span class="nav-icon" aria-hidden="true"><i data-lucide="folder-heart"></i></span><span>My Health File</span></a>
+<a class="nav-link" href="../../../chiraz/patient/my-visits/index.html" data-role-link="true" data-page-link="patient-visits"><span class="nav-icon" aria-hidden="true"><i data-lucide="clipboard-list"></i></span><span>My Visits</span></a>
+<a class="nav-link" href="../../../alaa/patient/referrals/index.html" data-role-link="true" data-page-link="patient-referrals"><span class="nav-icon" aria-hidden="true"><i data-lucide="arrow-left-right"></i></span><span>My Referrals</span></a>
+<a class="nav-link" href="../../../chiraz/patient/my-documents/index.html" data-role-link="true" data-page-link="patient-documents"><span class="nav-icon" aria-hidden="true"><i data-lucide="files"></i></span><span>My Documents</span></a>
+<a class="nav-link" href="../../../selma/patient/notifications/index.html" data-role-link="true" data-page-link="patient-notifications"><span class="nav-icon" aria-hidden="true"><i data-lucide="bell"></i></span><span>Notifications</span></a></nav>
+    <div class="nav-spacer"></div>
+    <div class="sidebar-bottom">
+<a class="nav-link" href="../../../alaa/patient/profile-settings/index.html" data-role-link="true" data-page-link="patient-settings"><span class="nav-icon" aria-hidden="true"><i data-lucide="settings-2"></i></span><span>Profile &amp; settings</span></a><div class="sidebar-foot">
+<i data-lucide="shield-check" aria-hidden="true"></i><span>PRIVATE CARE SPACE</span>
+</div>
+<button class="btn btn-quiet logout-button" type="button" data-shifaa-logout>Sign out</button>
+</div>
+  </aside>
+  <button class="mobile-overlay" type="button" aria-label="Close navigation" data-mobile-overlay></button>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" type="button" aria-label="Open navigation" data-mobile-menu><i data-lucide="menu"></i></button>
+      <p class="topbar-title">My Health File</p>
+      
+      <a class="topbar-notification" href="../../../selma/patient/notifications/index.html" aria-label="Notifications"><i data-lucide="bell"></i></a>
+      <a class="user-menu" href="../../../alaa/patient/profile-settings/index.html"><span class="avatar" data-user-initials>U</span><span class="user-name" data-user-name>Patient</span></a>
+      <span class="preview-badge" data-preview-badge hidden>Preview mode</span>
+    </header>
+    <div class="page">
+      <header class="page-heading"><div>
+<p class="eyebrow">PATIENT WORKSPACE</p>
+<h1>My Health File</h1>
+<p class="page-description">Review health information shared by your care team.</p>
+</div></header>
+      <section class="health-file-intro"><div class="health-file-mark"><i data-lucide="folder-heart"></i></div>
+<div>
+<strong>Your central health record</strong><p>Review information shared with your patient account. Sections remain empty until your care team adds records.</p>
+</div>
+<span class="privacy-chip">Private</span></section>
+<section class="health-file-grid" aria-label="Health record categories"><article class="card health-file-card"><span class="health-file-card-icon medical"><i data-lucide="heart-pulse"></i></span><h2>Medical information</h2>
+<p>Conditions, allergies, medications, and relevant history.</p>
+<div class="medical-summary" data-medical-summary><p>No medical information has been added.</p></div></article><article class="card health-file-card"><span class="health-file-card-icon visits"><i data-lucide="clipboard-list"></i></span><h2>Clinical visits</h2>
+<p>Completed encounters documented by your care team.</p>
+<p><strong data-health-count="encounters">0</strong> documented visits</p></article><article class="card health-file-card"><span class="health-file-card-icon timeline"><i data-lucide="activity"></i></span><h2>Care timeline</h2>
+<p>Recent encounters and referral updates.</p>
+<ul class="record-list" data-health-timeline><li>No events recorded.</li></ul></article><article class="card health-file-card"><span class="health-file-card-icon documents"><i data-lucide="files"></i></span><h2>Medical documents</h2>
+<p>Reports and files shared with your account.</p>
+<p><strong data-health-count="documents">0</strong> documents</p></article></section>
+<p class="patient-security-note">Only information associated with your patient account appears in this health file.</p>
+    </div>
+  </main>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

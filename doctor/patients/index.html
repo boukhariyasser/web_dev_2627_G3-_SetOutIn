@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2e6973">
+  <meta name="description" content="Access patient accounts and their central health files.">
+  <title>Patients | Shifaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../shared/css/variables.css">
+  <link rel="stylesheet" href="../../../../shared/css/base.css">
+  <link rel="stylesheet" href="../../../../shared/css/typography.css">
+  <link rel="stylesheet" href="../../../../shared/css/layout.css">
+  <link rel="stylesheet" href="../../../../shared/css/components.css">
+  <link rel="stylesheet" href="../../../../shared/css/navigation.css">
+  <link rel="stylesheet" href="../../../../shared/css/shifaa.css">
+  <link rel="stylesheet" href="../../../../shared/css/responsive.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@1.62.0/dist/umd/lucide.js" defer></script>
+  <script src="../../../../shared/js/data.js" defer></script>
+  <script src="../../../../shared/js/storage.js" defer></script>
+  <script src="../../../../shared/js/utils.js" defer></script>
+  <script src="../../../../shared/js/notifications.js" defer></script>
+  <script src="../../../../shared/js/auth.js" defer></script>
+  <script src="../../../../shared/js/navigation.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="page-doctor-patients" data-page="doctor-patients" data-default-route="doctor-patients" data-role="doctor" data-login-href="../../../israa/login/index.html" data-doctor-home="../../../selma/doctor/overview/index.html" data-patient-home="../../../selma/patient/my-care-overview/index.html">
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Doctor navigation">
+    <a class="brand" href="../../../../index.html"><img class="brand-logo" src="../../../../shared/assets/logo/shifaa.webp" alt="Shifaa"></a>
+    <p class="workspace-label">DOCTOR WORKSPACE</p>
+    <nav class="nav-list" aria-label="Primary"><a class="nav-link" href="../../../selma/doctor/overview/index.html" data-role-link="true" data-page-link="doctor-overview"><span class="nav-icon" aria-hidden="true"><i data-lucide="layout-dashboard"></i></span><span>Overview</span></a>
+<a class="nav-link active" href="index.html" data-role-link="true" data-page-link="doctor-patients" aria-current="page"><span class="nav-icon" aria-hidden="true"><i data-lucide="users-round"></i></span><span>Patients</span></a>
+<a class="nav-link" href="../../../alaa/doctor/referrals/index.html" data-role-link="true" data-page-link="doctor-referrals"><span class="nav-icon" aria-hidden="true"><i data-lucide="arrow-left-right"></i></span><span>Referrals</span></a>
+<a class="nav-link" href="../../../chiraz/doctor/clinical-encounters/index.html" data-role-link="true" data-page-link="doctor-visits"><span class="nav-icon" aria-hidden="true"><i data-lucide="clipboard-list"></i></span><span>Clinical encounters</span></a>
+<a class="nav-link" href="../../../israa/doctor/follow-up-tasks/index.html" data-role-link="true" data-page-link="doctor-followups"><span class="nav-icon" aria-hidden="true"><i data-lucide="list-checks"></i></span><span>Follow-up tasks</span></a>
+<a class="nav-link" href="../../../selma/doctor/notifications/index.html" data-role-link="true" data-page-link="doctor-notifications"><span class="nav-icon" aria-hidden="true"><i data-lucide="bell"></i></span><span>Notifications</span></a></nav>
+    <div class="nav-spacer"></div>
+    <div class="sidebar-bottom">
+<a class="nav-link" href="../../../alaa/doctor/profile-settings/index.html" data-role-link="true" data-page-link="doctor-settings"><span class="nav-icon" aria-hidden="true"><i data-lucide="settings-2"></i></span><span>Profile &amp; settings</span></a><div class="sidebar-foot">
+<i data-lucide="shield-check" aria-hidden="true"></i><span>PRIVATE CARE SPACE</span>
+</div>
+<button class="btn btn-quiet logout-button" type="button" data-shifaa-logout>Sign out</button>
+</div>
+  </aside>
+  <button class="mobile-overlay" type="button" aria-label="Close navigation" data-mobile-overlay></button>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" type="button" aria-label="Open navigation" data-mobile-menu><i data-lucide="menu"></i></button>
+      <p class="topbar-title">Patients</p>
+      <label class="topbar-search"><span class="visually-hidden">Search patients</span><input id="patient-search" type="search" placeholder="Search patients" autocomplete="off"></label>
+      <a class="topbar-notification" href="../../../selma/doctor/notifications/index.html" aria-label="Notifications"><i data-lucide="bell"></i></a>
+      <a class="user-menu" href="../../../alaa/doctor/profile-settings/index.html"><span class="avatar" data-user-initials>U</span><span class="user-name" data-user-name>Doctor</span></a>
+      <span class="preview-badge" data-preview-badge hidden>Preview mode</span>
+    </header>
+    <div class="page">
+      <header class="page-heading"><div>
+<p class="eyebrow">DOCTOR WORKSPACE</p>
+<h1>Patients</h1>
+<p class="page-description">Access patient accounts and their central health files.</p>
+</div></header>
+      <details class="card card-pad form-card"><summary class="card-title">Add a patient</summary><p class="card-subtitle">Create a local preview record. Do not use real patient data in preview mode.</p>
+<form id="patient-form" class="form-grid">
+<div class="field">
+<label for="patient-id">Identification number</label><input id="patient-id" name="id" required maxlength="40">
+</div>
+<div class="field">
+<label for="patient-name">Full name</label><input id="patient-name" name="name" autocomplete="name" required maxlength="120">
+</div>
+<div class="field">
+<label for="patient-dob">Date of birth</label><input id="patient-dob" name="dob" type="date">
+</div>
+<div class="field">
+<label for="patient-phone">Phone number</label><input id="patient-phone" name="phone" type="tel" autocomplete="tel">
+</div>
+<div class="field">
+<label for="patient-email">Email address</label><input id="patient-email" name="email" type="email" autocomplete="email">
+</div>
+<div class="field">
+<label for="patient-sex">Sex</label><select id="patient-sex" name="sex"><option value="">Select</option>
+<option>Female</option>
+<option>Male</option>
+<option>Prefer not to say</option></select>
+</div>
+<div class="field full">
+<label for="patient-address">Address</label><input id="patient-address" name="address" autocomplete="street-address">
+</div>
+<div class="form-actions full">
+<button class="btn btn-primary" type="submit">Add patient</button><p class="form-message" role="status" data-patient-message></p>
+</div>
+</form></details>
+<section class="card"><header class="panel-heading"><div>
+<h2 class="card-title">Patients</h2>
+<p class="card-subtitle">Patient accounts and their central health files.</p>
+</div></header><div class="table-wrap"><table class="data-table">
+<thead><tr>
+<th>Patient</th>
+<th>Identification</th>
+<th>Contact</th>
+<th>Last updated</th>
+</tr></thead>
+<tbody data-patient-rows><tr><td class="table-empty" colspan="4">No patient records have been added.</td></tr></tbody>
+</table></div></section>
+    </div>
+  </main>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
