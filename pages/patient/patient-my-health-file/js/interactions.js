@@ -254,12 +254,6 @@ document.querySelector("#accountButton").addEventListener("click", function () {
   showHealthToast("Signed in as " + patientProfile.name + " · Patient space demo.");
 });
 
-document.querySelectorAll("[data-demo-nav]").forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
-    showHealthToast(link.textContent.trim() + " is outside the two-page Lab 6 demo.");
-  });
-});
 
 [healthDetailDialog, documentDialog, helpDialog].forEach(function (dialog) {
   dialog.addEventListener("click", function (event) {
