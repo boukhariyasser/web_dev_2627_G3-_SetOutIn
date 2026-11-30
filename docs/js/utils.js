@@ -1,7 +1,7 @@
 "use strict";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
+const MONTHS_SHORT = MONTHS;
 // Referral status -> label + CSS class (the CSS decides the look)
 const STATUS = {
   waiting:   { label: "Awaiting response", className: "status--waiting" },
@@ -33,8 +33,93 @@ function formatShortDate(iso) {
   return `${day} ${month}`;
 }
 
+/* Encounter helpers */
+
+// Date utilities
+function pad(n, size) {
+    return String(n).padStart(size || 2, "0");
+}
+
+function parseDate(iso) {
+    const p = iso.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+}
+
+function todayISO() {
+    const t = new Date();
+    return t.getFullYear() + "-" +
+        pad(t.getMonth() + 1) + "-" +
+        pad(t.getDate());
+}
+
+// Patient lookup
+function findPatient(id) {
+    return siteData.patients.find(function (p) {
+        return p.id === id;
+    });
+}
+
+// Encounter storage
+const SAVED_KEY = "shifaaSavedEncounters";
+
+function getSavedEncounters() {
+    try {
+        return JSON.parse(localStorage.getItem(SAVED_KEY)) || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function getAllEncounters() {
+    return siteData.encounters.concat(getSavedEncounters());
+}
+
+function nextEncounterId() {
+    const max = getAllEncounters().reduce(function (m, e) {
+        return Math.max(m, parseInt(e.id.replace("ENC-", ""), 10));
+    }, 0);
+
+    return "ENC-" + pad(max + 1, 5);
+}
+
+function saveEncounter(enc) {
+    try {
+        const saved = getSavedEncounters();
+        saved.push(enc);
+        localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+// Message display
+function showMessage(box, text, kind) {
+    box.className = "form-message form-message--" + kind;
+    box.textContent = text;
+    box.hidden = false;
+}
+
 // Show the logged-in user's name in the top bar
 function showUserName(user) {
   const label = document.querySelector(".account span");
   if (label && user) label.textContent = user.name;
+}
+
+function findReferral(id) {
+    return siteData.referrals.find(function (r) {
+        return r.code === id || r.id === id;
+    });
+}
+
+function sortedEncounters() {
+    return getAllEncounters().sort(function (a, b) {
+        return (b.date + b.time).localeCompare(a.date + a.time);
+    });
+}
+
+function findEncounter(id) {
+    return getAllEncounters().find(function (e) {
+        return e.id === id;
+    });
 }

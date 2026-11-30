@@ -26,19 +26,33 @@
       typeSel.append(o);
     });
   }
-  function fillReferrals() {        // only the referrals of the chosen patient
+ 
+function fillReferrals() {
     refSel.textContent = "";
+
     siteData.referrals
-      .filter(function (r) { return r.patientId === patientSel.value; })
-      .forEach(function (r) {
-        const o = el("option", "", r.id + " · " + r.label);
-        o.value = r.id;
-        refSel.append(o);
-      });
+        .filter(function (r) {
+            const account = siteData.accounts.find(function (a) {
+                return a.id === r.patientId;
+            });
+
+            return account && account.patientCode === patientSel.value;
+        })
+        .forEach(function (r) {
+            const o = el(
+                "option",
+                "",
+                (r.code || "REF-" + pad(r.id, 5)) + " · " + r.label
+            );
+
+            o.value = r.code || String(r.id);
+            refSel.append(o);
+        });
+
     const none = el("option", "", "No related referral");
     none.value = "";
     refSel.append(none);
-  }
+}
 
   /* ---------- Summary card ---------- */
   function sync() {
