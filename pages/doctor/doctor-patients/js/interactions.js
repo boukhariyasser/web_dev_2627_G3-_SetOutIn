@@ -224,6 +224,7 @@ function openPatientProfile(patientId) {
   document.querySelector("#profilePatientName").textContent = patient.name;
   document.querySelector("#profilePatientActivity").textContent =
     patient.lastActivity + ". Latest encounter: " + (patient.latestEncounter || "Not scheduled") + ".";
+  document.querySelector("#recordPatientEncounter").href = "../encounter.html?patient=" + encodeURIComponent(patient.id);
   openDialog(profileDialog);
 }
 searchInput.addEventListener("input", function () {
