@@ -43,13 +43,13 @@
       item.icon + '</svg><span>' + item.label + '</span></a>';
   }).join("");
   var profilePath = role === "patient" ? "pages/patient/profile.html" : "pages/doctor/profile.html";
-  var accountLink = document.querySelector(".account-switch, #accountSwitch, .account-name");
+  var accountLink = document.querySelector(".account-switch, #accountSwitch, .account-name, .account-button, button.account");
   if (accountLink) {
     accountLink.textContent = (session.name || (role === "patient" ? "Patient" : "Doctor")) + "  ▾";
-    accountLink.setAttribute("href", rootTarget(profilePath));
+    if (accountLink.tagName === "A") accountLink.setAttribute("href", rootTarget(profilePath));
     accountLink.removeAttribute("data-switch");
   }
-  var profileAccount = document.querySelector(".account");
+  var profileAccount = document.querySelector("a.account");
   if (profileAccount) profileAccount.setAttribute("href", rootTarget(profilePath));
   sidebar.className = "sidebar shifaa-sidebar";
   sidebar.setAttribute("aria-label", role === "patient" ? "Patient workspace navigation" : "Doctor workspace navigation");
