@@ -51,6 +51,16 @@
   }
   var profileAccount = document.querySelector("a.account");
   if (profileAccount) profileAccount.setAttribute("href", rootTarget(profilePath));
+  if (role === "patient" && typeof getCurrentPatientProfile === "function") {
+    var patientProfile = getCurrentPatientProfile();
+    var profileForm = document.getElementById("patientProfileForm");
+    if (patientProfile && profileForm) {
+      var profileInputs = profileForm.querySelectorAll("input");
+      if (profileInputs[0]) profileInputs[0].value = patientProfile.name;
+      if (profileInputs[1]) profileInputs[1].value = patientProfile.email || "";
+      if (profileInputs[4]) profileInputs[4].value = patientProfile.id;
+    }
+  }
   sidebar.className = "sidebar shifaa-sidebar";
   sidebar.setAttribute("aria-label", role === "patient" ? "Patient workspace navigation" : "Doctor workspace navigation");
   sidebar.innerHTML = '<div class="brand"><a href="' + rootTarget(logoTarget) + '" aria-label="Shifaa workspace"><img src="' +
