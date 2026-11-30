@@ -42,7 +42,7 @@
         <div class="topbar-title" id="topbarTitle">Referrals</div>
         <div class="topbar-tools patient-tools" id="topbarTools">
           <button class="help-button" id="helpButton" aria-label="Help"><svg><use href="#i-help"></use></svg></button>
-          <a class="account-name account-switch" id="accountSwitch" href="doctor-referrals.html" data-switch="doctor">Ahmed Benali&nbsp; ▾</a>
+          <a class="account-name account-switch" id="accountSwitch" href="doctor-referrals.html" data-switch="doctor">&nbsp; ▾</a>
         </div>
       </header>
 
@@ -55,7 +55,7 @@
           <div class="patient-toolbar panel">
             <label class="patient-search"><input id="patientSearch" type="search" placeholder="Search by referral ID, doctor, or reason" /></label>
             <div class="segmented-filter" id="patientFilters" role="group" aria-label="Filter referrals"><button class="selected" data-filter="All">All</button><button data-filter="Awaiting response">Awaiting</button><button data-filter="In progress">In progress</button><button data-filter="Completed">Completed</button></div>
-            <span class="referral-count" id="patientCount">3 referrals</span>
+            <span class="referral-count" id="patientCount">0 referrals</span>
           </div>
           <div class="panel patient-history-panel">
             <div class="panel-heading">
@@ -63,17 +63,7 @@
               <p>Your referrals, ordered by the latest activity.</p>
             </div>
             <div class="patient-table-head"><span>Referral</span><span>Sent by</span><span>Reason</span><span>Date</span><span>Status</span><span></span></div>
-            <div id="patientReferralRows">
-              <div class="patient-row" data-status="Awaiting response" data-search="REF-00124 Ahmed Benali SH-00124 Dr. Samir Bensaid Specialist assessment 22 Oct 2026">
-                <div class="referral-id"><strong>REF-00124</strong><small>Ahmed Benali&nbsp; · &nbsp;SH-00124</small></div><span class="sent-by">Dr. Samir Bensaid</span><span>Specialist assessment</span><span class="date-cell">22 Oct 2026</span><span><i class="patient-status blue">Awaiting response</i></span><button class="details-action" data-ref="REF-00124">View details <svg><use href="#i-arrow" /></svg></button>
-              </div>
-              <div class="patient-row" data-status="In progress" data-search="REF-00119 Ahmed Benali SH-00124 Dr. Nadia Saidi Clinical review 18 Oct 2026">
-                <div class="referral-id"><strong>REF-00119</strong><small>Ahmed Benali&nbsp; · &nbsp;SH-00124</small></div><span class="sent-by">Dr. Nadia Saidi</span><span>Clinical review</span><span class="date-cell">18 Oct 2026</span><span><i class="patient-status blue">In progress</i></span><button class="details-action" data-ref="REF-00119">View details <svg><use href="#i-arrow" /></svg></button>
-              </div>
-              <div class="patient-row" data-status="Completed" data-search="REF-00107 Ahmed Benali SH-00124 Dr. Samir Bensaid Follow-up review 05 Oct 2026">
-                <div class="referral-id"><strong>REF-00107</strong><small>Ahmed Benali&nbsp; · &nbsp;SH-00124</small></div><span class="sent-by">Dr. Samir Bensaid</span><span>Follow-up review</span><span class="date-cell">05 Oct 2026</span><span><i class="patient-status green">Completed</i></span><button class="details-action" data-ref="REF-00107">View details <svg><use href="#i-arrow" /></svg></button>
-              </div>
-              </div>
+            <div id="patientReferralRows"></div>
           </div>
         </section>
       </main>
@@ -83,10 +73,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog class="detail-dialog" id="detailDialog">
     <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
-    <p class="dialog-eyebrow" id="dialogRef">REF-00124</p>
+    <p class="dialog-eyebrow" id="dialogRef"></p>
     <h2 id="dialogTitle">Referral details</h2>
-    <p class="dialog-copy" id="dialogDescription">Referral information.</p>
-    <div class="dialog-meta"><span>Sending doctor</span><strong id="dialogSender">Dr. Samir Bensaid</strong><span>Receiving doctor</span><strong id="dialogReceiver">Dr. Nadia Saidi</strong><span>Status</span><strong id="dialogStatus">Awaiting response</strong></div>
+    <p class="dialog-copy" id="dialogDescription"></p>
+    <div class="dialog-meta"><span>Sending doctor</span><strong id="dialogSender">—</strong><span>Receiving doctor</span><strong id="dialogReceiver">—</strong><span>Status</span><strong id="dialogStatus">—</strong></div>
     <button class="button button-primary dialog-done" id="dialogDone">Done</button>
   </dialog>
   <script src="js/app.js"></script>

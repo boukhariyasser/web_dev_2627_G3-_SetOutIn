@@ -42,7 +42,7 @@
         <div class="topbar-title" id="topbarTitle">Profile &amp; Settings</div>
         <div class="topbar-tools" id="topbarTools">
           <label class="global-search"><svg><use href="#i-search"></use></svg><input id="globalSearch" type="search" placeholder="Search patients or referrals" aria-label="Search patients or referrals"></label>
-          <a class="account-name account-switch" id="accountSwitch" href="patient-referrals.html" data-switch="patient">Dr. Samir Bensaid&nbsp; ▾</a>
+          <a class="account-name account-switch" id="accountSwitch" href="patient-referrals.html" data-switch="patient">&nbsp; ▾</a>
         </div>
       </header>
 
@@ -55,11 +55,11 @@
           <div class="settings-layout doctor-settings-layout">
             <form class="panel settings-card professional-card" id="doctorProfileForm">
               <h2>Professional information</h2>
-              <label class="settings-field"><span>Full name</span><input value="Dr. Samir Bensaid" /></label>
-              <label class="settings-field"><span>Professional email</span><input type="email" value="doctor@example.com" /></label>
-              <label class="settings-field"><span>Specialty</span><input value="General practitioner" /></label>
-              <label class="settings-field"><span>Clinic / organization</span><input value="Shifaa partner clinic" /></label>
-              <label class="settings-field"><span>Contact number</span><input value="+213 XXX XXX XXX" /></label>
+              <label class="settings-field"><span>Full name</span><input id="docFullName" required /></label>
+              <label class="settings-field"><span>Professional email</span><input id="docEmail" type="email" /></label>
+              <label class="settings-field"><span>Specialty</span><input id="docSpecialty" /></label>
+              <label class="settings-field"><span>Clinic / organization</span><input id="docClinic" /></label>
+              <label class="settings-field"><span>Contact number</span><input id="docPhone" /></label>
               <button type="submit" class="button button-primary save-settings">Save changes</button>
             </form>
             <aside class="panel security-card doctor-security-card">

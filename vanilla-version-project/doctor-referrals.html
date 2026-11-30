@@ -42,7 +42,7 @@
         <div class="topbar-title" id="topbarTitle">Referrals</div>
         <div class="topbar-tools" id="topbarTools">
           <label class="global-search"><svg><use href="#i-search"></use></svg><input id="globalSearch" type="search" placeholder="Search patients or referrals" aria-label="Search patients or referrals"></label>
-          <a class="account-name account-switch" id="accountSwitch" href="patient-referrals.html" data-switch="patient">Dr. Samir Bensaid&nbsp; ▾</a>
+          <a class="account-name account-switch" id="accountSwitch" href="patient-referrals.html" data-switch="patient">&nbsp; ▾</a>
         </div>
       </header>
 
@@ -69,34 +69,18 @@
             <a class="button button-primary create-button" href="create-referral.html"><svg class="button-icon"><use href="#i-plus" /></svg>Create referral</a>
           </div>
           <div class="status-counts" aria-label="Referral status counts">
-            <button class="count-chip blue" data-status="Awaiting response"><span>Awaiting response</span><b>1</b></button>
-            <button class="count-chip green" data-status="Accepted"><span>Accepted</span><b>1</b></button>
-            <button class="count-chip blue" data-status="In progress"><span>In progress</span><b>1</b></button>
-            <button class="count-chip green" data-status="Completed"><span>Completed</span><b>1</b></button>
-            <button class="count-chip plain" data-status="Unable to complete"><span>Unable to complete</span><b>1</b></button>
+            <button class="count-chip blue" data-status="Awaiting response"><span>Awaiting response</span><b>0</b></button>
+            <button class="count-chip green" data-status="Accepted"><span>Accepted</span><b>0</b></button>
+            <button class="count-chip blue" data-status="In progress"><span>In progress</span><b>0</b></button>
+            <button class="count-chip green" data-status="Completed"><span>Completed</span><b>0</b></button>
+            <button class="count-chip plain" data-status="Unable to complete"><span>Unable to complete</span><b>0</b></button>
           </div>
           <div class="panel doctor-table-panel">
             <div class="doctor-table-head table-grid">
               <span>Patient / Referral</span><span>Receiving doctor</span><span>Sent</span><span>Status</span><span>Action</span>
             </div>
-            <div id="doctorReferralRows" class="doctor-rows">
-              <div class="doctor-row table-grid" data-status="Awaiting response" data-search="Ahmed Benali REF-00124 Dr. Nadia">
-                <strong>Ahmed Benali · REF-00124</strong><span>Dr. Nadia</span><span>22 Oct</span><span><i class="status-pill blue"><b></b>Awaiting response</i></span><button class="table-action" data-ref="REF-00124">Open <svg><use href="#i-arrow" /></svg></button>
-              </div>
-              <div class="doctor-row table-grid" data-status="Accepted" data-search="Lina Haddad REF-00125 Dr. Nadia">
-                <strong>Lina Haddad · REF-00125</strong><span>Dr. Nadia</span><span>23 Oct</span><span><i class="status-pill green"><b></b>Accepted</i></span><button class="table-action" data-ref="REF-00125">Open <svg><use href="#i-arrow" /></svg></button>
-              </div>
-              <div class="doctor-row table-grid" data-status="In progress" data-search="Yacine Karim REF-00126 Dr. Amine">
-                <strong>Yacine Karim · REF-00126</strong><span>Dr. Amine</span><span>24 Oct</span><span><i class="status-pill blue"><b></b>In progress</i></span><button class="table-action" data-ref="REF-00126">Open <svg><use href="#i-arrow" /></svg></button>
-              </div>
-              <div class="doctor-row table-grid" data-status="Completed" data-search="Meriem Ali REF-00127 Dr. Samir">
-                <strong>Meriem Ali · REF-00127</strong><span>Dr. Samir</span><span>25 Oct</span><span><i class="status-pill green"><b></b>Completed</i></span><button class="table-action" data-ref="REF-00127">Open <svg><use href="#i-arrow" /></svg></button>
-              </div>
-              <div class="doctor-row table-grid" data-status="Unable to complete" data-search="Sara Mansouri REF-00128 Dr. Nadia">
-                <strong>Sara Mansouri · REF-00128</strong><span>Dr. Nadia</span><span>26 Oct</span><span><i class="status-pill neutral"><b></b>Unable to complete</i></span><button class="table-action" data-ref="REF-00128">Open <svg><use href="#i-arrow" /></svg></button>
-              </div>
-              </div>
-            <div class="table-pagination"><span id="doctorShowing">Showing 5 referrals</span>
+            <div id="doctorReferralRows" class="doctor-rows"></div>
+            <div class="table-pagination"><span id="doctorShowing">Showing 0 referrals</span>
               <div class="pagination-controls"><button aria-label="Previous page">‹</button><button class="current-page">1</button><button aria-label="Next page">›</button></div>
             </div>
           </div>
@@ -109,10 +93,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog class="detail-dialog" id="detailDialog">
     <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
-    <p class="dialog-eyebrow" id="dialogRef">REF-00124</p>
+    <p class="dialog-eyebrow" id="dialogRef"></p>
     <h2 id="dialogTitle">Referral details</h2>
-    <p class="dialog-copy" id="dialogDescription">Referral information.</p>
-    <div class="dialog-meta"><span>Sending doctor</span><strong id="dialogSender">Dr. Samir Bensaid</strong><span>Receiving doctor</span><strong id="dialogReceiver">Dr. Nadia Saidi</strong><span>Status</span><strong id="dialogStatus">Awaiting response</strong></div>
+    <p class="dialog-copy" id="dialogDescription"></p>
+    <div class="dialog-meta"><span>Sending doctor</span><strong id="dialogSender">—</strong><span>Receiving doctor</span><strong id="dialogReceiver">—</strong><span>Status</span><strong id="dialogStatus">—</strong></div>
     <button class="button button-primary dialog-done" id="dialogDone">Done</button>
   </dialog>
   <script src="js/app.js"></script>

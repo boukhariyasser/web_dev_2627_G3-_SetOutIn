@@ -42,7 +42,7 @@
         <div class="topbar-title" id="topbarTitle">Profile &amp; Settings</div>
         <div class="topbar-tools patient-tools" id="topbarTools">
           <button class="help-button" id="helpButton" aria-label="Help"><svg><use href="#i-help"></use></svg></button>
-          <a class="account-name account-switch" id="accountSwitch" href="doctor-referrals.html" data-switch="doctor">Ahmed Benali&nbsp; ▾</a>
+          <a class="account-name account-switch" id="accountSwitch" href="doctor-referrals.html" data-switch="doctor">&nbsp; ▾</a>
         </div>
       </header>
 
@@ -55,11 +55,11 @@
           <div class="settings-layout patient-settings-layout">
             <form class="panel settings-card personal-card" id="patientProfileForm">
               <h2>Personal information</h2>
-              <label class="settings-field"><span>Full name</span><input value="Ahmed Benali" /></label>
-              <label class="settings-field"><span>Email address (optional)</span><input type="email" value="patient@example.com" /></label>
-              <label class="settings-field"><span>Phone number</span><input value="+213 XXX XXX XXX" /></label>
-              <label class="settings-field"><span>Date of birth</span><input value="12 May 1998" /></label>
-              <label class="settings-field readonly-field"><span>SHIFAA Patient ID (sign-in ID)</span><input value="SH-00124" readonly /></label>
+              <label class="settings-field"><span>Full name</span><input id="patFullName" required /></label>
+              <label class="settings-field"><span>Email address (optional)</span><input id="patEmail" type="email" /></label>
+              <label class="settings-field"><span>Phone number</span><input id="patPhone" /></label>
+              <label class="settings-field"><span>Date of birth</span><input id="patDob" /></label>
+              <label class="settings-field readonly-field"><span>SHIFAA Patient ID (sign-in ID)</span><input id="patId" readonly /></label>
               <p class="field-footnote">This internal SHIFAA account ID is used to sign in. It is not a national identity number.</p>
               <button type="submit" class="button button-primary save-settings">Save changes</button>
             </form>
@@ -67,9 +67,9 @@
               <section class="panel notification-card">
                 <h2>Notification preferences</h2>
                 <p>Choose which care updates you receive.</p>
-                <label class="preference-row"><span>Visit summaries</span><input type="checkbox" checked /><i class="switch"></i></label>
-                <label class="preference-row"><span>Referral updates</span><input type="checkbox" checked /><i class="switch"></i></label>
-                <label class="preference-row"><span>Document availability</span><input type="checkbox" checked /><i class="switch"></i></label>
+                <label class="preference-row"><span>Visit summaries</span><input type="checkbox" data-pref="visitSummaries" /><i class="switch"></i></label>
+                <label class="preference-row"><span>Referral updates</span><input type="checkbox" data-pref="referralUpdates" /><i class="switch"></i></label>
+                <label class="preference-row"><span>Document availability</span><input type="checkbox" data-pref="documentAvailability" /><i class="switch"></i></label>
               </section>
               <section class="panel security-card patient-security-card">
                 <h2>Account security</h2>

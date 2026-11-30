@@ -11,3 +11,7 @@ a.nav-link.active { color: var(--teal); }
 .brand a { display: block; }
 a.button-primary { color: #fff; }
 a.button-secondary { color: var(--text); }
+.patient-status.neutral {
+  color: #64748b;
+  background: var(--neutral-bg);
+}

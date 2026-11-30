@@ -42,7 +42,7 @@
         <div class="topbar-title" id="topbarTitle">Create Referral</div>
         <div class="topbar-tools" id="topbarTools">
           <label class="global-search"><svg><use href="#i-search"></use></svg><input id="globalSearch" type="search" placeholder="Search patients or referrals" aria-label="Search patients or referrals"></label>
-          <a class="account-name account-switch" id="accountSwitch" href="patient-referrals.html" data-switch="patient">Dr. Samir Bensaid&nbsp; ▾</a>
+          <a class="account-name account-switch" id="accountSwitch" href="patient-referrals.html" data-switch="patient">&nbsp; ▾</a>
         </div>
       </header>
 
@@ -57,18 +57,10 @@
               <h2>Referral details</h2>
               <label class="form-field"><span>Patient</span><select required id="refPatient">
                   <option value="">Select a patient</option>
-                  <option>Ahmed Benali · SH-00124</option>
-                  <option>Lina Haddad · SH-00125</option>
-                  <option>Yacine Karim · SH-00126</option>
-                  <option>Meriem Ali · SH-00127</option>
                 </select></label>
               <label class="form-field"><span>Receiving doctor</span>
                 <div class="field-with-icon"><svg class="field-icon"><use href="#i-search" /></svg><input required id="receivingDoctor" list="doctorOptions" placeholder="Search doctor by name or specialty" /></div>
-                <datalist id="doctorOptions">
-                  <option value="Dr. Nadia Saidi — Cardiology"></option>
-                  <option value="Dr. Amine Khelifi — Neurology"></option>
-                  <option value="Dr. Samir Bensaid — General practice"></option>
-                </datalist>
+                <datalist id="doctorOptions"></datalist>
               </label>
               <label class="form-field"><span>Reason for referral</span><input required id="refReason" placeholder="e.g. Specialist assessment or further investigation" /></label>
               <label class="form-field"><span>Clinical notes</span><textarea id="clinicalNotes" placeholder="Provide the relevant context and information for the receiving doctor."></textarea></label>
