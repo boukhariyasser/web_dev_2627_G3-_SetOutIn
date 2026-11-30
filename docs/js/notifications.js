@@ -15,6 +15,19 @@ if (user && user.role === audience) showUserName(user);
 
 let filter = "all"; // "all" | "unread"
 let query = "";
+const EVENT_KEY = "shifaaNotifications";
+function getEventNotifications() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(EVENT_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) { return []; }
+}
+function saveEventNotifications(items) {
+  try { localStorage.setItem(EVENT_KEY, JSON.stringify(items)); } catch (error) {}
+}
+function allNotifications() {
+  return siteData.notifications.concat(getEventNotifications());
+}
 
 // Static, trusted SVG shapes (not user data), so innerHTML is safe here.
 const ICONS = {
@@ -50,12 +63,12 @@ function createNotification(n) {
 
 function visibleNotifications() {
   const q = query.toLowerCase();
-  return siteData.notifications.filter(
-    (n) =>
-      n.audience === audience &&
-      (filter === "all" || !n.read) &&
-      (!q || n.title.toLowerCase().includes(q) || n.text.toLowerCase().includes(q))
-  );
+  return allNotifications().filter((n) =>
+    n.audience === audience &&
+    (audience !== "patient" || !n.patientName || !user || n.patientName === user.name) &&
+    (filter === "all" || !n.read) &&
+    (!q || n.title.toLowerCase().includes(q) || n.text.toLowerCase().includes(q))
+  ).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 }
 
 function render() {
@@ -88,8 +101,13 @@ filterButtons[1].addEventListener("click", () => setFilter("unread"));
 
 markReadButton.addEventListener("click", () => {
   siteData.notifications.forEach((n) => {
-    if (n.audience === audience) n.read = true; // 1. change the data
+    if (n.audience === audience) n.read = true;
   });
+  const events = getEventNotifications();
+  events.forEach((n) => {
+    if (n.audience === audience && (audience !== "patient" || !n.patientName || !user || n.patientName === user.name)) n.read = true;
+  });
+  saveEventNotifications(events);
   render();                                      // 2. show it again
 });
 
@@ -97,9 +115,15 @@ markReadButton.addEventListener("click", () => {
 list.addEventListener("click", (e) => {
   const li = e.target.closest(".notification");
   if (!li) return;
-  const n = findById(siteData.notifications, Number(li.dataset.id)); // dataset gives strings
+  const n = allNotifications().find((item) => String(item.id) === String(li.dataset.id));
   if (n && !n.read) {
     n.read = true;
+    if (n.eventNotification) {
+      const events = getEventNotifications();
+      const saved = events.find((item) => String(item.id) === String(n.id));
+      if (saved) saved.read = true;
+      saveEventNotifications(events);
+    }
     render();
   }
 });
