@@ -412,11 +412,11 @@ document.querySelector("main").appendChild(newParagraph);
 
 في Shifaa أنشأنا صفوف المرضى بهذه الطريقة في:
 
-`pages/doctor/doctor-patients/js/interactions.js`
+`pages/doctor/pages/doctor/doctor-patients/js/interactions.js`
 
 كما أنشأنا صفوف الوثائق وأحداث الـ Timeline في:
 
-`pages/patient/patient-my-health-file/js/interactions.js`
+`pages/patient/pages/patient/patient-my-health-file/js/interactions.js`
 
 الدالتان `replaceChildren()` و`appendChild()` تسمحان بإعادة بناء القائمة حسب البيانات الحالية.
 
@@ -424,7 +424,7 @@ document.querySelector("main").appendChild(newParagraph);
 
 افتح:
 
-`doctor-patients/js/interactions.js`
+`pages/doctor/doctor-patients/js/interactions.js`
 
 ### البحث
 
@@ -471,7 +471,7 @@ const results = siteData.patients.filter(function (patient) {
 
 افتح:
 
-`patient-my-health-file/js/interactions.js`
+`pages/patient/patient-my-health-file/js/interactions.js`
 
 ### التبويبات Tabs
 
