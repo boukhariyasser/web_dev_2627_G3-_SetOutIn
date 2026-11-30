@@ -18,6 +18,10 @@ function saveSession(account) {
 
 function getCurrentUser() {
   try {
+    const session = JSON.parse(localStorage.getItem("shifaaSession") || "null");
+    if (session && Number.isInteger(Number(session.accountId))) {
+      return findById(siteData.accounts, Number(session.accountId)) || null;
+    }
     const id = Number(sessionStorage.getItem("shifaaUserId"));
     return findById(siteData.accounts, id) || null;
   } catch (err) {
