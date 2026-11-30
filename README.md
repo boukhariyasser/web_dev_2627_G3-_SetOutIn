@@ -7,9 +7,10 @@
 **Team name:** Set-Out-In  
 **Repository:** [web_dev_2627_G3-_SetOutIn](https://github.com/boukhariyasser/web_dev_2627_G3-_SetOutIn)
 
+
 ## Team members
 - Boukhari Yasser Abdallah
-- Belabbas Alaa
+- BELABBAS Alaa
 - Benabdelkrim Israa
 - Fateh Chiraz Hadil
 - Benaziza Selma
