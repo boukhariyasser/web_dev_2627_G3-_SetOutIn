@@ -338,12 +338,6 @@ document.querySelector("#accountButton").addEventListener("click", function () {
   showToast("Signed in as Dr. Samir Bensaid · Doctor workspace demo.");
 });
 
-document.querySelectorAll("[data-demo-nav]").forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
-    showToast(link.textContent.trim() + " is outside the two-page Lab 6 demo.");
-  });
-});
 
 buildInitialDirectoryWithCreateElement();
 renderDirectory();
