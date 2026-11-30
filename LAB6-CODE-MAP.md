@@ -17,7 +17,7 @@ The former Week 7 screens duplicated these workspaces and had placeholder naviga
 |---|---|---|
 | `assets/js/data/data.js` | Task 2 | `siteData` with `accounts`, `patients`, `patientProfile`, `healthInformation`, `documents`, `followUpTasks`, `timelineEvents` |
 | `assets/js/shared/auth.js` | Task 3 login preparation and Week 8 simulation | `findAccount()`, `simulateLogin()` |
-| `assets/images/logo/mainlogo.png` | Supplied project logo | Original uploaded Shifaa SVG |
+| `assets/images/logo/mainlogo.png` | Supplied project logo | Official Shifaa mainlogo.png image |
 
 ## Week 7 — Tasks 1–3
 
