@@ -146,7 +146,11 @@ const siteData = {
     }
   ],
 
-  followUpTasks: [],
+  followUpTasks: [
+    { id: 1, patientId: "SH-00124", date: "2026-12-05", time: "09:30", reason: "Medication review", status: "pending" },
+    { id: 2, patientId: "SH-00125", date: "2026-12-08", time: "11:00", reason: "Chronic care follow-up", status: "confirmed" },
+    { id: 3, patientId: "SH-00126", date: "2026-11-25", time: "14:15", reason: "Post-encounter monitoring", status: "completed" }
+  ],
 
   timelineEvents: [
     {
