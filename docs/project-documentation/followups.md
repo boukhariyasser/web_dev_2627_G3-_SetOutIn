@@ -1,10 +1,17 @@
-## siteData keys (js/data.js)
-**accounts** (array): `id` number, `name` string, `address` string, `email` string, `username` string, `password` string (simulation only).
-**followups** (array): `id` number (unique), `patientNo` number (shown as #0001), `name` string, `date` string "YYYY-MM-DD", `time` string "HH:MM", `reason` string, `status` string: "pending" | "confirmed" | "completed".
+# Doctor follow-up workflow
 
-## Rules of followups.html
-- Search (page or header bar) filters by patient, reason or patient number; a message shows when nothing matches.
-- Status chips filter the list; summary cards always show totals computed from the data.
-- "Mark as ..." in the details dialog changes the status and re-renders.
-- New follow-up: all fields required; two follow-ups cannot share the same date and time (error shown in the dialog).
-- Same patient name reuses the same patient number.
+The existing follow-up feature is integrated into the Doctor workspace at `pages/doctor/follow-ups.html`. Its behavior is in `assets/js/pages/doctor/followups.js`, and it reads the shared records in `assets/js/data/data.js`.
+
+## Shared data
+
+`siteData.followUpTasks` stores `id`, `patientId`, `date` (YYYY-MM-DD), `time` (HH:MM), `reason`, and `status` (`pending`, `confirmed`, or `completed`). Patient names and identifiers come from `siteData.patients`; the follow-up feature does not maintain a separate patient list.
+
+## Existing interactions
+
+- Search filters follow-ups by patient, reason, or patient ID.
+- Status chips filter the list; summary cards show totals.
+- The details dialog can change status.
+- The form requires a patient, date, time, and reason, and rejects an occupied time slot.
+- Changes are stored in browser local storage so the Patient Health File can display the same follow-up tasks.
+
+This remains a static front-end demonstration. It has no backend or server-side persistence.
