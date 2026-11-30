@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f7f9fc" />
   <title>Shifaa — Create Referral</title>
-  <link rel="stylesheet" href="../../assets/css/pages/referral-workspace.css" />
-  <link rel="stylesheet" href="../../assets/css/main.css" />
+  
+  
+  
+<link rel="stylesheet" href="../../assets/css/pages/referral-workspace.css" />
   <link rel="stylesheet" href="../../assets/css/pages/referral-pages.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/navigation.css">
 </head>
-<body data-page="create-referral" data-role="doctor">
+<body data-page="create-referral" data-role="doctor" data-shifaa-role="doctor">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1" /><rect x="14.5" y="3.5" width="6" height="6" rx="1" /><rect x="3.5" y="14.5" width="6" height="6" rx="1" /><rect x="14.5" y="14.5" width="6" height="6" rx="1" /></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 20v-1.4A5.5 5.5 0 0 1 9 13.1h.2a5.5 5.5 0 0 1 5.5 5.5V20M16 4.9a3.2 3.2 0 0 1 0 6.2M17 14a4.8 4.8 0 0 1 3.5 4.6V20" /></symbol>
@@ -26,17 +30,7 @@
   </svg>
 
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand"><a href="referrals.html"><img src="../../assets/images/logo/mainlogo.png" alt="Shifaa" /></a></div>
-      <div class="workspace-label" id="workspaceLabel">DOCTOR WORKSPACE</div>
-      <div class="sidebar-divider"></div>
-      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a class="nav-link" href="doctor-patients/index.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Overview</span></a><a class="nav-link" href="doctor-patients/index.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-users"></use></svg><span>Patients</span></a><a class="nav-link active" href="referrals.html" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="#i-referral"></use></svg><span>Referrals</span></a><a class="nav-link" href="encounter.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Record encounter</span></a><a class="nav-link" href="follow-ups.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Follow-ups</span></a><a class="nav-link" href="../../docs/notif.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>Notifications</span></a></nav>
-      <div class="sidebar-bottom">
-        <div class="sidebar-divider"></div>
-        <a class="nav-link profile-link" href="profile.html" id="profileNavLink"><svg class="nav-icon"><use href="#i-user" /></svg><span>Profile &amp; settings</span></a>
-      </div>
-      <div class="sidebar-foot" id="sidebarFoot">SHIFAA • CARE COORDINATION</div>
-    <a class="nav-link sidebar__link" href="../auth/login.html" data-shifaa-logout>Log out</a></aside>
+    <aside class="sidebar shifaa-sidebar" data-shifaa-sidebar></aside>
 
     <div class="workspace">
       <header class="topbar">
@@ -96,5 +90,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../../assets/js/pages/referrals.js"></script>
-<script src="../../assets/js/shared/auth.js" defer></script></body>
+<script src="../../assets/js/shared/auth.js" defer></script><script src="../../assets/js/shared/navigation.js" defer></script>
+</body>
 </html>

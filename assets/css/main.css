@@ -36,3 +36,15 @@ input,select,textarea{color:var(--shifaa-ink);background:#fff}
 .patient-followup-status{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:#e9f4f7;color:var(--shifaa-blue);font-size:12px;font-weight:700}
 .patient-followup-empty{padding:16px;color:var(--shifaa-muted);text-align:center}
 @media(max-width:520px){.patient-followup-item{align-items:flex-start;flex-direction:column}}
+
+
+/* Shared Shifaa workspace tokens and component defaults. */
+:root{--shifaa-sidebar-width:236px;--color-primary:var(--shifaa-blue);--color-primary-hover:var(--shifaa-blue-deep);--color-secondary:var(--shifaa-blue-deep);--color-accent:var(--shifaa-teal);--color-bg:var(--shifaa-page);--color-surface:#fff;--color-border:var(--shifaa-line);--color-text:var(--shifaa-ink);--color-text-muted:var(--shifaa-muted);--canvas:var(--shifaa-page);--border:var(--shifaa-line);--text:var(--shifaa-ink);--secondary:var(--shifaa-muted);--teal:var(--shifaa-blue)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--shifaa-ink);background:var(--shifaa-page)}
+h1,h2,h3,h4,.page-heading,.topbar-title,.topbar__title{color:var(--shifaa-ink)}
+.panel,.card,.dashboard-card,.encounter-panel,.referrals-panel{border-color:var(--shifaa-line);border-radius:var(--shifaa-radius);box-shadow:var(--shifaa-shadow)}
+button,.button,.btn,input,select,textarea{font:inherit}
+button:focus-visible,.button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(28,159,162,.35);outline-offset:2px}
+.button-primary,.btn-primary,.shifaa-button.primary{background:var(--shifaa-blue);border-color:var(--shifaa-blue);color:#fff}
+.button-primary:hover,.btn-primary:hover,.shifaa-button.primary:hover{background:var(--shifaa-blue-deep);border-color:var(--shifaa-blue-deep)}
+input,select,textarea{border-color:var(--shifaa-line);border-radius:10px}

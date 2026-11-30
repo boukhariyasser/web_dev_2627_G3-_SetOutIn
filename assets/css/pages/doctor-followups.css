@@ -2351,3 +2351,39 @@ html:has(.page-followups) {
   .page-followups .button { width: 100%; }
   .page-followups .followups-toolbar__filters { flex-wrap: wrap; }
 }
+
+
+/* Unified Shifaa role palette: shared by every workspace stylesheet. */
+:root {
+  --shifaa-blue: #155d91;
+  --shifaa-blue-deep: #10466f;
+  --shifaa-teal: #1c9fa2;
+  --shifaa-ink: #173548;
+  --shifaa-muted: #617784;
+  --shifaa-page: #f3f8fa;
+  --shifaa-surface: #ffffff;
+  --shifaa-line: #dce7eb;
+  --shifaa-radius: 14px;
+  --shifaa-shadow: 0 8px 26px rgba(20, 55, 75, .08);
+  --color-primary: var(--shifaa-blue);
+  --color-primary-hover: var(--shifaa-blue-deep);
+  --color-secondary: var(--shifaa-blue-deep);
+  --color-secondary-hover: #0c3959;
+  --color-accent: var(--shifaa-teal);
+  --color-accent-light: #e8f7f6;
+  --color-bg: var(--shifaa-page);
+  --color-surface: var(--shifaa-surface);
+  --color-border: var(--shifaa-line);
+  --color-text: var(--shifaa-ink);
+  --color-text-muted: var(--shifaa-muted);
+  --color-text-light: #8296a0;
+  --canvas: var(--shifaa-page);
+  --white: var(--shifaa-surface);
+  --border: var(--shifaa-line);
+  --text: var(--shifaa-ink);
+  --secondary: var(--shifaa-muted);
+  --teal: var(--shifaa-blue);
+  --teal-dark: var(--shifaa-blue-deep);
+  --ice: #eaf3f8;
+  --radius: var(--shifaa-radius);
+}
