@@ -1,39 +1,39 @@
 # Shifaa — Lab 6 code map
 
-This package keeps Week 7 and Week 8 in separate JavaScript files. The source code contains no explanatory comments; this file documents where each requirement is implemented.
+The integrated Shifaa workspaces retain separate data-rendering (`app.js`) and interaction (`interactions.js`) scripts by role. This map points to their current locations.
 
 ## Pages
 
-| Page | Full version | Week 7-only version |
+| Workflow | Integrated Shifaa page | Rendering and interaction scripts |
 |---|---|---|
-| Doctor → Patients | `doctor-patients/index.html` | `week7/doctor-patients.html` |
-| Patient → My Health File | `patient-my-health-file/index.html` | `week7/my-health-file.html` |
+| Doctor → Patients | `pages/doctor/doctor-patients/index.html` | `pages/doctor/doctor-patients/js/app.js`, `pages/doctor/doctor-patients/js/interactions.js` |
+| Patient → My Health File | `pages/patient/patient-my-health-file/index.html` | `pages/patient/patient-my-health-file/js/app.js`, `pages/patient/patient-my-health-file/js/interactions.js` |
 
-The Week 7-only pages load `data.js`, `auth.js` and the matching `app.js`. They do not load `interactions.js`, so no event listener or `createElement()` code is run on those pages.
+The former Week 7 screens duplicated these workspaces and had placeholder navigation. Their useful DOM-rendering behavior is now part of the integrated pages, which load both rendering and interaction scripts.
 
 ## Shared files
 
 | File | Lab purpose | Main items |
 |---|---|---|
-| `js/data.js` | Task 2 | `siteData` with `accounts`, `patients`, `patientProfile`, `healthInformation`, `documents`, `followUpTasks`, `timelineEvents` |
-| `js/auth.js` | Task 3 login preparation and Week 8 simulation | `findAccount()`, `simulateLogin()` |
-| `assets/logo.svg` | Supplied project logo | Original uploaded Shifaa SVG |
+| `assets/js/data/data.js` | Task 2 | `siteData` with `accounts`, `patients`, `patientProfile`, `healthInformation`, `documents`, `followUpTasks`, `timelineEvents` |
+| `assets/js/shared/auth.js` | Task 3 login preparation and Week 8 simulation | `findAccount()`, `simulateLogin()` |
+| `assets/images/logo/mainlogo.png` | Supplied project logo | Original uploaded Shifaa SVG |
 
 ## Week 7 — Tasks 1–3
 
 | Page file | DOM selection and filling |
 |---|---|
-| `doctor-patients/js/app.js` | `querySelector()`, `querySelectorAll()`, `forEach()`, `textContent`, `dataset`, `classList`, `filter()`, computed patient and active-referral counts |
-| `patient-my-health-file/js/app.js` | Patient identity, `healthInformation`, document placeholders, timeline placeholders, `textContent`, `dataset`, `classList`, available-document count |
+| `pages/doctor/doctor-patients/js/app.js` | `querySelector()`, `querySelectorAll()`, `forEach()`, `textContent`, `dataset`, `classList`, `filter()`, computed patient and active-referral counts |
+| `pages/patient/patient-my-health-file/js/app.js` | Patient identity, `healthInformation`, document placeholders, timeline placeholders, `textContent`, `dataset`, `classList`, available-document count |
 
-Both Week 7 `app.js` files contain no `addEventListener()` and no `createElement()`.
+The original rendering scripts populate the shared HTML; the interaction scripts add event handlers and dynamic elements.
 
 ## Week 8 — Tasks 4–6
 
 | Page file | Interaction and dynamic elements |
 |---|---|
-| `doctor-patients/js/interactions.js` | `createPatientRow()`, `fillPatientRow()`, `buildInitialDirectoryWithCreateElement()`, search, filters, sorting, pagination, profile dialog, add-patient validation, `push()`, toast messages |
-| `patient-my-health-file/js/interactions.js` | `createOverviewDocument()`, `createDocumentListRow()`, `createTimelineEvent()`, tab click and keyboard events, document actions, information dialogs, Help dialog |
+| `pages/doctor/doctor-patients/js/interactions.js` | `createPatientRow()`, `fillPatientRow()`, `buildInitialDirectoryWithCreateElement()`, search, filters, sorting, pagination, profile dialog, add-patient validation, `push()`, toast messages |
+| `pages/patient/patient-my-health-file/js/interactions.js` | `createOverviewDocument()`, `createDocumentListRow()`, `createTimelineEvent()`, tab click and keyboard events, document actions, information dialogs, Help dialog |
 
 ## Demonstration commands
 
@@ -52,4 +52,4 @@ On the Doctor page, test the search field, filter, sort selector, page arrows, V
 
 ## Scope and limits
 
-The app is a static front-end lab project. There is no API, database, persistent browser storage or real authentication. New doctor-directory entries stay in memory until refresh. The document previews display sample descriptions; they do not open real medical PDFs. Navigation links outside the two included screens show a demo message. Git commits, branch creation, pull requests and tagging must be carried out in the team's actual repository.
+The app is a static front-end demonstration with no API or database. Demo login is client-side and stores a browser session; new doctor-directory entries remain in memory. Document previews display sample descriptions and do not open real medical PDFs. Navigation now connects the Doctor and Patient role pages in the integrated application. Git commits, branch creation, pull requests and tagging must be carried out in the team's actual repository.
