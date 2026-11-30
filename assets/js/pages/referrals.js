@@ -1,214 +1,39 @@
 (() => {
-  'use strict';
-
-  const toast = document.getElementById('toast');
-  const dialog = document.getElementById('detailDialog');
-  const STORE_KEY = 'shifaa-new-referrals';
-  const FLASH_KEY = 'shifaa-flash';
-  let toastTimer = null;
-
-  function notify(message) {
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-  }
-
-  // Toast that survives a page change
-  function flash(message) {
-    try { sessionStorage.setItem(FLASH_KEY, message); } catch (e) { /* ignore */ }
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  }
-
-  /* ---------- Referrals created in this demo (kept between pages) ---------- */
-  function loadNewReferrals() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch (e) { return []; }
-  }
-  function saveNewReferrals(list) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
-  }
-  function buildDoctorRow(r) {
-    const row = document.createElement('div');
-    row.className = 'doctor-row table-grid';
-    row.dataset.status = 'Awaiting response';
-    row.dataset.search = `${r.patient} ${r.id} ${r.doctor}`;
-    row.innerHTML = `<strong>${escapeHTML(r.patient)} · ${r.id}</strong><span>${escapeHTML(r.doctor)}</span><span>Today</span><span><i class="status-pill blue"><b></b>Awaiting response</i></span><button class="table-action" data-ref="${r.id}">Open <svg><use href="#i-arrow"/></svg></button>`;
-    return row;
-  }
-
-  /* ---------- Doctor referrals ---------- */
-  const doctorRows = document.getElementById('doctorReferralRows');
-  let originalOrder = [];
-
-  function filterDoctorRows() {
-    const query = (document.getElementById('doctorSearch')?.value || '').trim().toLowerCase();
-    const status = document.getElementById('doctorStatus')?.value || 'all';
-    let visible = 0;
-    doctorRows.querySelectorAll('.doctor-row').forEach(row => {
-      const matchesQuery = (row.dataset.search || '').toLowerCase().includes(query);
-      const matchesStatus = status === 'all' || row.dataset.status === status;
-      row.hidden = !(matchesQuery && matchesStatus);
-      if (!row.hidden) visible++;
-    });
-    const showing = document.getElementById('doctorShowing');
-    if (showing) showing.textContent = `Showing ${visible} referral${visible === 1 ? '' : 's'}`;
-  }
-
-  function sortDoctorRows() {
-    const rows = originalOrder.slice();
-    if (document.getElementById('doctorSort').value === 'oldest') rows.reverse();
-    rows.forEach(row => doctorRows.appendChild(row));
-    filterDoctorRows();
-  }
-
-  if (doctorRows) {
-    // newest demo referrals first, then the existing list
-    loadNewReferrals().slice().reverse().forEach(r => doctorRows.prepend(buildDoctorRow(r)));
-    originalOrder = [...doctorRows.querySelectorAll('.doctor-row')];
-    document.getElementById('doctorSearch').addEventListener('input', filterDoctorRows);
-    document.getElementById('doctorStatus').addEventListener('change', filterDoctorRows);
-    document.getElementById('doctorSort').addEventListener('change', sortDoctorRows);
-    filterDoctorRows();
-  }
-
-  /* ---------- Patient referrals ---------- */
-  const patientRows = document.getElementById('patientReferralRows');
-  function filterPatientRows() {
-    const query = (document.getElementById('patientSearch')?.value || '').trim().toLowerCase();
-    const activeFilter = document.querySelector('#patientFilters button.selected')?.dataset.filter || 'All';
-    let visible = 0;
-    patientRows.querySelectorAll('.patient-row').forEach(row => {
-      const matchesQuery = (row.dataset.search || '').toLowerCase().includes(query);
-      const matchesStatus = activeFilter === 'All' || row.dataset.status === activeFilter;
-      row.hidden = !(matchesQuery && matchesStatus);
-      if (!row.hidden) visible++;
-    });
-    document.getElementById('patientCount').textContent = `${visible} referral${visible === 1 ? '' : 's'}`;
-  }
-  if (patientRows) {
-    document.getElementById('patientSearch').addEventListener('input', filterPatientRows);
-    const filters = document.getElementById('patientFilters');
-    filters.querySelectorAll('button').forEach(button => {
-      button.addEventListener('click', () => {
-        filters.querySelectorAll('button').forEach(item => item.classList.remove('selected'));
-        button.classList.add('selected');
-        filterPatientRows();
-      });
-    });
-    filterPatientRows();
-  }
-
-  /* ---------- Create referral ---------- */
-  const referralForm = document.getElementById('referralForm');
-  if (referralForm) {
-    const refFile = document.getElementById('refFile');
-    refFile.addEventListener('change', () => {
-      document.getElementById('fileName').textContent = refFile.files[0]?.name || 'Attach a report or related document';
-    });
-    document.getElementById('saveDraft').addEventListener('click', () => notify('Referral draft saved in this demo.'));
-    referralForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const patient = document.getElementById('refPatient').value;
-      const doctor = document.getElementById('receivingDoctor').value.trim();
-      const reason = document.getElementById('refReason').value.trim();
-      if (!patient || !doctor || !reason) {
-        notify('Please complete the patient, receiving doctor, and reason fields.');
-        return;
-      }
-      const list = loadNewReferrals();
-      const id = `REF-${String(129 + list.length).padStart(5, '0')}`;
-      list.push({ id, patient: patient.split(' · ')[0], doctor: doctor.split(' — ')[0] });
-      saveNewReferrals(list);
-      flash(`Referral ${id} sent successfully in this demo.`);
-      location.href = 'doctor-referrals.html';
-    });
-  }
-
-  /* ---------- Profile & settings ---------- */
-  const saveProfile = event => {
-    event.preventDefault();
-    notify('Your changes have been saved in this demo.');
-  };
-  document.getElementById('doctorProfileForm')?.addEventListener('submit', saveProfile);
-  document.getElementById('patientProfileForm')?.addEventListener('submit', saveProfile);
-
-  function changePassword() {
-    const next = window.prompt('Enter a new password (at least 8 characters):');
-    if (next === null) return;
-    if (next.trim().length < 8) {
-      notify('Use at least 8 characters for your new password.');
-      return;
-    }
-    notify('Password updated in this demo.');
-  }
-  document.querySelectorAll('[data-password]').forEach(button => button.addEventListener('click', changePassword));
-  document.querySelectorAll('.preference-row input').forEach(input => {
-    input.addEventListener('change', () => {
-      notify(`${input.closest('.preference-row').querySelector('span').textContent} ${input.checked ? 'enabled' : 'disabled'}.`);
-    });
-  });
-
-  /* ---------- Referral details dialog ---------- */
-  function openReferral(ref) {
-    if (!dialog) return;
-    const details = {
-      'REF-00124': ['Specialist Referral', 'Specialist assessment. Created 22 October 2026. The receiving doctor has been notified and a response is pending.', 'Awaiting response'],
-      'REF-00125': ['Referral review', 'The receiving doctor accepted this referral and will continue the care handoff.', 'Accepted'],
-      'REF-00126': ['Clinical referral', 'The referral is currently in progress with the receiving doctor.', 'In progress'],
-      'REF-00127': ['Completed referral', 'The referral workflow has been completed.', 'Completed'],
-      'REF-00128': ['Referral update', 'The receiving service could not complete this referral.', 'Unable to complete'],
-      'REF-00119': ['Clinical review', 'Your referral is being reviewed by the receiving doctor.', 'In progress'],
-      'REF-00107': ['Follow-up review', 'This referral has been completed.', 'Completed']
-    };
-    const item = details[ref] || ['Referral details', 'A new referral has been created and is awaiting a response.', 'Awaiting response'];
-    document.getElementById('dialogRef').textContent = ref;
-    document.getElementById('dialogTitle').textContent = item[0];
-    document.getElementById('dialogDescription').textContent = item[1];
-    document.getElementById('dialogStatus').textContent = item[2];
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else notify(`${ref}: ${item[2]}`);
-  }
-  if (dialog) {
-    document.getElementById('dialogDone').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  }
-
-  /* ---------- Global click handling ---------- */
-  document.addEventListener('click', event => {
-    const navButton = event.target.closest('[data-nav-label]');
-    if (navButton) {
-      event.preventDefault();
-      notify(`${navButton.dataset.navLabel} is outside this requested page set.`);
-      return;
-    }
-    const statusChip = event.target.closest('.count-chip');
-    if (statusChip && doctorRows) {
-      document.getElementById('doctorStatus').value = statusChip.dataset.status;
-      filterDoctorRows();
-      return;
-    }
-    const actionButton = event.target.closest('[data-ref]');
-    if (actionButton) {
-      openReferral(actionButton.dataset.ref);
-      return;
-    }
-    const switcher = event.target.closest('#accountSwitch');
-    if (switcher) {
-      flash(`Switched to ${switcher.dataset.switch} workspace.`); // then the link navigates
-      return;
-    }
-    if (event.target.closest('#helpButton')) notify('Shifaa care coordination workspace.');
-  });
-
-  /* ---------- Show a toast left by the previous page ---------- */
-  try {
-    const pending = sessionStorage.getItem(FLASH_KEY);
-    if (pending) {
-      sessionStorage.removeItem(FLASH_KEY);
-      notify(pending);
-    }
-  } catch (e) { /* ignore */ }
+"use strict";
+const KEY="shifaaReferrals", FLASH="shifaa-flash", toast=document.getElementById("toast"), dialog=document.getElementById("detailDialog");
+let timer;
+function notify(m){if(!toast)return;toast.textContent=m;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),2600);}
+function flash(m){try{sessionStorage.setItem(FLASH,m);}catch(e){}}
+const seed=[
+["REF-00124","SH-00124","Ahmed Benali","Dr. Nadia Saidi","Specialist assessment","2026-10-22","Awaiting response"],
+["REF-00125","SH-00125","Lina Haddad","Dr. Nadia Saidi","Cardiology review","2026-10-23","Accepted"],
+["REF-00126","SH-00126","Yacine Karim","Dr. Amine Khelifi","Imaging request","2026-10-24","In progress"],
+["REF-00127","SH-00127","Meriem Ali","Dr. Samir Bensaid","Follow-up review","2026-10-25","Completed"],
+["REF-00128","SH-00128","Sara Mansouri","Dr. Nadia Saidi","Clinical assessment","2026-10-26","Unable to complete"],
+["REF-00119","SH-00124","Ahmed Benali","Dr. Nadia Saidi","Clinical review","2026-10-18","In progress"],
+["REF-00107","SH-00124","Ahmed Benali","Dr. Samir Bensaid","Follow-up review","2026-10-05","Completed"]
+].map(([id,patientId,patient,doctor,reason,date,status])=>({id,patientId,patient,doctor,reason,date,status,notes:""}));
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(v))return v;localStorage.setItem(KEY,JSON.stringify(seed));}catch(e){}return seed.slice();}
+let list=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(list));return true;}catch(e){notify("Could not save referral in this browser.");return false;}}
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function dateText(v){return new Date(v+"T12:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});}
+function tone(s){return ["Accepted","Completed"].includes(s)?"green":s==="Unable to complete"?"neutral":"blue";}
+function patientId(){let s=null;try{s=JSON.parse(localStorage.getItem("shifaaSession")||"null");}catch(e){}if(!s||s.role!=="patient")return "";if(s.accountId===3)return "SH-00125";return "SH-00124";}
+const dr=document.getElementById("doctorReferralRows"), pr=document.getElementById("patientReferralRows");
+function doctorRow(r){const x=node("div","doctor-row table-grid");x.dataset.status=r.status;x.dataset.search=[r.patient,r.id,r.doctor,r.reason].join(" ").toLowerCase();x.append(node("strong","",r.patient+" · "+r.id),node("span","",r.doctor),node("span","",dateText(r.date)));const sc=node("span"),pill=node("i","status-pill "+tone(r.status));pill.append(node("b"),document.createTextNode(r.status));sc.append(pill);x.append(sc);const b=node("button","table-action","Open →");b.type="button";b.dataset.ref=r.id;x.append(b);return x;}
+function renderDoctor(){if(!dr)return;const q=(document.getElementById("doctorSearch")?.value||"").trim().toLowerCase(),s=document.getElementById("doctorStatus")?.value||"all",sort=document.getElementById("doctorSort")?.value||"newest";const rows=list.slice().sort((a,b)=>sort==="oldest"?a.date.localeCompare(b.date):b.date.localeCompare(a.date)).filter(r=>(!q||[r.patient,r.id,r.doctor,r.reason].join(" ").toLowerCase().includes(q))&&(s==="all"||s===r.status));dr.replaceChildren(...rows.map(doctorRow));const c=document.getElementById("doctorShowing");if(c)c.textContent="Showing "+rows.length+" referrals";}
+function patientRow(r){const x=node("div","patient-row");x.dataset.status=r.status==="Accepted"?"In progress":r.status;x.dataset.search=[r.id,r.patient,r.patientId,r.doctor,r.reason,r.status].join(" ").toLowerCase();const id=node("div","referral-id");id.append(node("strong","",r.id),node("small","",r.patient+" · "+r.patientId));x.append(id,node("span","sent-by",r.doctor),node("span","",r.reason),node("span","date-cell",dateText(r.date)));const st=node("span");st.append(node("i","patient-status "+tone(r.status),r.status));x.append(st);const b=node("button","details-action","View details →");b.type="button";b.dataset.ref=r.id;x.append(b);return x;}
+function renderPatient(){if(!pr)return;const mine=list.filter(r=>r.patientId===patientId()),q=(document.getElementById("patientSearch")?.value||"").trim().toLowerCase(),f=document.querySelector("#patientFilters button.selected")?.dataset.filter||"All";const rows=mine.filter(r=>(!q||[r.id,r.patient,r.patientId,r.doctor,r.reason,r.status].join(" ").toLowerCase().includes(q))&&(f==="All"||f===(r.status==="Accepted"?"In progress":r.status))).sort((a,b)=>b.date.localeCompare(a.date));pr.replaceChildren(...rows.map(patientRow));if(!rows.length)pr.append(node("p","referral-empty","No referrals are available for this patient yet."));const c=document.getElementById("patientCount");if(c)c.textContent=rows.length+" referrals";}
+document.getElementById("doctorSearch")?.addEventListener("input",renderDoctor);document.getElementById("doctorStatus")?.addEventListener("change",renderDoctor);document.getElementById("doctorSort")?.addEventListener("change",renderDoctor);document.getElementById("patientSearch")?.addEventListener("input",renderPatient);
+document.querySelectorAll("#patientFilters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#patientFilters button").forEach(x=>x.classList.toggle("selected",x===b));renderPatient();}));
+const form=document.getElementById("referralForm");if(form){const file=document.getElementById("refFile");file?.addEventListener("change",()=>{const n=document.getElementById("fileName");if(n)n.textContent=file.files[0]?.name||"Attach a report or related document";});document.getElementById("saveDraft")?.addEventListener("click",()=>notify("Draft saved locally in this demo."));form.addEventListener("submit",e=>{e.preventDefault();const selected=document.getElementById("refPatient").value,match=selected.match(/(SH-\d+)/),pid=match?match[1]:selected,patient=selected.split(" · ")[0].trim(),doctor=document.getElementById("receivingDoctor").value.trim(),reason=document.getElementById("refReason").value.trim(),notes=document.getElementById("clinicalNotes")?.value.trim()||"";if(!pid||!patient||!doctor||!reason){notify("Complete the patient, receiving doctor, and reason fields.");return;}const max=list.reduce((m,r)=>Math.max(m,Number((r.id.match(/\d+$/)||["0"])[0])),0),r={id:"REF-"+String(max+1).padStart(5,"0"),patientId:pid,patient,doctor:doctor.split(" — ")[0],reason,notes,date:new Date().toISOString().slice(0,10),status:"Awaiting response"};list.push(r);if(!save()){list.pop();return;}flash("Referral "+r.id+" sent. It is now visible in the patient workspace.");location.assign("referrals.html");});}
+function openReferral(id){const r=list.find(x=>x.id===id);if(!r)return;if(!dialog){notify(id+" · "+r.status);return;}const values={dialogRef:r.id,dialogTitle:r.reason,dialogDescription:(r.notes||"No additional clinical notes.")+" Sent to "+r.doctor+" on "+dateText(r.date)+".",dialogStatus:r.status};Object.entries(values).forEach(([k,v])=>{const n=document.getElementById(k);if(n)n.textContent=v;});if(dialog.showModal)dialog.showModal();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ref]");if(b)openReferral(b.dataset.ref);if(e.target.closest("#helpButton"))notify("Shifaa care coordination workspace.");});
+document.getElementById("dialogDone")?.addEventListener("click",()=>dialog?.close());dialog?.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+document.getElementById("doctorProfileForm")?.addEventListener("submit",e=>{e.preventDefault();notify("Profile changes saved in this demo.");});document.getElementById("patientProfileForm")?.addEventListener("submit",e=>{e.preventDefault();notify("Profile changes saved in this demo.");});
+document.querySelectorAll("[data-password]").forEach(b=>b.addEventListener("click",()=>{const p=prompt("Enter a new password (at least 8 characters):");if(p!==null)notify(p.trim().length>=8?"Password updated in this demo.":"Use at least 8 characters.");}));
+document.querySelectorAll(".preference-row input").forEach(i=>i.addEventListener("change",()=>notify(i.closest(".preference-row").querySelector("span").textContent+(i.checked?" enabled.":" disabled."))));
+try{const m=sessionStorage.getItem(FLASH);if(m){sessionStorage.removeItem(FLASH);notify(m);}}catch(e){}
+renderDoctor();renderPatient();
 })();
