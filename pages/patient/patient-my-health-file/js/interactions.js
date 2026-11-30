@@ -6,12 +6,14 @@ const toastElement = document.querySelector("#toast");
 const healthDetailDialog = document.querySelector("#healthDetailDialog");
 const documentDialog = document.querySelector("#documentDialog");
 const helpDialog = document.querySelector("#helpDialog");
-const patientProfile = siteData.patientProfile;
+const patientProfile = getCurrentPatientProfile() || siteData.patientProfile;
+const patientDocuments = siteData.documents.filter(function (record) { return record.patientId === patientProfile.id; });
+const patientTimeline = patientProfile.id === siteData.patientProfile.id ? siteData.timelineEvents : [];
 const healthRecord = siteData.healthInformation.find(function (record) {
   return record.patientId === patientProfile.id;
 }) || {
-  medications: "No medication information recorded",
-  medicalNotes: "No additional notes available"
+  medications: "No medication information recorded for this patient",
+  medicalNotes: "No additional notes available for this patient"
 };
 document.querySelector("#patientInitials").textContent = patientProfile.initials;
 document.querySelector("#patientName").textContent = patientProfile.name;
@@ -20,9 +22,9 @@ document.querySelectorAll("[data-health-field]").forEach(function (field) {
   field.textContent = healthRecord[field.dataset.healthField] || "Not recorded";
 });
 document.querySelector("#availableDocumentsCount").textContent =
-  siteData.documents.filter(function (record) { return record.status === "available"; }).length +
-  " of " + siteData.documents.length + " documents available";
-document.querySelector("#documentRecordCount").textContent = siteData.documents.length + " records";
+  patientDocuments.filter(function (record) { return record.status === "available"; }).length +
+  " of " + patientDocuments.length + " documents available";
+document.querySelector("#documentRecordCount").textContent = patientDocuments.length + " records";
 let toastTimer;
 
 function showHealthToast(message) {
@@ -169,14 +171,14 @@ function buildDynamicPatientLists() {
   overviewDocuments.replaceChildren();
   documentsTab.replaceChildren();
 
-  siteData.documents.forEach(function (record, index) {
+  patientDocuments.forEach(function (record, index) {
     overviewDocuments.appendChild(createOverviewDocument(record, index));
     documentsTab.appendChild(createDocumentListRow(record, index));
   });
 
   document.querySelectorAll("[data-dynamic-timeline-list]").forEach(function (list) {
     list.replaceChildren();
-    siteData.timelineEvents.forEach(function (eventRecord) {
+    patientTimeline.forEach(function (eventRecord) {
       list.appendChild(createTimelineEvent(eventRecord));
     });
   });
@@ -231,7 +233,7 @@ function showHealthInformation(kind) {
 }
 
 function showDocument(documentIndex) {
-  const record = siteData.documents[documentIndex];
+  const record = patientDocuments[documentIndex];
   if (!record) return;
 
   if (record.status !== "available") {
@@ -279,7 +281,7 @@ document.querySelector("#accountButton").addEventListener("click", function () {
 });
 function renderPatientFollowups() {
   const list = document.querySelector("[data-patient-followups]");
-  const patientId = siteData.patientProfile.id;
+  const patientId = patientProfile.id;
   const tasks = siteData.followUpTasks
     .filter(function (task) { return task.patientId === patientId; })
     .sort(function (a, b) { return (a.date + "T" + a.time).localeCompare(b.date + "T" + b.time); });
