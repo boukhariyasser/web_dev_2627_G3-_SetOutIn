@@ -10,6 +10,11 @@ const FU_STATUS = {
 const FU_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const fuState = { query: "", status: "all" };
+const FOLLOW_UP_STORAGE_KEY = "shifaaFollowUpTasks";
+function persistFollowUps() {
+  try { localStorage.setItem(FOLLOW_UP_STORAGE_KEY, JSON.stringify(siteData.followUpTasks)); }
+  catch (error) { /* The current page remains usable without browser storage. */ }
+}
 
 /* ---------- helpers ---------- */
 function el(tag, props = {}, ...children) {
@@ -147,7 +152,8 @@ function openDetails(f) {
     const btn = el("button", { type: "button", class: "button button--primary",
       text: `Mark as ${FU_STATUS[key].label.toLowerCase()}` });
     btn.addEventListener("click", () => {
-      f.status = key;              // change the data...
+      f.status = key;
+      persistFollowUps();
       render();                    // ...then render again
       detailsDialog.close();
     });
@@ -238,6 +244,7 @@ newForm.addEventListener("submit", (e) => {
     patientId, date, time, reason,
     status: "pending",
   });
+  persistFollowUps();
   render();
   newDialog.close();
 });
