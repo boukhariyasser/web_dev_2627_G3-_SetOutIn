@@ -7,6 +7,11 @@
   const FLASH_KEY = 'shifaa-flash';
   let toastTimer = null;
 
+
+
+
+
+
   function notify(message) {
     toast.textContent = message;
     toast.classList.add('show');
@@ -124,7 +129,7 @@
       saveNewReferrals(list);
       flash(`Referral ${id} sent successfully in this demo.`);
       location.href = 'doctor-referrals.html';
-    });
+    })  ;
   }
 
   /* ---------- Profile & settings ---------- */
