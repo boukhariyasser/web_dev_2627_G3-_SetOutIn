@@ -74,6 +74,27 @@
     return "";
   }
 
+  function publishEncounterNotifications(enc) {
+    try {
+      const key = "shifaaNotifications";
+      const events = JSON.parse(localStorage.getItem(key) || "[]");
+      const patient = findPatient(enc.patientId);
+      const patientName = patient ? patient.name : enc.patientId;
+      const label = enc.type + " for " + patientName + " (" + enc.id + ")";
+      events.push({
+        id: "ENC-DOCTOR-" + enc.id, audience: "doctor", icon: "encounter",
+        title: "Clinical encounter recorded", text: label + " was recorded successfully.",
+        time: "Just now", createdAt: Date.now(), read: false, eventNotification: true
+      });
+      events.push({
+        id: "ENC-PATIENT-" + enc.id, audience: "patient", patientName: patientName, icon: "visit",
+        title: "Visit recorded", text: "Your " + enc.type.toLowerCase() + " was recorded by " + enc.doctor + ".",
+        time: "Just now", createdAt: Date.now(), read: false, eventNotification: true
+      });
+      localStorage.setItem(key, JSON.stringify(events));
+    } catch (error) {}
+  }
+
   /* ---------- Events ---------- */
   patientSel.addEventListener("change", function () { fillReferrals(); sync(); });
   ["type", "date", "time", "location"].forEach(function (id) {
@@ -99,6 +120,7 @@
     };
 
     if (saveEncounter(enc)) {
+      publishEncounterNotifications(enc);
       window.location.href = "encounter-details.html?id=" + enc.id;
     } else {
       showMessage(message, "The encounter could not be saved in this browser.", "error");
