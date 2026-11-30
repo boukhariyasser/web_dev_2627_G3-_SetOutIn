@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f9fc" />
+  <title>Shifaa — Referrals</title>
+  <link rel="stylesheet" href="../css/styles-alaa.css" />
+  <link rel="stylesheet" href="../css/pages-alaa.css" />
+</head>
+<body data-page="doctor-referrals" data-role="doctor">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1" /><rect x="14.5" y="3.5" width="6" height="6" rx="1" /><rect x="3.5" y="14.5" width="6" height="6" rx="1" /><rect x="14.5" y="14.5" width="6" height="6" rx="1" /></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 20v-1.4A5.5 5.5 0 0 1 9 13.1h.2a5.5 5.5 0 0 1 5.5 5.5V20M16 4.9a3.2 3.2 0 0 1 0 6.2M17 14a4.8 4.8 0 0 1 3.5 4.6V20" /></symbol>
+    <symbol id="i-referral" viewBox="0 0 24 24"><path d="M4 7h10a4 4 0 0 1 4 4v7M14 14l4 4 4-4M20 5H7a3 3 0 0 0-3 3v2" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 14l2.1 2.1 5-5" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5" /><path d="M5 21v-1.4a7 7 0 0 1 14 0V21" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6zM14 3.5V8h4.5M9 12h6M9 16h6" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m16 16 4.5 4.5" /></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.3 1.2-2 1.6-2 3M12 17.4v.1" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m8.5 12.5 6.8-6.8a3.5 3.5 0 0 1 5 5l-8.8 8.8a5 5 0 0 1-7.1-7.1l8.7-8.7" /></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><a href="landing.html"><img src="../../assets/Shifaa.png" alt="Shifaa" /></a></div>
+      <div class="workspace-label" id="workspaceLabel">DOCTOR WORKSPACE</div>
+      <div class="sidebar-divider"></div>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a class="nav-link" href="doctor.html" data-nav-label="Overview"><svg class="nav-icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Overview</span></a><a class="nav-link" href="doctor-patients.html" data-nav-label="Patients"><svg class="nav-icon" aria-hidden="true"><use href="#i-users"></use></svg><span>Patients</span></a><a class="nav-link active" href="doctor-referrals.html" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="#i-referral"></use></svg><span>Referrals</span></a><a class="nav-link" href="appointments.html" data-nav-label="Appointments"><svg class="nav-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Appointments</span></a><a class="nav-link" href="notif.html" data-nav-label="Notifications"><svg class="nav-icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>Notifications</span></a></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-divider"></div>
+        <a class="nav-link profile-link" href="doctor-profile.html" id="profileNavLink"><svg class="nav-icon"><use href="#i-user" /></svg><span>Profile &amp; settings</span></a>
+      </div>
+      <div class="sidebar-foot" id="sidebarFoot">SHIFAA • CARE COORDINATION</div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-title" id="topbarTitle">Referrals</div>
+        <div class="topbar-tools" id="topbarTools">
+          <label class="global-search"><svg><use href="#i-search"></use></svg><input id="globalSearch" type="search" placeholder="Search patients or referrals" aria-label="Search patients or referrals"></label>
+          <a class="account-name account-switch" id="accountSwitch" href="patient-referrals.html" data-switch="patient">Dr. Samir Bensaid&nbsp; ▾</a>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <section class="screen-view" id="view-doctor-referrals">
+          <div class="page-heading">
+            <h1>Referrals</h1>
+            <p>Manage incoming and outgoing referrals across the care journey.</p>
+          </div>
+          <div class="doctor-toolbar">
+            <label class="field-with-icon referral-search"><svg class="field-icon"><use href="#i-search" /></svg><input id="doctorSearch" type="search" placeholder="Search patient, doctor, or referral ID" /></label>
+            <select class="select-control status-select" id="doctorStatus">
+              <option value="all">All statuses</option>
+              <option value="Awaiting response">Awaiting response</option>
+              <option value="Accepted">Accepted</option>
+              <option value="In progress">In progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Unable to complete">Unable to complete</option>
+            </select>
+            <select class="select-control sort-select" id="doctorSort">
+              <option value="recent">Most recent</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+            <a class="button button-primary create-button" href="create-referral.html"><svg class="button-icon"><use href="#i-plus" /></svg>Create referral</a>
+          </div>
+          <div class="status-counts" aria-label="Referral status counts">
+            <button class="count-chip blue" data-status="Awaiting response"><span>Awaiting response</span><b>1</b></button>
+            <button class="count-chip green" data-status="Accepted"><span>Accepted</span><b>1</b></button>
+            <button class="count-chip blue" data-status="In progress"><span>In progress</span><b>1</b></button>
+            <button class="count-chip green" data-status="Completed"><span>Completed</span><b>1</b></button>
+            <button class="count-chip plain" data-status="Unable to complete"><span>Unable to complete</span><b>1</b></button>
+          </div>
+          <div class="panel doctor-table-panel">
+            <div class="doctor-table-head table-grid">
+              <span>Patient / Referral</span><span>Receiving doctor</span><span>Sent</span><span>Status</span><span>Action</span>
+            </div>
+            <div id="doctorReferralRows" class="doctor-rows">
+              <div class="doctor-row table-grid" data-status="Awaiting response" data-search="Ahmed Benali REF-00124 Dr. Nadia">
+                <strong>Ahmed Benali · REF-00124</strong><span>Dr. Nadia</span><span>22 Oct</span><span><i class="status-pill blue"><b></b>Awaiting response</i></span><button class="table-action" data-ref="REF-00124">Open <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              <div class="doctor-row table-grid" data-status="Accepted" data-search="Lina Haddad REF-00125 Dr. Nadia">
+                <strong>Lina Haddad · REF-00125</strong><span>Dr. Nadia</span><span>23 Oct</span><span><i class="status-pill green"><b></b>Accepted</i></span><button class="table-action" data-ref="REF-00125">Open <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              <div class="doctor-row table-grid" data-status="In progress" data-search="Yacine Karim REF-00126 Dr. Amine">
+                <strong>Yacine Karim · REF-00126</strong><span>Dr. Amine</span><span>24 Oct</span><span><i class="status-pill blue"><b></b>In progress</i></span><button class="table-action" data-ref="REF-00126">Open <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              <div class="doctor-row table-grid" data-status="Completed" data-search="Meriem Ali REF-00127 Dr. Samir">
+                <strong>Meriem Ali · REF-00127</strong><span>Dr. Samir</span><span>25 Oct</span><span><i class="status-pill green"><b></b>Completed</i></span><button class="table-action" data-ref="REF-00127">Open <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              <div class="doctor-row table-grid" data-status="Unable to complete" data-search="Sara Mansouri REF-00128 Dr. Nadia">
+                <strong>Sara Mansouri · REF-00128</strong><span>Dr. Nadia</span><span>26 Oct</span><span><i class="status-pill neutral"><b></b>Unable to complete</i></span><button class="table-action" data-ref="REF-00128">Open <svg><use href="#i-arrow" /></svg></button>
+              </div>
+              </div>
+            <div class="table-pagination"><span id="doctorShowing">Showing 5 referrals</span>
+              <div class="pagination-controls"><button aria-label="Previous page">‹</button><button class="current-page">1</button><button aria-label="Next page">›</button></div>
+            </div>
+          </div>
+          <div class="helper-strip">Open a referral to view the reason, clinical notes, attachments, sending and receiving doctors, status history, and available response actions.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="detail-dialog" id="detailDialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+    <p class="dialog-eyebrow" id="dialogRef">REF-00124</p>
+    <h2 id="dialogTitle">Referral details</h2>
+    <p class="dialog-copy" id="dialogDescription">Referral information.</p>
+    <div class="dialog-meta"><span>Sending doctor</span><strong id="dialogSender">Dr. Samir Bensaid</strong><span>Receiving doctor</span><strong id="dialogReceiver">Dr. Nadia Saidi</strong><span>Status</span><strong id="dialogStatus">Awaiting response</strong></div>
+    <button class="button button-primary dialog-done" id="dialogDone">Done</button>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>

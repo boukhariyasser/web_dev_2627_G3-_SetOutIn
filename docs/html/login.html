@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f9fb">
+  <meta name="description" content="Sign in to SHIFAA as a doctor or patient.">
+  <title>Sign in — SHIFAA</title>
+  <link rel="icon" href="../../assets/Shifaa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/login.css">
+  <script src="../js/login.js" defer></script>
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="brand-side" aria-label="About SHIFAA">
+      <a class="brand" href="../shifaa-followups/website/followups.html" aria-label="SHIFAA home"><img src="logo-shifaa.png" alt="SHIFAA"></a>
+      <div class="brand-message"><p class="eyebrow"><span></span> Care, connected</p><h1>Better care<br>starts with<br><em>being connected.</em></h1><p class="brand-copy">A calmer place for patients and care teams to keep every next step in view.</p></div>
+      <div class="brand-bottom"><p class="arabic" lang="ar" dir="rtl">رعايةٌ متصلة، واهتمامٌ لا ينقطع</p><span>SHIFAA · CARE COORDINATION</span></div>
+      <div class="decor decor-one"></div><div class="decor decor-two"></div><div class="plus-mark" aria-hidden="true">+</div>
+    </section>
+
+    <section class="form-side">
+      <div class="mobile-brand"><a href="landing.html"><img src="../../assets/Shifaa.png" alt="SHIFAA"></a></div>
+      <div class="auth-card">
+        <div class="card-heading"><p class="eyebrow">Welcome to SHIFAA</p><h2 id="form-title">Sign in to your account</h2><p id="form-description">Choose how you use SHIFAA to continue.</p></div>
+
+        <div class="role-label">I’m signing in as</div>
+        <div class="role-switch" role="group" aria-label="Choose your account type">
+          <button class="role-option is-selected" type="button" data-role="doctor" aria-pressed="true"><span class="role-icon" aria-hidden="true">✚</span><span><strong>Doctor</strong><small>Care team workspace</small></span><span class="radio-dot"></span></button>
+          <button class="role-option" type="button" data-role="patient" aria-pressed="false"><span class="role-icon patient-icon" aria-hidden="true">♡</span><span><strong>Patient</strong><small>Your care and visits</small></span><span class="radio-dot"></span></button>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div class="field signup-only" hidden><label for="full-name">Full name</label><input id="full-name" name="fullName" autocomplete="name" placeholder="Your full name"></div>
+
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="field signup-only" hidden><label for="phone">Phone number <span class="optional">Optional</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+213"></div>
+
+          <div class="doctor-fields signup-only" hidden>
+            <div class="field"><label for="specialty">Medical specialty</label><select id="specialty" name="specialty"><option value="">Select your specialty</option><option>General practice</option><option>Cardiology</option><option>Pediatrics</option><option>Internal medicine</option><option>Other</option></select></div>
+            <div class="field"><label for="license">Professional registration number</label><input id="license" name="license" placeholder="Enter your registration number"></div>
+          </div>
+
+          <div class="patient-fields signup-only" hidden>
+            <div class="field"><label for="birth-date">Date of birth <span class="optional">Optional</span></label><input id="birth-date" name="birthDate" type="date" autocomplete="bday"></div>
+            <details class="health-details"><summary>Add health details <span>Optional</span></summary><p>Share only what helps your care team support you. You can add or update this later.</p>
+              <div class="field"><label for="blood-type">Blood type</label><select id="blood-type" name="bloodType"><option value="">Select if known</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option><option>O+</option><option>O−</option><option>Unknown</option></select></div>
+              <div class="field"><label for="conditions">Chronic conditions</label><textarea id="conditions" name="conditions" rows="2" placeholder="For example, asthma or diabetes"></textarea></div>
+              <div class="field"><label for="allergies">Allergies</label><textarea id="allergies" name="allergies" rows="2" placeholder="List any known allergies"></textarea></div>
+              <div class="field"><label for="medications">Current medications</label><textarea id="medications" name="medications" rows="2" placeholder="Add medication names, if relevant"></textarea></div>
+            </details>
+          </div>
+
+          <div class="field"><div class="label-row"><label for="password">Password</label><a class="small-link" href="#" id="forgot-link">Forgot password?</a></div><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="show-password" aria-label="Show password">Show</button></div></div>
+          <label class="remember signup-only" hidden><input type="checkbox" id="privacy-check"><span>I understand this is a demo form and my information is not saved.</span></label>
+          <button class="submit-button" type="submit"><span id="submit-label">Sign in</span><span aria-hidden="true">→</span></button>
+          <p class="form-message" id="form-message" aria-live="polite"></p>
+        </form>
+
+        <p class="switch-mode"><span id="switch-prompt">New to SHIFAA?</span> <button type="button" id="mode-toggle">Create an account</button></p>
+        <p class="prototype-note">Frontend prototype · Authentication and data storage are not connected.</p>
+      </div>
+      <a class="back-link" href="../shifaa-followups/website/followups.html">← Back to SHIFAA</a>
+    </section>
+  </main>
+</body>
+</html>

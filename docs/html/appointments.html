@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F9FC">
+  <meta name="description" content="Review recorded patient visits in SHIFAA.">
+  <title>SHIFAA | Appointments</title>
+  <link rel="icon" href="../../assets/Shifaa.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="appointments.css">
+  <script src="../js/appointments.js" defer></script>
+</head>
+<body class="page-appointments page-readable">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a href="../shifaa-followups/website/followups.html" class="logo" aria-label="SHIFAA home"><img src="../../assets/Shifaa.png" alt="SHIFAA"></a>
+      <p class="sidebar__caption">DOCTOR WORKSPACE</p>
+      <nav class="sidebar__nav" aria-label="Main navigation">
+        <ul class="sidebar__menu">
+          <li><a href="doctor.html" class="sidebar__link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span></a></li>
+          <li><a href="doctor-patients.html" class="sidebar__link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19M16 5.5a3 3 0 0 1 0 5.5"/></svg><span>Patients</span></a></li>
+          <li><a href="doctor-referrals.html" class="sidebar__link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5l3 10h8M16 13l4 4-4 4M8 4l2 3-3 3"/></svg><span>Referrals</span></a></li>
+          <li><a href="appointments.html" class="sidebar__link sidebar__link--active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2"/></svg><span>Appointments</span></a></li>
+          <li><a href="notif.html" class="sidebar__link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notifications</span></a></li>
+        </ul>
+      </nav>
+      <footer class="sidebar__footer"><a href="doctor-profile.html" class="sidebar__link"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>Profile &amp; settings</span></a><p class="sidebar__brand">SHIFAA · CARE COORDINATION</p></footer>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <h1 class="topbar__title">Appointments</h1>
+        <label class="search" role="search"><span class="search__label">Search patients or referrals</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="patient-search" type="search" placeholder="Search patients or referrals" autocomplete="off"></label>
+        <button class="account" type="button" aria-label="Doctor account"><span>Dr. Samir Bensaid</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+      </header>
+
+      <main class="main">
+        <p class="breadcrumb"><span>Desktop</span><span aria-hidden="true">/</span><span>Visit Records</span></p>
+        <section class="page-heading" aria-labelledby="visits-title">
+          <div class="dashboard-intro"><h2 id="visits-title">Recorded visits</h2><p>Review clinical encounters documented in patient files. This section contains recorded visits, not appointment booking.</p></div>
+          <button class="button button--primary record-button" type="button" id="record-button" onclick="location='encounter.html'">Record encounter</button>
+        </section>
+
+        <section class="visits-layout appointments-layout" aria-label="Recorded visits calendar and daily list">
+          <section class="panel appointments-calendar" aria-labelledby="calendar-title">
+            <div class="calendar-heading">
+              <div><h2 id="calendar-title" class="calendar-month">November 2026</h2><p class="calendar-summary" id="calendar-summary">Monday, 02 November · 5 recorded visits</p></div>
+              <div class="calendar-actions"><button type="button" class="calendar-today" id="today-button">Today</button><button type="button" class="calendar-arrow" id="previous-month" aria-label="Previous month">‹</button><button type="button" class="calendar-arrow" id="next-month" aria-label="Next month">›</button></div>
+            </div>
+            <div class="calendar-grid" role="grid" aria-label="November 2026">
+              <div class="calendar-weekdays" role="row"><span role="columnheader">M</span><span role="columnheader">T</span><span role="columnheader">W</span><span role="columnheader">T</span><span role="columnheader">F</span><span role="columnheader">S</span><span role="columnheader">S</span></div>
+              <div class="calendar-days" id="calendar-days" role="rowgroup"></div>
+            </div>
+            <div class="calendar-key"><span><i></i> Recorded visits</span><span><b></b> Selected day</span></div>
+          </section>
+
+          <section class="panel visits-panel day-panel" aria-labelledby="day-title">
+            <div class="panel__header day-panel__heading"><div><h2 id="day-title">Visits recorded on 02 November</h2><p class="day-panel__date" id="selected-date-label">Monday, 2 November 2026</p></div><span class="day-count" id="day-count">5 visits</span></div>
+            <div class="visits-list" id="visits-list" aria-live="polite"></div>
+            <div class="empty-day" id="empty-day" hidden><span class="empty-day__icon">▦</span><strong>No visits recorded for this day</strong><p>Select another date or record a new encounter.</p></div>
+          </section>
+        </section>
+        <p class="demo-note">Sample patient names and visit details are fictional demonstration data.</p>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="encounter-dialog" id="encounter-dialog" aria-labelledby="dialog-title">
+    <form id="encounter-form" method="dialog">
+      <div class="dialog-heading"><div><p class="dialog-kicker">VISIT RECORD</p><h2 id="dialog-title">Record an encounter</h2></div><button type="button" class="dialog-close" id="close-dialog" aria-label="Close">×</button></div>
+      <p class="dialog-copy">Add a completed or ongoing visit to the patient record.</p>
+      <label class="form-field"><span>Patient name</span><input name="patient" required placeholder="Enter patient name"></label>
+      <div class="form-row"><label class="form-field"><span>Date</span><input name="date" type="date" required></label><label class="form-field"><span>Time</span><input name="time" type="time" required></label></div>
+      <label class="form-field"><span>Visit type</span><select name="reason" required><option value="">Select visit type</option><option>General consultation</option><option>Follow-up</option><option>Referral review</option><option>Results discussion</option><option>Medication review</option></select></label>
+      <div class="dialog-actions"><button class="button button--secondary" type="button" id="cancel-dialog">Cancel</button><button class="button button--primary" type="submit">Save visit</button></div>
+      <p class="dialog-note">This prototype keeps new entries in this browser session only.</p>
+    </form>
+  </dialog>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-heading"><div><p class="dialog-kicker">VISIT DETAILS</p><h2 id="detail-title">Patient visit</h2></div><button type="button" class="dialog-close" id="close-detail" aria-label="Close">×</button></div>
+    <div class="detail-body" id="detail-body"></div>
+  </dialog>
+</body>
+</html>
