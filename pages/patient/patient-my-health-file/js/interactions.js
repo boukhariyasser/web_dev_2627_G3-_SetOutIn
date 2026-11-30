@@ -6,6 +6,23 @@ const toastElement = document.querySelector("#toast");
 const healthDetailDialog = document.querySelector("#healthDetailDialog");
 const documentDialog = document.querySelector("#documentDialog");
 const helpDialog = document.querySelector("#helpDialog");
+const patientProfile = siteData.patientProfile;
+const healthRecord = siteData.healthInformation.find(function (record) {
+  return record.patientId === patientProfile.id;
+}) || {
+  medications: "No medication information recorded",
+  medicalNotes: "No additional notes available"
+};
+document.querySelector("#patientInitials").textContent = patientProfile.initials;
+document.querySelector("#patientName").textContent = patientProfile.name;
+document.querySelector("#patientId").textContent = patientProfile.id;
+document.querySelectorAll("[data-health-field]").forEach(function (field) {
+  field.textContent = healthRecord[field.dataset.healthField] || "Not recorded";
+});
+document.querySelector("#availableDocumentsCount").textContent =
+  siteData.documents.filter(function (record) { return record.status === "available"; }).length +
+  " of " + siteData.documents.length + " documents available";
+document.querySelector("#documentRecordCount").textContent = siteData.documents.length + " records";
 let toastTimer;
 
 function showHealthToast(message) {
