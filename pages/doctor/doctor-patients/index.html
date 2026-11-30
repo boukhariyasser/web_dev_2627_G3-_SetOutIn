@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script src="../../../assets/js/shared/utils.js" defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f7f9fc" />
@@ -11,11 +12,12 @@
   <script src="../../../assets/js/shared/auth.js" defer></script>
 
   <script src="js/interactions.js" defer></script>
-<link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="../../../assets/css/main.css">
-  <link rel="stylesheet" href="../../../assets/css/navigation.css">
+
+  
+  
+<link rel="stylesheet" href="../../../assets/css/main.css">
 </head>
-<body data-shifaa-role="doctor">
+<body data-shifaa-role="doctor" data-shifaa-page="pages-doctor-doctor-patients-index-html">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><rect x="14.5" y="14.5" width="6" height="6" rx="1"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.4A5.5 5.5 0 0 1 9 13.1h.2a5.5 5.5 0 0 1 5.5 5.5V20M16 4.9a3.2 3.2 0 0 1 0 6.2M17 14a4.8 4.8 0 0 1 3.5 4.6V20"/></symbol>
@@ -85,6 +87,6 @@
   <dialog class="dialog" id="addPatientDialog"><form id="addPatientForm"><button class="dialog-close" type="button" data-close="addPatientDialog" aria-label="Close">×</button><p class="eyebrow">DOCTOR WORKSPACE</p><h2>Add patient</h2><p class="dialog-copy">Create a patient entry in this front-end demonstration.</p><label class="form-field"><span>Patient name</span><input id="newPatientName" required placeholder="Full name" /></label><label class="form-field"><span>SHIFAA Patient ID</span><input id="newPatientId" required pattern="SH-[0-9]{5}" title="Use the format SH-00129" placeholder="SH-00129" autocomplete="off" /></label><label class="form-field"><span>Last activity</span><input id="newPatientActivity" value="Patient added · Today" /></label><div class="dialog-actions"><button class="button button-secondary" type="button" data-close="addPatientDialog">Cancel</button><button class="button button-primary" type="submit">Add patient</button></div></form></dialog>
   <dialog class="dialog" id="profileDialog" aria-labelledby="profilePatientName"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button><p class="eyebrow" id="profilePatientId">SH-00124</p><h2 id="profilePatientName">Ahmed Benali</h2><p class="dialog-copy" id="profilePatientActivity">Patient activity</p><div class="profile-meta"><span>Workspace</span><strong>Doctor patient directory</strong><span>Record type</span><strong>Demonstration patient record</strong></div><div class="dialog-actions"><a class="button button-secondary" id="recordPatientEncounter" href="../encounter.html">Record encounter</a><button class="button button-primary" type="submit">Done</button></div></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../../../assets/js/shared/navigation.js" defer></script>
+
 </body>
 </html>
