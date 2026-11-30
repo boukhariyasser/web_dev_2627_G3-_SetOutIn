@@ -6,3 +6,24 @@
 .shifaa-login{margin:0;min-height:100vh}.shifaa-login-layout{display:grid;grid-template-columns:1fr minmax(360px,.8fr);min-height:100vh}.shifaa-login-aside{display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,8vw,110px);background:#eaf4f7}.shifaa-login-aside img{width:auto;max-width:190px;max-height:64px;object-fit:contain;margin-bottom:48px}.shifaa-login-aside h1{max-width:540px;font-size:clamp(36px,5vw,58px);line-height:1.08}.shifaa-login-aside>p:not(.shifaa-kicker){max-width:480px;color:var(--shifaa-muted);line-height:1.6}.shifaa-login-aside small{margin-top:40px;color:var(--shifaa-muted)}.shifaa-login-card{align-self:center;width:min(520px,calc(100% - 48px));margin:24px auto;padding:clamp(24px,5vw,48px)}.shifaa-login-card h2{font-size:32px}.shifaa-login-card form{display:grid;gap:10px;margin:24px 0}.shifaa-login-card input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--shifaa-line);border-radius:9px}.shifaa-login-card #loginMessage{min-height:20px;color:#a33131}.shifaa-login-card>small{color:var(--shifaa-muted)}.shifaa-back{display:inline-block;margin-bottom:34px;text-decoration:none}
 @media(max-width:760px){.shifaa-header{flex-wrap:wrap;padding:14px 20px}.shifaa-header nav{order:3;width:100%;gap:18px}.shifaa-hero{grid-template-columns:1fr;padding-top:56px}.shifaa-roles{grid-template-columns:1fr}.shifaa-login-layout{grid-template-columns:1fr}.shifaa-login-aside{padding:32px 24px}.shifaa-login-aside img{margin-bottom:24px}.shifaa-login-aside small{margin-top:20px}.shifaa-footer{flex-wrap:wrap}.shifaa-footer span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Shared application shell and components */
+.app-shell,.dashboard{color:var(--shifaa-ink);background:var(--shifaa-page)}
+.sidebar{background:#fff;border-right:1px solid var(--shifaa-line);box-shadow:none}
+.sidebar .brand,.sidebar .logo{display:flex;align-items:center}
+.workspace-label,.sidebar__caption{color:var(--shifaa-muted)}
+.nav-link,.sidebar__link{border-radius:9px;transition:background-color .16s,color .16s}
+.nav-link:hover,.sidebar__link:hover{background:#eaf5f5;color:var(--shifaa-blue)}
+.nav-link.active,.sidebar__link--active{background:#eaf3fa;color:var(--shifaa-blue)}
+.topbar{background:#fff;border-bottom:1px solid var(--shifaa-line);box-shadow:none}
+.topbar-title,.topbar__title{color:var(--shifaa-navy,var(--shifaa-blue-deep));font-weight:750}
+.main-content,.main,.patient-main{color:var(--shifaa-ink)}
+.panel,.directory-panel,.patient-identity-card,.settings-card,.health-information-card,.visits-history,.documents-patient{border-radius:var(--shifaa-radius);border-color:var(--shifaa-line);box-shadow:var(--shifaa-shadow)}
+.button,.shifaa-button,.account-button,.account,.select-control{font-family:inherit}
+.button-primary{background:var(--shifaa-blue);border-color:var(--shifaa-blue);color:#fff}
+.button-primary:hover{background:var(--shifaa-blue-deep);border-color:var(--shifaa-blue-deep)}
+.button-secondary{color:var(--shifaa-blue);background:#fff;border-color:var(--shifaa-line)}
+input,select,textarea{color:var(--shifaa-ink);background:#fff}
+.status,.patient-status{border-radius:999px}
+.page-heading h1,.page-heading h2,.dashboard-intro h2{color:var(--shifaa-blue-deep)}
+.sidebar-foot,.sidebar__brand{color:var(--shifaa-muted)}
+@media(max-width:760px){.app-shell,.dashboard{min-width:0}.sidebar{max-width:100%}.topbar{gap:12px;flex-wrap:wrap}.main-content,.main{padding-inline:16px}}
