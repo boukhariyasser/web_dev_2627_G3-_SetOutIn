@@ -1,22 +1,20 @@
 /* ==========================================================================
-   SHIFAA: unified stylesheet (styles.css)
+   SHIFAA: unified stylesheet (styles_unified.css)
    --------------------------------------------------------------------------
    Merges: styles.css (portal), appointments.css, styles-alaa.css, pages-alaa.css,
            styles-yasser.css, landing.css, login.css
 
-   The source files reuse the same class names (.sidebar, .brand, .button,
-   .panel, .dialog ...) with different looks, and several define the same
-   custom properties (--white, --teal, --text ...). To keep every page looking
-   and behaving exactly as before, each source is scoped to its own pages
-   through zero-specificity guards on <html>/<body>:
+   STRUCTURE
+     1. Per-family styles (portal, app-shell A, app-shell B, landing, login),
+        each scoped to its own pages with zero-specificity :where() guards.
+     2. "UNIFIED APP SHELL" at the END of this file: the single source of truth
+        for sidebar, top bar, page heading, spacing, type scale and responsive
+        behaviour of EVERY workspace page (.dashboard and .app-shell markup).
+        It is loaded last and out-specifies the per-family shell rules, so all
+        pages measure the same. Resize the product by editing the --u-* tokens.
+     3. Health File page components, which were missing from the merge.
 
-     portal pages ............ pages without .app-shell / .auth-layout / .site-header
-     app-shell A ............. .app-shell pages (referrals, profile)
-     app-shell B ............. .app-shell pages with .directory-panel or .health-file-tabs
-     landing ................. pages with .site-header
-     login ................... pages with .auth-layout
-
-   Responsive rules (media queries) are kept per family, unchanged.
+   Landing and login keep their own styling and are not touched by section 2.
    ========================================================================== */
 
 /* ==========================================================================
@@ -2609,11 +2607,10 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .followups-note {
 }
 
 /* ===== Readable type scale (shared by Follow-ups and Record encounter) =====
-   Scoped via .page-readable so the other pages keep the reference sizes.
-   To apply it to the whole portal, move these tokens into :root.
+   Now applied to EVERY portal page (was .page-readable only) so all pages share one scale.
    Nothing on this page goes below 12px. */
 
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
+body:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
   --font-size-2xs: 0.75rem;
   --font-size-xs: 0.8125rem;
   --font-size-sm: 0.875rem;
@@ -2637,168 +2634,168 @@ body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
   font-size: var(--font-size-base);
 }
 
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .sidebar {
   padding: var(--space-4) var(--space-4) var(--space-5);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .sidebar__link {
   height: 40px;
   gap: var(--space-3);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .sidebar__link
   svg {
   width: 17px;
   height: 17px;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .sidebar__caption {
   padding-bottom: var(--space-3);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .sidebar__brand {
   line-height: 1.4;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .logo {
   width: 120px;
   height: 58px;
 }
 
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .topbar__title {
   white-space: nowrap;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .search
   svg {
   left: var(--space-3);
   width: 15px;
   height: 15px;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .search
   input {
   padding-left: 36px;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .account
   svg {
   width: 12px;
   height: 12px;
 }
 
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .metric-card {
   height: auto;
   min-height: var(--metric-card-height);
   padding: var(--space-3) var(--space-4);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .metric-card__label {
   margin-bottom: var(--space-1);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .metric-card__description {
   margin-top: var(--space-1);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .mini-chart {
   width: 60px;
   height: 44px;
   padding-bottom: 0;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .mini-chart
   span {
   width: 6px;
 }
 
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-panel {
   padding: var(--space-4);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-panel__count {
   padding: var(--space-1) var(--space-3);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-toolbar {
   margin: var(--space-4) 0;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-toolbar__filters
   .notifications-panel__filter {
   padding: 0 var(--space-3);
 }
 
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-table {
   min-width: 680px;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .referrals-table
   thead {
   height: 40px;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .referrals-table
   th,
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .referrals-table
   td {
   padding: 0 var(--space-3);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-table
   tbody
   tr {
   height: 68px;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-table
   .status {
   height: 26px;
   gap: var(--space-2);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-table
   .status__dot {
   width: 6px;
   height: 6px;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .patient-cell {
   gap: var(--space-3);
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .patient-cell__info
   small,
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-table__date
   small {
   margin-top: 2px;
 }
-body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
   .followups-note {
   margin-top: var(--space-1);
 }
 
 /* Tablets and small laptops */
 @media (max-width: 1100px) {
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .metrics--four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 800px) {
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
     --sidebar-width: 190px;
     --search-width: 190px;
   }
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .topbar {
     column-gap: var(--space-4);
   }
@@ -2806,21 +2803,21 @@ body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
 
 /* Phones */
 @media (max-width: 640px) {
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
     --main-padding-x: 16px;
     --topbar-height: 60px;
     --font-size-3xl: 1.5625rem;
     --font-size-2xl: 1.25rem;
   }
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .metrics--four {
     grid-template-columns: 1fr;
   }
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .button {
     width: 100%;
   }
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .followups-toolbar__filters {
     flex-wrap: wrap;
   }
@@ -4161,7 +4158,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
     column-gap: 12px;
   }
 
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header))) {
     --sidebar-width: 172px;
     --search-width: 190px;
   }
@@ -4181,7 +4178,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
   }
 
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .sidebar,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar {
     position: sticky;
     top: 0;
@@ -4201,7 +4198,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
   }
 
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .sidebar .logo,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar
     .logo {
     display: flex;
@@ -4259,7 +4256,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
   }
 
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .sidebar__link,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar__link {
     display: inline-flex;
     justify-content: center;
@@ -4274,7 +4271,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
   body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar__link
     span,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar__link
     span {
     position: static;
@@ -4288,7 +4285,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
   body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar__link
     svg,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar__link
     svg {
     width: 16px;
@@ -4315,7 +4312,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
   }
 
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .topbar,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .topbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -4332,7 +4329,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
   }
 
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .search,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .search {
     display: flex;
     order: 3;
@@ -4350,7 +4347,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
   }
 
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .main,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .main {
     gap: var(--space-4);
     padding: var(--main-padding-top) var(--main-padding-x) var(--space-6);
@@ -4389,13 +4386,13 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
 
 @media (max-width: 400px) {
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .sidebar,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar {
     gap: 7px;
     padding-inline: 8px;
   }
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .sidebar .logo,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar
     .logo,
   body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
@@ -4406,7 +4403,7 @@ body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .panel {
     width: 72px;
   }
   body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .sidebar__link,
-  body.page-readable:where(:not(:has(.app-shell, .auth-layout, .site-header)))
+  body:where(:not(:has(.app-shell, .auth-layout, .site-header)))
     .sidebar__link {
     gap: 5px;
     padding-inline: 7px;
@@ -9863,4 +9860,795 @@ html:where(:not(:has(.auth-layout, .site-header))) {
   --teal-dark: var(--shifaa-blue-deep);
   --ice: #eaf3f8;
   --radius: var(--shifaa-radius);
+}
+
+
+/* ==========================================================================
+   UNIFIED APP SHELL  —  single source of truth for layout, size & responsiveness
+   --------------------------------------------------------------------------
+   Applies to every workspace page, whichever markup it uses:
+     • portal markup .......... .dashboard > .sidebar + .workspace   (BEM names)
+     • app-shell markup ....... .app-shell > .sidebar + .workspace   (nav-link…)
+   Both are driven by the SAME tokens below, so a page looks and measures the
+   same wherever you navigate from. To resize the whole product, change the
+   --u-* tokens only.
+
+   Desktop  (>1100px)  sidebar 236 · top bar 72 · gutter 32
+   Tablet   (≤1100px)  sidebar 208 · gutter 24
+   Phone    (≤820px)   sidebar becomes a sticky bar at the TOP of the screen
+                       (logo · role · profile, then a scrollable tab strip)
+   Landing & login keep their own stylesheets (they have no .dashboard /
+   .app-shell, so none of this touches them).
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+html:root body:has(.dashboard, .app-shell) {
+  --u-sidebar: 236px;
+  --u-topbar: 72px;
+  --u-gutter: 32px;
+  --u-main-top: 28px;
+  --u-main-bottom: 44px;
+  --u-search-w: 300px;
+  --u-ctl: 38px;
+  --u-btn: 40px;
+  --u-radius: 14px;
+  --u-title: 22px;
+  --u-h1: 26px;
+  --u-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+
+  /* portal tokens mapped onto the unified ones */
+  --sidebar-width: var(--u-sidebar);
+  --topbar-height: var(--u-topbar);
+  --search-width: var(--u-search-w);
+  --search-height: var(--u-ctl);
+  --button-height: var(--u-btn);
+  --main-padding-x: var(--u-gutter);
+  --main-padding-top: var(--u-main-top);
+  --avatar-size: 32px;
+  --metric-card-height: 96px;
+  --font-family-base: var(--u-font);
+  --font-family-heading: var(--u-font);
+
+  /* one type scale for all pages (nothing below 12px) */
+  --font-size-2xs: 0.75rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.8125rem;
+  --font-size-base: 0.8125rem;
+  --font-size-lg: 0.875rem;
+  --font-size-xl: 1rem;
+  --font-size-2xl: 1.25rem;
+  --font-size-3xl: 1.625rem;
+
+  min-width: 320px;
+  font-family: var(--u-font);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+}
+html:root:has(.dashboard, .app-shell) { background: var(--color-bg); }
+html:root body:has(.dashboard, .app-shell) [hidden] { display: none !important; }
+
+/* ---------- 2. Shell grid ---------- */
+html:root body:has(.dashboard, .app-shell) .dashboard,
+html:root body:has(.dashboard, .app-shell) .app-shell {
+  display: grid;
+  grid-template-columns: var(--u-sidebar) minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+}
+html:root body:has(.dashboard, .app-shell) .workspace {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  background: var(--color-bg);
+}
+
+/* ---------- 3. Sidebar ---------- */
+html:root body:has(.dashboard, .app-shell) .sidebar {
+  position: sticky;
+  inset: auto;
+  top: 0;
+  align-self: start;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 18px 16px 20px;
+  background: var(--color-surface);
+  border-right: 1px solid #e3eaf1;
+  border-bottom: 0;
+  box-shadow: none;
+}
+html:root body:has(.dashboard, .app-shell) .logo,
+html:root body:has(.dashboard, .app-shell) .brand {
+  position: static;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 132px;
+  height: 60px;
+  margin: 0 0 10px 6px;
+  padding: 0;
+  background: transparent;
+}
+html:root body:has(.dashboard, .app-shell) .brand a,
+html:root body:has(.dashboard, .app-shell) .logo a { display: block; width: 100%; height: 100%; }
+html:root body:has(.dashboard, .app-shell) .logo img,
+html:root body:has(.dashboard, .app-shell) .brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: left center;
+}
+html:root body:has(.dashboard, .app-shell) .workspace-label,
+html:root body:has(.dashboard, .app-shell) .sidebar__caption {
+  position: static;
+  inset: auto;
+  margin: 0 6px;
+  padding: 2px 2px 12px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+html:root body:has(.dashboard, .app-shell) .sidebar-divider { display: none; }
+
+html:root body:has(.dashboard, .app-shell) .primary-nav,
+html:root body:has(.dashboard, .app-shell) .sidebar__nav {
+  position: static;
+  inset: auto;
+  margin: 0;
+  padding: 14px 0 0;
+}
+html:root body:has(.dashboard, .app-shell) .primary-nav { display: flex; flex-direction: column; gap: 6px; }
+html:root body:has(.dashboard, .app-shell) .sidebar__nav { display: block; }
+html:root body:has(.dashboard, .app-shell) .sidebar__menu { display: flex; flex-direction: column; gap: 6px; }
+
+html:root body:has(.dashboard, .app-shell) .nav-link,
+html:root body:has(.dashboard, .app-shell) .sidebar__link {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+html:root body:has(.dashboard, .app-shell) .nav-link:hover,
+html:root body:has(.dashboard, .app-shell) .sidebar__link:hover { background: #f1f6fa; color: var(--color-secondary); }
+html:root body:has(.dashboard, .app-shell) .nav-link.active,
+html:root body:has(.dashboard, .app-shell) .nav-link[aria-current="page"],
+html:root body:has(.dashboard, .app-shell) .sidebar__link--active,
+html:root body:has(.dashboard, .app-shell) .sidebar__link[aria-current="page"] {
+  background: var(--ice, #eaf3f8);
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+html:root body:has(.dashboard, .app-shell) .nav-link.active::before,
+html:root body:has(.dashboard, .app-shell) .sidebar__link--active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  bottom: auto;
+  width: 3px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--color-primary);
+  transform: translateY(-50%);
+}
+html:root body:has(.dashboard, .app-shell) .nav-link span,
+html:root body:has(.dashboard, .app-shell) .sidebar__link span { display: inline; white-space: nowrap; }
+html:root body:has(.dashboard, .app-shell) .workspace-label,
+html:root body:has(.dashboard, .app-shell) .sidebar__caption { display: block; }
+html:root body:has(.dashboard, .app-shell) .sidebar-foot,
+html:root body:has(.dashboard, .app-shell) .sidebar__brand { display: block; }
+html:root body:has(.dashboard, .app-shell) .nav-icon,
+html:root body:has(.dashboard, .app-shell) .sidebar__link svg {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html:root body:has(.dashboard, .app-shell) .sidebar-bottom,
+html:root body:has(.dashboard, .app-shell) .sidebar__footer {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: auto 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--color-border);
+}
+html:root body:has(.dashboard, .app-shell) .profile-link,
+html:root body:has(.dashboard, .app-shell) .sidebar__footer .sidebar__link {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border-top: 0;
+  border-radius: 8px;
+}
+html:root body:has(.dashboard, .app-shell) .sidebar-foot,
+html:root body:has(.dashboard, .app-shell) .sidebar__brand {
+  position: static;
+  inset: auto;
+  margin: 14px 6px 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ---------- 4. Top bar ---------- */
+html:root body:has(.dashboard, .app-shell) .topbar {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: var(--u-topbar);
+  min-height: var(--u-topbar);
+  margin: 0;
+  padding: 0 var(--u-gutter);
+  background: var(--color-surface);
+}
+html:root body:has(.dashboard, .app-shell) .topbar__title,
+html:root body:has(.dashboard, .app-shell) .topbar-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-family: var(--u-font);
+  font-size: var(--u-title);
+  font-weight: 700;
+  letter-spacing: -0.35px;
+  line-height: 28px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html:root body:has(.dashboard, .app-shell) .topbar-tools,
+html:root body:has(.dashboard, .app-shell) .topbar-tools.patient-tools,
+html:root body:has(.dashboard, .app-shell) .patient-topbar__actions {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+}
+html:root body:has(.dashboard, .app-shell) .topbar .search,
+html:root body:has(.dashboard, .app-shell) .topbar .global-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 var(--u-search-w);
+  gap: 9px;
+  width: var(--u-search-w);
+  max-width: 100%;
+  min-width: 0;
+  height: var(--u-ctl);
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-secondary);
+}
+html:root body:has(.dashboard, .app-shell) .topbar .search svg,
+html:root body:has(.dashboard, .app-shell) .topbar .global-search svg {
+  position: static;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+}
+html:root body:has(.dashboard, .app-shell) .topbar .search input,
+html:root body:has(.dashboard, .app-shell) .topbar .global-search input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+html:root body:has(.dashboard, .app-shell) .topbar .search input::placeholder,
+html:root body:has(.dashboard, .app-shell) .topbar .global-search input::placeholder { color: var(--color-text-muted); opacity: 1; }
+html:root body:has(.dashboard, .app-shell) .topbar .search:focus-within,
+html:root body:has(.dashboard, .app-shell) .topbar .global-search:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(21, 93, 145, 0.12);
+}
+html:root body:has(.dashboard, .app-shell) .account,
+html:root body:has(.dashboard, .app-shell) .account-button,
+html:root body:has(.dashboard, .app-shell) .account-name {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  height: var(--u-ctl);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+html:root body:has(.dashboard, .app-shell) .account svg { width: 12px; height: 12px; }
+html:root body:has(.dashboard, .app-shell) .help-button,
+html:root body:has(.dashboard, .app-shell) .patient-topbar__help {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--u-ctl);
+  width: var(--u-ctl);
+  height: var(--u-ctl);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html:root body:has(.dashboard, .app-shell) .help-button svg { width: 16px; height: 16px; }
+
+/* ---------- 5. Main area & page heading ---------- */
+html:root body:has(.dashboard, .app-shell) .main,
+html:root body:has(.dashboard, .app-shell) .main-content {
+  width: 100%;
+  max-width: 1480px;
+  min-width: 0;
+  margin: 0;
+  padding: var(--u-main-top) var(--u-gutter) var(--u-main-bottom);
+}
+html:root body:has(.dashboard, .app-shell) .main { gap: 20px; }
+html:root body:has(.dashboard, .app-shell) .page-heading h1,
+html:root body:has(.dashboard, .app-shell) .dashboard-intro h2,
+html:root body:has(.dashboard, .app-shell) .patient-intro h2 {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text);
+  font-size: var(--u-h1);
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  line-height: 32px;
+}
+html:root body:has(.dashboard, .app-shell) .page-heading p,
+html:root body:has(.dashboard, .app-shell) .dashboard-intro p,
+html:root body:has(.dashboard, .app-shell) .patient-intro p {
+  max-width: none;
+  margin: 5px 0 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+html:root body:has(.dashboard, .app-shell) .main-content .page-heading,
+html:root body:has(.dashboard, .app-shell) .main-content .screen-view > .page-heading { margin: 0 0 20px; }
+
+/* ---------- 6. Shared surfaces & controls ---------- */
+html:root body:has(.dashboard, .app-shell) .panel,
+html:root body:has(.dashboard, .app-shell) .metric-card,
+html:root body:has(.dashboard, .app-shell) .notifications-panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--u-radius);
+  background: var(--color-surface);
+  box-shadow: var(--shifaa-shadow, 0 8px 26px rgba(20, 55, 75, 0.08));
+}
+html:root body:has(.dashboard, .app-shell) .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--u-btn);
+  min-height: var(--u-btn);
+  padding: 0 16px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- 7. Tablet ---------- */
+@media (max-width: 1100px) {
+  html:root body:has(.dashboard, .app-shell) {
+    --u-sidebar: 208px;
+    --u-gutter: 24px;
+    --u-search-w: 240px;
+  }
+  html:root body:has(.dashboard, .app-shell) .topbar { gap: 16px; }
+  html:root body:has(.dashboard, .app-shell) .topbar-tools,
+  html:root body:has(.dashboard, .app-shell) .patient-topbar__actions { gap: 16px; }
+}
+
+/* ---------- 8. Phone & small tablet: bar moves to the TOP ---------- */
+@media (max-width: 820px) {
+  html:root body:has(.dashboard, .app-shell) {
+    --u-sidebar: 100%;
+    --u-topbar: auto;
+    --u-gutter: 20px;
+    --u-main-top: 20px;
+    --u-main-bottom: 32px;
+    --u-search-w: 100%;
+    --u-title: 20px;
+  }
+  html:root body:has(.dashboard, .app-shell) .dashboard,
+  html:root body:has(.dashboard, .app-shell) .app-shell { display: block; }
+
+  html:root body:has(.dashboard, .app-shell) .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "logo label profile" "nav nav nav";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 8px var(--u-gutter) 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 2px 10px rgba(20, 55, 75, 0.06);
+  }
+  html:root body:has(.dashboard, .app-shell) .logo,
+  html:root body:has(.dashboard, .app-shell) .brand { grid-area: logo; width: 96px; height: 40px; margin: 0; }
+  html:root body:has(.dashboard, .app-shell) .workspace-label,
+  html:root body:has(.dashboard, .app-shell) .sidebar__caption {
+    grid-area: label;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html:root body:has(.dashboard, .app-shell) .primary-nav,
+  html:root body:has(.dashboard, .app-shell) .sidebar__nav {
+    grid-area: nav;
+    margin: 6px calc(var(--u-gutter) * -1) 0;
+    padding: 0 var(--u-gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html:root body:has(.dashboard, .app-shell) .primary-nav::-webkit-scrollbar,
+  html:root body:has(.dashboard, .app-shell) .sidebar__nav::-webkit-scrollbar { display: none; }
+  html:root body:has(.dashboard, .app-shell) .primary-nav { flex-direction: row; gap: 4px; }
+  html:root body:has(.dashboard, .app-shell) .sidebar__menu { flex-direction: row; gap: 4px; width: max-content; }
+
+  html:root body:has(.dashboard, .app-shell) .primary-nav .nav-link,
+  html:root body:has(.dashboard, .app-shell) .sidebar__menu .sidebar__link {
+    flex: 0 0 auto;
+    width: auto;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    gap: 8px;
+    border-radius: 0;
+  }
+  html:root body:has(.dashboard, .app-shell) .primary-nav .nav-link.active,
+  html:root body:has(.dashboard, .app-shell) .primary-nav .nav-link[aria-current="page"],
+  html:root body:has(.dashboard, .app-shell) .sidebar__menu .sidebar__link--active {
+    background: transparent;
+    box-shadow: inset 0 -3px 0 var(--color-primary);
+  }
+  html:root body:has(.dashboard, .app-shell) .primary-nav .nav-link.active::before,
+  html:root body:has(.dashboard, .app-shell) .sidebar__menu .sidebar__link--active::before { display: none; }
+
+  html:root body:has(.dashboard, .app-shell) .sidebar-bottom,
+  html:root body:has(.dashboard, .app-shell) .sidebar__footer {
+    grid-area: profile;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  html:root body:has(.dashboard, .app-shell) .sidebar-bottom .profile-link,
+  html:root body:has(.dashboard, .app-shell) .sidebar__footer .sidebar__link {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  html:root body:has(.dashboard, .app-shell) .sidebar-bottom .profile-link span,
+  html:root body:has(.dashboard, .app-shell) .sidebar__footer .sidebar__link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  html:root body:has(.dashboard, .app-shell) .sidebar-bottom .profile-link.active { background: var(--ice, #eaf3f8); box-shadow: none; }
+  html:root body:has(.dashboard, .app-shell) .sidebar-bottom .profile-link.active::before { display: none; }
+  html:root body:has(.dashboard, .app-shell) .sidebar-foot,
+  html:root body:has(.dashboard, .app-shell) .sidebar__brand { display: none; }
+  html:root body:has(.dashboard, .app-shell) .sidebar { align-items: center; }
+
+  html:root body:has(.dashboard, .app-shell) .topbar {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 10px 12px;
+    height: auto;
+    min-height: 56px;
+    padding: 14px var(--u-gutter);
+  }
+  html:root body:has(.dashboard, .app-shell) .topbar-tools,
+  html:root body:has(.dashboard, .app-shell) .topbar-tools.patient-tools,
+  html:root body:has(.dashboard, .app-shell) .patient-topbar__actions { display: contents; }
+  html:root body:has(.dashboard, .app-shell) .topbar__title,
+  html:root body:has(.dashboard, .app-shell) .topbar-title { order: 1; text-align: left; line-height: 26px; }
+  html:root body:has(.dashboard, .app-shell) .topbar .account,
+  html:root body:has(.dashboard, .app-shell) .topbar .account-button,
+  html:root body:has(.dashboard, .app-shell) .topbar .account-name,
+  html:root body:has(.dashboard, .app-shell) .topbar .help-button,
+  html:root body:has(.dashboard, .app-shell) .topbar .patient-topbar__help { order: 2; }
+  html:root body:has(.dashboard, .app-shell) .topbar .search,
+  html:root body:has(.dashboard, .app-shell) .topbar .global-search { order: 3; flex: 1 1 100%; width: 100%; }
+}
+
+/* ---------- 9. Small phones ---------- */
+@media (max-width: 560px) {
+  html:root body:has(.dashboard, .app-shell) {
+    --u-gutter: 16px;
+    --u-main-top: 16px;
+    --u-h1: 24px;
+    --u-title: 18px;
+  }
+  html:root body:has(.dashboard, .app-shell) .page-heading h1,
+  html:root body:has(.dashboard, .app-shell) .dashboard-intro h2,
+  html:root body:has(.dashboard, .app-shell) .patient-intro h2 { line-height: 30px; }
+  html:root body:has(.dashboard, .app-shell) .logo,
+  html:root body:has(.dashboard, .app-shell) .brand { width: 84px; height: 36px; }
+  html:root body:has(.dashboard, .app-shell) .workspace-label,
+  html:root body:has(.dashboard, .app-shell) .sidebar__caption { font-size: 9px; letter-spacing: 0.04em; }
+}
+
+/* ---------- 10. Component corrections for the unified scale ---------- */
+/* Care loop: "done" step number was dark-on-dark once the shared palette applied */
+html:root body:has(.dashboard, .app-shell) .care-loop__step--done .care-loop__number { color: var(--color-white, #fff); }
+html:root body:has(.dashboard, .app-shell) .care-loop__steps { gap: var(--space-2, 8px); }
+html:root body:has(.dashboard, .app-shell) .care-loop__step { min-width: 0; text-align: center; }
+
+/* Patient timeline: more room for the 12px date pills */
+html:root body:has(.dashboard, .app-shell) {
+  --patient-timeline-date-width: 60px;
+  --patient-timeline-line-offset: 68px;
+}
+
+
+/* Notifications panel: same full width as every other panel (was a fixed 718px) */
+html:root body:has(.dashboard, .app-shell) .notifications-panel { width: 100%; max-width: none; height: auto; min-height: 0; }
+
+/* Filter chips must wrap instead of widening the page on narrow phones */
+html:root body:has(.dashboard, .app-shell) .followups-toolbar__filters,
+html:root body:has(.dashboard, .app-shell) .notifications-panel__filters { flex-wrap: wrap; max-width: 100%; }
+
+/* ---------- 11. Health File page ----------
+   The merged file contained no styles for this page's components
+   (.health-tab, .patient-identity-card, .health-event, …); they are rebuilt
+   here from the page markup using the same tokens as every other page. */
+html:root body:has(.dashboard, .app-shell) .visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+html:root body:has(.dashboard, .app-shell) .patient-identity-card { display: flex; align-items: center; gap: 18px; padding: 20px 24px; }
+html:root body:has(.dashboard, .app-shell) .identity-avatar {
+  display: grid; place-items: center; flex: 0 0 64px; width: 64px; height: 64px;
+  border-radius: 50%; background: var(--ice, #eaf3f8); color: var(--color-secondary);
+  font-size: 20px; font-weight: 700;
+}
+html:root body:has(.dashboard, .app-shell) .identity-copy { min-width: 0; }
+html:root body:has(.dashboard, .app-shell) .identity-copy h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 24px; }
+html:root body:has(.dashboard, .app-shell) .identity-copy p { margin: 2px 0 0; color: var(--color-text-muted); font-size: 13px; }
+html:root body:has(.dashboard, .app-shell) .identity-copy > span { display: block; margin-top: 6px; color: var(--color-text-muted); font-size: 12px; }
+
+html:root body:has(.dashboard, .app-shell) .health-file-tabs {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  margin: 20px 0; overflow-x: auto; border-bottom: 1px solid var(--color-border);
+  scrollbar-width: none;
+}
+html:root body:has(.dashboard, .app-shell) .health-file-tabs::-webkit-scrollbar { display: none; }
+html:root body:has(.dashboard, .app-shell) .health-tabs-left,
+html:root body:has(.dashboard, .app-shell) .health-tabs-right { display: flex; flex: 0 0 auto; gap: 4px; }
+html:root body:has(.dashboard, .app-shell) .health-tab {
+  height: 42px; margin-bottom: -1px; padding: 0 14px; border: 0;
+  border-bottom: 3px solid transparent; background: transparent;
+  color: var(--color-text-muted); font: inherit; font-size: 13px; font-weight: 500;
+  white-space: nowrap; cursor: pointer;
+}
+html:root body:has(.dashboard, .app-shell) .health-tab:hover { color: var(--color-secondary); }
+html:root body:has(.dashboard, .app-shell) .health-tab.active,
+html:root body:has(.dashboard, .app-shell) .health-tab[aria-selected="true"] {
+  border-bottom-color: var(--color-primary); color: var(--color-secondary); font-weight: 600;
+}
+
+html:root body:has(.dashboard, .app-shell) .health-overview-grid {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px; margin-bottom: 20px;
+}
+html:root body:has(.dashboard, .app-shell) .health-information-card,
+html:root body:has(.dashboard, .app-shell) .health-documents-card,
+html:root body:has(.dashboard, .app-shell) .health-timeline-card,
+html:root body:has(.dashboard, .app-shell) .detail-panel { min-width: 0; padding: 20px 24px; }
+html:root body:has(.dashboard, .app-shell) .health-information-card h2,
+html:root body:has(.dashboard, .app-shell) .health-documents-card h2,
+html:root body:has(.dashboard, .app-shell) .health-timeline-card h2,
+html:root body:has(.dashboard, .app-shell) .detail-panel h2 { margin: 0; font-size: 16px; font-weight: 700; line-height: 22px; }
+html:root body:has(.dashboard, .app-shell) .health-information-card h2,
+html:root body:has(.dashboard, .app-shell) .health-documents-card h2 { margin-bottom: 8px; }
+html:root body:has(.dashboard, .app-shell) .health-section-heading p,
+html:root body:has(.dashboard, .app-shell) .detail-panel .section-header p { margin: 2px 0 0; color: var(--color-text-muted); font-size: 13px; }
+
+html:root body:has(.dashboard, .app-shell) .health-info-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 48px; border-bottom: 1px solid #edf1f6; font-size: 13px;
+}
+html:root body:has(.dashboard, .app-shell) .health-info-row > span { color: var(--color-text-muted); }
+html:root body:has(.dashboard, .app-shell) .health-info-row > strong { font-weight: 600; text-align: right; }
+html:root body:has(.dashboard, .app-shell) .info-tag {
+  display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+  background: var(--ice, #eaf3f8); color: var(--color-secondary); font-size: 12px; font-weight: 600;
+}
+html:root body:has(.dashboard, .app-shell) .info-tag:empty { display: none; }
+html:root body:has(.dashboard, .app-shell) .health-inline-action {
+  padding: 0; border: 0; background: none; color: var(--color-secondary);
+  font: inherit; font-size: 13px; font-weight: 600; text-align: right; cursor: pointer;
+}
+html:root body:has(.dashboard, .app-shell) .health-inline-action:hover { text-decoration: underline; }
+
+html:root body:has(.dashboard, .app-shell) .health-document-list,
+html:root body:has(.dashboard, .app-shell) .document-list { display: flex; flex-direction: column; gap: 10px; }
+html:root body:has(.dashboard, .app-shell) .health-document-row,
+html:root body:has(.dashboard, .app-shell) .document-list-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px;
+  border: 1px solid var(--color-border); border-radius: 10px;
+  background: var(--color-surface); color: inherit; font: inherit; text-align: left;
+}
+html:root body:has(.dashboard, .app-shell) .health-document-row { cursor: pointer; }
+html:root body:has(.dashboard, .app-shell) .health-document-row:hover { border-color: var(--color-primary); background: #f7fbfd; }
+html:root body:has(.dashboard, .app-shell) .document-icon,
+html:root body:has(.dashboard, .app-shell) .health-event-icon,
+html:root body:has(.dashboard, .app-shell) .empty-icon,
+html:root body:has(.dashboard, .app-shell) .document-preview-icon {
+  display: grid; place-items: center; flex: 0 0 auto;
+  background: var(--ice, #eaf3f8); color: var(--color-secondary);
+}
+html:root body:has(.dashboard, .app-shell) .document-icon { width: 36px; height: 36px; border-radius: 9px; }
+html:root body:has(.dashboard, .app-shell) .document-icon svg,
+html:root body:has(.dashboard, .app-shell) .health-event-icon svg,
+html:root body:has(.dashboard, .app-shell) .empty-icon svg,
+html:root body:has(.dashboard, .app-shell) .document-preview-icon svg {
+  display: block; width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+html:root body:has(.dashboard, .app-shell) .document-copy { display: flex; flex: 1 1 auto; flex-direction: column; gap: 2px; min-width: 0; }
+html:root body:has(.dashboard, .app-shell) .document-name { font-size: 13px; font-weight: 600; }
+html:root body:has(.dashboard, .app-shell) .document-status { color: var(--color-text-muted); font-size: 12px; }
+html:root body:has(.dashboard, .app-shell) .document-action {
+  flex: 0 0 auto; height: 32px; padding: 0 12px; border: 1px solid var(--color-border);
+  border-radius: 8px; background: var(--color-surface); color: var(--color-secondary);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+
+html:root body:has(.dashboard, .app-shell) .health-timeline-list { display: flex; flex-direction: column; margin-top: 12px; }
+html:root body:has(.dashboard, .app-shell) .health-event {
+  display: grid; grid-template-columns: 72px 36px minmax(0, 1fr);
+  grid-template-areas: "date icon title" "date icon desc";
+  align-items: start; column-gap: 14px; row-gap: 2px; padding: 14px 0;
+  border-bottom: 1px solid #edf1f6;
+}
+html:root body:has(.dashboard, .app-shell) .health-event:last-child { border-bottom: 0; }
+html:root body:has(.dashboard, .app-shell) .health-event-date {
+  grid-area: date; padding-top: 8px; color: var(--color-secondary);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+html:root body:has(.dashboard, .app-shell) .health-event-icon { grid-area: icon; width: 36px; height: 36px; border-radius: 50%; }
+html:root body:has(.dashboard, .app-shell) .event-title { grid-area: title; align-self: end; font-size: 13px; font-weight: 600; }
+html:root body:has(.dashboard, .app-shell) .event-description { grid-area: desc; margin: 0; color: var(--color-text-muted); font-size: 13px; }
+
+html:root body:has(.dashboard, .app-shell) .detail-panel .section-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px;
+}
+html:root body:has(.dashboard, .app-shell) .record-label {
+  flex: 0 0 auto; padding: 4px 10px; border-radius: 999px;
+  background: var(--ice, #eaf3f8); color: var(--color-secondary); font-size: 12px; font-weight: 600;
+}
+html:root body:has(.dashboard, .app-shell) .privacy-note { margin: 14px 0 0; color: var(--color-text-muted); font-size: 12px; }
+html:root body:has(.dashboard, .app-shell) .follow-up-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 48px 24px; text-align: center; }
+html:root body:has(.dashboard, .app-shell) .follow-up-empty p { margin: 0; color: var(--color-text-muted); }
+html:root body:has(.dashboard, .app-shell) .empty-icon { width: 48px; height: 48px; margin-bottom: 6px; border-radius: 50%; }
+html:root body:has(.dashboard, .app-shell) .empty-icon svg { width: 22px; height: 22px; }
+html:root body:has(.dashboard, .app-shell) .document-preview-card {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 16px 0;
+  padding: 20px; border: 1px dashed var(--color-border); border-radius: 12px;
+  background: var(--color-bg); text-align: center;
+}
+html:root body:has(.dashboard, .app-shell) .document-preview-card p { margin: 0; color: var(--color-text-muted); font-size: 12px; }
+html:root body:has(.dashboard, .app-shell) .document-preview-icon { width: 48px; height: 48px; border-radius: 12px; }
+html:root body:has(.dashboard, .app-shell) .health-dialog { width: min(440px, calc(100vw - 32px)); }
+
+@media (max-width: 900px) {
+  html:root body:has(.dashboard, .app-shell) .health-overview-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  html:root body:has(.dashboard, .app-shell) .patient-identity-card { padding: 16px; gap: 14px; }
+  html:root body:has(.dashboard, .app-shell) .identity-avatar { flex-basis: 52px; width: 52px; height: 52px; font-size: 17px; }
+  html:root body:has(.dashboard, .app-shell) .health-information-card,
+  html:root body:has(.dashboard, .app-shell) .health-documents-card,
+  html:root body:has(.dashboard, .app-shell) .health-timeline-card,
+  html:root body:has(.dashboard, .app-shell) .detail-panel { padding: 16px; }
+  html:root body:has(.dashboard, .app-shell) .health-event { grid-template-columns: 56px 32px minmax(0, 1fr); column-gap: 10px; }
+  html:root body:has(.dashboard, .app-shell) .health-event-icon { width: 32px; height: 32px; }
 }
