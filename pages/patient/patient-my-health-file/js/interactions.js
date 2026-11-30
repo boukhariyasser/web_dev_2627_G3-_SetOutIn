@@ -312,3 +312,4 @@ function renderPatientFollowups() {
 buildDynamicPatientLists();
 renderPatientFollowups();
 activateTab("overview");
+if (location.hash === "#help") openHealthDialog(helpDialog);
