@@ -1,8 +1,6 @@
 "use strict";
 
-/* SHIFAA | Follow-ups page (Lab 6)
-   Data comes from js/data.js (siteData.followups).
-   The HTML only holds an empty <tbody>; render() builds the rows. */
+/* Doctor follow-ups use the shared Shifaa patient records and follow-up tasks. */
 
 const FU_STATUS = {
   pending:   { label: "Pending",   className: "status--waiting" },
@@ -27,7 +25,9 @@ function el(tag, props = {}, ...children) {
 }
 const pad = (n, size = 2) => String(n).padStart(size, "0");
 const normalize = (t) => t.toLowerCase().trim();
-const patientCode = (f) => pad(f.patientNo, 4);
+const patientFor = (task) => siteData.patients.find((patient) => patient.id === task.patientId);
+const patientName = (task) => patientFor(task)?.name || "Unknown patient";
+const patientCode = (task) => task.patientId;
 const initialsOf = (name) =>
   name.trim().split(/\s+/).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
 
@@ -55,10 +55,10 @@ function buildRow(f) {
   row.append(
     el("td", { class: "patient-name" },
       el("span", { class: "patient-cell" },
-        el("span", { class: "visit__avatar", "aria-hidden": "true", text: initialsOf(f.name) }),
+        el("span", { class: "visit__avatar", "aria-hidden": "true", text: initialsOf(patientName(f)) }),
         el("span", { class: "patient-cell__info" },
-          el("strong", { text: f.name }),
-          el("small", { text: `Patient #${patientCode(f)}` })))),
+          el("strong", { text: patientName(f) }),
+          el("small", { text: `Patient ${patientCode(f)}` })))),
     el("td", {},
       el("time", { datetime: `${f.date}T${f.time}`, class: "followups-table__date" },
         el("strong", { text: formatDate(f.date) }),
@@ -76,12 +76,12 @@ function buildRow(f) {
 function matches(f) {
   const okStatus = fuState.status === "all" || f.status === fuState.status;
   const q = normalize(fuState.query);
-  const text = normalize(`${f.name} ${f.reason} patient #${patientCode(f)}`);
+  const text = normalize(`${patientName(f)} ${f.reason} patient ${patientCode(f)}`);
   return okStatus && (!q || text.includes(q));
 }
 
 function updateSummary() {              // totals, independent of the filters
-  const list = siteData.followups;
+  const list = siteData.followUpTasks;
   const count = (key) => list.filter((f) => f.status === key).length;
   const values = [count("pending"), count("confirmed"), count("completed"), list.length];
   document.querySelectorAll(".metrics--four .metric-card__value")
@@ -90,7 +90,7 @@ function updateSummary() {              // totals, independent of the filters
 
 function render() {
   const tbody = document.querySelector(".followups-table tbody");
-  const visible = [...siteData.followups]
+  const visible = [...siteData.followUpTasks]
     .sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`))
     .filter(matches);
 
@@ -123,7 +123,7 @@ document.head.append(el("style", { text: `
   .fu-dialog__actions .button { width: auto; }
   .fu-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
   .fu-field span { color: #6b7a90; }
-  .fu-field input { height: 38px; padding: 0 12px; border: 1px solid var(--color-border, #e3e8ef);
+  .fu-field input, .fu-field select { height: 38px; padding: 0 12px; border: 1px solid var(--color-border, #e3e8ef);
     border-radius: 8px; background: var(--color-surface, #fff); color: inherit; font: inherit; }
   .fu-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .fu-error { margin: 0; color: #c0392b; font-size: 14px; }
@@ -158,8 +158,8 @@ function openDetails(f) {
     el("div", { class: "fu-dialog__body" },
       el("h2", { id: "fu-details-title", text: "Follow-up details" }),
       el("div", { class: "fu-dialog__person" },
-        el("span", { class: "visit__avatar", "aria-hidden": "true", text: initialsOf(f.name) }),
-        el("div", {}, el("strong", { text: f.name }), el("small", { text: `Patient #${patientCode(f)}` }))),
+        el("span", { class: "visit__avatar", "aria-hidden": "true", text: initialsOf(patientName(f)) }),
+        el("div", {}, el("strong", { text: patientName(f) }), el("small", { text: `Patient ${patientCode(f)}` }))),
       el("dl", {},
         el("dt", { text: "Date" }),   el("dd", { text: formatDate(f.date) }),
         el("dt", { text: "Time" }),   el("dd", { text: formatTime(f.time) }),
@@ -174,7 +174,7 @@ document.querySelector(".followups-table tbody").addEventListener("click", (e) =
   if (!link) return;
   e.preventDefault();
   const id = Number(link.closest("tr").dataset.id);
-  const f = siteData.followups.find((item) => item.id === id);
+  const f = siteData.followUpTasks.find((item) => item.id === id);
   if (f) openDetails(f);
 });
 
@@ -185,12 +185,20 @@ function field(label, name, type, extra = {}) {
   return el("label", { class: "fu-field" }, el("span", { text: label }),
     el("input", { name, type, required: true, ...extra }));
 }
+function patientField() {
+  const select = el("select", { name: "patientId", required: true });
+  select.append(el("option", { value: "", text: "Choose a patient" }));
+  siteData.patients.forEach((patient) => select.append(
+    el("option", { value: patient.id, text: `${patient.name} · ${patient.id}` })
+  ));
+  return el("label", { class: "fu-field" }, el("span", { text: "Patient" }), select);
+}
 
 const newError = el("p", { class: "fu-error", role: "alert" });
 const cancelBtn = el("button", { type: "button", class: "button button--secondary", text: "Cancel" });
 const newForm = el("form", { class: "fu-dialog__body", novalidate: true },
   el("h2", { id: "fu-new-title", text: "New follow-up" }),
-  field("Patient name", "name", "text", { autocomplete: "off", maxlength: "60" }),
+  patientField(),
   el("div", { class: "fu-field-row" }, field("Date", "date", "date"), field("Time", "time", "time")),
   field("Reason", "reason", "text", { autocomplete: "off", maxlength: "80" }),
   newError,
@@ -205,35 +213,29 @@ document.querySelector(".page-heading .button--primary").addEventListener("click
   newDialog.showModal();
 });
 
-function patientNumberFor(name) {        // same name -> same patient number
-  const list = siteData.followups;
-  const existing = list.find((f) => normalize(f.name) === normalize(name));
-  return existing ? existing.patientNo : Math.max(0, ...list.map((f) => f.patientNo)) + 1;
-}
-
 newForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const data = new FormData(newForm);
-  const name = String(data.get("name")).trim().replace(/\s+/g, " ");
+  const patientId = String(data.get("patientId"));
+  const patient = siteData.patients.find((record) => record.id === patientId);
   const reason = String(data.get("reason")).trim();
   const date = String(data.get("date"));
   const time = String(data.get("time"));
 
   // Rule 1: all fields required
-  if (!name || !reason || !date || !time) {
+  if (!patient || !reason || !date || !time) {
     newError.textContent = "Please fill in all the fields.";
     return;
   }
   // Rule 2: one follow-up per time slot
-  if (siteData.followups.some((f) => f.date === date && f.time === time)) {
+  if (siteData.followUpTasks.some((f) => f.date === date && f.time === time)) {
     newError.textContent = "This time slot is already taken. Choose another time.";
     return;
   }
 
-  siteData.followups.push({
-    id: Math.max(0, ...siteData.followups.map((f) => f.id)) + 1,
-    patientNo: patientNumberFor(name),
-    name, date, time, reason,
+  siteData.followUpTasks.push({
+    id: Math.max(0, ...siteData.followUpTasks.map((f) => f.id)) + 1,
+    patientId, date, time, reason,
     status: "pending",
   });
   render();
