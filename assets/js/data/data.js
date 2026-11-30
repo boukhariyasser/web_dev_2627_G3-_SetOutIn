@@ -187,3 +187,10 @@ const siteData = {
     }
   ]
 };
+
+try {
+  const savedFollowUps = JSON.parse(localStorage.getItem("shifaaFollowUpTasks") || "null");
+  if (Array.isArray(savedFollowUps)) siteData.followUpTasks = savedFollowUps;
+} catch (error) {
+  // Keep the bundled demo records if browser storage is unavailable.
+}
