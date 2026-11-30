@@ -27,3 +27,12 @@ input,select,textarea{color:var(--shifaa-ink);background:#fff}
 .page-heading h1,.page-heading h2,.dashboard-intro h2{color:var(--shifaa-blue-deep)}
 .sidebar-foot,.sidebar__brand{color:var(--shifaa-muted)}
 @media(max-width:760px){.app-shell,.dashboard{min-width:0}.sidebar{max-width:100%}.topbar{gap:12px;flex-wrap:wrap}.main-content,.main{padding-inline:16px}}
+
+/* Shared follow-up presentation */
+.patient-followup-list{display:grid;gap:10px;list-style:none;margin:16px 0 0;padding:0}
+.patient-followup-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--shifaa-line);border-radius:12px;background:var(--shifaa-surface)}
+.patient-followup-item strong{color:var(--shifaa-ink)}
+.patient-followup-item p{margin:5px 0 0;color:var(--shifaa-muted);font-size:13px}
+.patient-followup-status{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:#e9f4f7;color:var(--shifaa-blue);font-size:12px;font-weight:700}
+.patient-followup-empty{padding:16px;color:var(--shifaa-muted);text-align:center}
+@media(max-width:520px){.patient-followup-item{align-items:flex-start;flex-direction:column}}
