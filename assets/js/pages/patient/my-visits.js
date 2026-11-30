@@ -8,6 +8,7 @@
   const buttons = document.querySelectorAll(".visits-filter");
   const title = document.getElementById("recent-title");
   let mode = "recent";
+  const patientId = getCurrentPatientId();
 
   /* One visit -> one <li> (same classes as the original HTML) */
   function createVisitItem(enc, isLatest) {
@@ -27,7 +28,7 @@
 
   function render() {
     const mine = sortedEncounters().filter(function (e) {
-      return e.patientId === siteData.currentPatientId;
+      return e.patientId === patientId;
     });
     const shown = mode === "recent" ? mine.slice(0, RECENT_COUNT) : mine;
 
