@@ -81,7 +81,7 @@ const patients = [
 
 افتح الملف:
 
-`js/data.js`
+`assets/js/data/data.js`
 
 ستجد كائناً واحداً اسمه `siteData`:
 
@@ -184,7 +184,7 @@ const allPatientNames = document.querySelectorAll(".patient-name");
 
 في صفحة المريض، افتح:
 
-`patient-my-health-file/js/app.js`
+`pages/patient/patient-my-health-file/js/app.js`
 
 ستجد:
 
@@ -205,7 +205,7 @@ document.querySelector("#patientId").textContent = patientProfile.id;
 
 مثال من صفحة الطبيب:
 
-`doctor-patients/js/app.js`
+`pages/doctor/doctor-patients/js/app.js`
 
 ```js
 const patientRows = document.querySelectorAll("[data-patient-index]");
@@ -309,7 +309,7 @@ const availableCount = availableDocuments.length;
 
 افتح:
 
-`js/auth.js`
+`assets/js/shared/auth.js`
 
 ```js
 function findAccount(username, password) {
@@ -359,12 +359,12 @@ simulateLogin("samir", "wrong")
 
 `defer` يعني أن المتصفح ينزّل ملفات JavaScript ويؤجل تنفيذها إلى ما بعد قراءة HTML، مع الحفاظ على ترتيب السكربتات.
 
-للتجربة العملية دون تشغيل أحداث Week 8، افتح من الصفحة الرئيسية أحد الملفين داخل مجلد `week7`:
+للتجربة العملية استخدم صفحات Shifaa المدمجة:
 
-- `week7/doctor-patients.html`
-- `week7/my-health-file.html`
+- `pages/doctor/doctor-patients/index.html`
+- `pages/patient/patient-my-health-file/index.html`
 
-هذه الصفحات تحمل `data.js` و`auth.js` و`app.js` فقط. لا تحتاج إلى حذف أو تعليق سطر من HTML؛ صفحات Week 7 منفصلة عن النسخة التفاعلية.
+تستخدم الصفحتان بيانات ومصادقة مشتركة، ثم تحمّلان `app.js` و`interactions.js` الخاصين بدور كل مستخدم. كانت صفحات Week 7 السابقة نسخاً مكررة؛ دُمج سلوك DOM المفيد في هاتين الصفحتين وأزيلت النسخ المنفصلة.
 
 ## 11. Week 8 — ما هو Event؟
 
@@ -412,11 +412,11 @@ document.querySelector("main").appendChild(newParagraph);
 
 في Shifaa أنشأنا صفوف المرضى بهذه الطريقة في:
 
-`doctor-patients/js/interactions.js`
+`pages/doctor/doctor-patients/js/interactions.js`
 
 كما أنشأنا صفوف الوثائق وأحداث الـ Timeline في:
 
-`patient-my-health-file/js/interactions.js`
+`pages/patient/patient-my-health-file/js/interactions.js`
 
 الدالتان `replaceChildren()` و`appendChild()` تسمحان بإعادة بناء القائمة حسب البيانات الحالية.
 
