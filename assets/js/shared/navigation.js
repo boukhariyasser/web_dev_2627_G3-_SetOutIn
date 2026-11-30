@@ -48,6 +48,7 @@
     accountLink.textContent = (session.name || (role === "patient" ? "Patient" : "Doctor")) + "  ▾";
     if (accountLink.tagName === "A") accountLink.setAttribute("href", rootTarget(profilePath));
     accountLink.removeAttribute("data-switch");
+    if (accountLink.tagName === "BUTTON") accountLink.addEventListener("click", function () { location.assign(rootTarget(profilePath)); });
   }
   var profileAccount = document.querySelector("a.account");
   if (profileAccount) profileAccount.setAttribute("href", rootTarget(profilePath));
