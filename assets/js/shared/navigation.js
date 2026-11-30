@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var scriptUrl = document.currentScript && document.currentScript.src;
-  var appBase = new URL("../../", scriptUrl || location.href);
+  var appBase = new URL("../../../", scriptUrl || location.href);
   var rootTarget = function (path) { return new URL(path, appBase).pathname; };
   var pathname = location.pathname;
   var role = document.body.dataset.shifaaRole ||
