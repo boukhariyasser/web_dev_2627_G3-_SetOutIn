@@ -6,6 +6,17 @@
   var pathname = location.pathname;
   var role = document.body.dataset.shifaaRole ||
     (pathname.indexOf("/pages/patient/") >= 0 || /notifpat\.html$/.test(pathname) || /patient\.html$/.test(pathname) ? "patient" : "doctor");
+  var loginTarget = rootTarget("pages/auth/login.html");
+  var session = null;
+  try { session = JSON.parse(localStorage.getItem("shifaaSession") || "null"); } catch (error) {}
+  if (!session || !["doctor","patient"].includes(session.role) || !Number.isInteger(Number(session.accountId))) {
+    if (location.pathname !== loginTarget) location.replace(loginTarget);
+    return;
+  }
+  if (session.role !== role) {
+    location.replace(rootTarget(session.role === "patient" ? "pages/patient/patient-my-health-file/index.html" : "pages/doctor/doctor-patients/index.html"));
+    return;
+  }
   var doctorItems = [
     { key: "patients", label: "Patients", path: "pages/doctor/doctor-patients/index.html", match: ["pages/doctor/doctor-patients/index.html", "docs/doctor.html"], icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' },
     { key: "encounters", label: "Encounters", path: "pages/doctor/encounter.html", match: ["pages/doctor/encounter.html", "pages/doctor/encounter-details.html"], icon: '<path d="M7 3v4M17 3v4M4 9h16M5 5h14a2 2 0 0 1 2 2v12H3V7a2 2 0 0 1 2-2Z"/><path d="m8 14 2 2 5-5"/>' },
@@ -32,6 +43,14 @@
       item.icon + '</svg><span>' + item.label + '</span></a>';
   }).join("");
   var profilePath = role === "patient" ? "pages/patient/profile.html" : "pages/doctor/profile.html";
+  var accountLink = document.querySelector(".account-switch, #accountSwitch, .account-name");
+  if (accountLink) {
+    accountLink.textContent = (session.name || (role === "patient" ? "Patient" : "Doctor")) + "  ▾";
+    accountLink.setAttribute("href", rootTarget(profilePath));
+    accountLink.removeAttribute("data-switch");
+  }
+  var profileAccount = document.querySelector(".account");
+  if (profileAccount) profileAccount.setAttribute("href", rootTarget(profilePath));
   sidebar.className = "sidebar shifaa-sidebar";
   sidebar.setAttribute("aria-label", role === "patient" ? "Patient workspace navigation" : "Doctor workspace navigation");
   sidebar.innerHTML = '<div class="brand"><a href="' + rootTarget(logoTarget) + '" aria-label="Shifaa workspace"><img src="' +
