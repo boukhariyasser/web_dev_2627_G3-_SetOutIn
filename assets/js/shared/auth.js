@@ -6,3 +6,14 @@ function simulateLogin(username,password){const a=findAccount(username,password)
 function getCurrentShifaaAccount(){const s=readShifaaSession();return s&&typeof siteData!=="undefined"?siteData.accounts.find(a=>a.id===s.accountId)||null:null;}
 function clearShifaaSession(){try{localStorage.removeItem(SHIFAA_SESSION_KEY);}catch(e){}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-shifaa-logout]"))clearShifaaSession();});
+
+function getCurrentPatientProfile() {
+  const account = getCurrentShifaaAccount();
+  if (!account || account.role !== "patient" || typeof siteData === "undefined") return null;
+  const patient = siteData.patients.find(function (item) { return item.name === account.name; });
+  return patient ? Object.assign({}, patient, { email: account.email || "", address: account.address || "" }) : null;
+}
+function getCurrentPatientId() {
+  const patient = getCurrentPatientProfile();
+  return patient ? patient.id : "";
+}
