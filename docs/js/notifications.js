@@ -65,7 +65,7 @@ function visibleNotifications() {
   const q = query.toLowerCase();
   return allNotifications().filter((n) =>
     n.audience === audience &&
-    (audience !== "patient" || !n.patientName || !user || n.patientName === user.name) &&
+    (audience !== "patient" || (user && n.patientName === user.name)) &&
     (filter === "all" || !n.read) &&
     (!q || n.title.toLowerCase().includes(q) || n.text.toLowerCase().includes(q))
   ).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -73,7 +73,6 @@ function visibleNotifications() {
 
 function render() {
   const items = visibleNotifications();
-  const empty = el("li", "notifications-empty", filter === "unread" ? "You are all caught up." : "No notifications.");
   if (items.length === 0) {
     let message = "No notifications.";
     if (query) message = "No notification matches your search.";
@@ -105,7 +104,7 @@ markReadButton.addEventListener("click", () => {
   });
   const events = getEventNotifications();
   events.forEach((n) => {
-    if (n.audience === audience && (audience !== "patient" || !n.patientName || !user || n.patientName === user.name)) n.read = true;
+    if (n.audience === audience && (audience !== "patient" || (user && n.patientName === user.name))) n.read = true;
   });
   saveEventNotifications(events);
   render();                                      // 2. show it again
