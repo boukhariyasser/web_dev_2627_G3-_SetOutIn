@@ -36,14 +36,31 @@
       <div class="sidebar-foot" id="sidebarFoot">SHIFAA • CARE COORDINATION</div>
     </aside>
 
-    <div class="workspace">
+     <div class="workspace">
+
       <header class="topbar">
-        <div class="topbar-title" id="topbarTitle">Referrals</div>
-        <div class="topbar-tools" id="topbarTools">
-          <label class="global-search"><svg><use href="#i-search"></use></svg><input id="globalSearch" type="search" placeholder="Search patients or referrals" aria-label="Search patients or referrals"></label>
-          <a class="account-name account-switch" id="accountSwitch" href="patient-referrals.html" data-switch="patient">Dr. Samir Bensaid&nbsp; ▾</a>
-        </div>
+        <h1 class="topbar__title">Referrals</h1>
+
+        <form class="search" role="search">
+          <label class="search__label" for="patient-search">
+            Search patients or referrals
+          </label>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+          <input id="patient-search" type="search"
+                 placeholder="Search patients or referrals">
+        </form>
+
+        <button class="account" type="button" aria-label="Doctor account">
+          <span>Dr. Samir Bensaid</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m7 10 5 5 5-5"/>
+          </svg>
+        </button>
       </header>
+
 
       <main class="main-content" id="mainContent">
         <section class="screen-view" id="view-doctor-referrals">

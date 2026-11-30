@@ -40,14 +40,32 @@
       <div class="sidebar-foot" id="sidebarFoot">Your care, connected.</div>
     </aside>
 
-    <div class="workspace">
-      <header class="topbar">
-        <div class="topbar-title" id="topbarTitle">Referrals</div>
-        <div class="topbar-tools patient-tools" id="topbarTools">
-          <button class="help-button" id="helpButton" aria-label="Help"><svg><use href="#i-help"></use></svg></button>
-          <a class="account-name account-switch" id="accountSwitch" href="doctor-referrals.html" data-switch="doctor">Ahmed Benali&nbsp; ▾</a>
-        </div>
-      </header>
+    <!-- Workspace -->
+      <div class="workspace">
+        <header class="topbar topbar--patient">
+          <h1 class="topbar__title">Referrals</h1>
+
+          <div class="patient-topbar__actions">
+            <button
+              class="patient-topbar__help"
+              type="button"
+              aria-label="Help"
+            >
+              ?
+            </button>
+
+            <button
+              class="account"
+              type="button"
+              aria-label="Ahmed Benali account"
+            >
+              <span>Ahmed Benali</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </button>
+          </div>
+        </header>
 
       <main class="main-content" id="mainContent">
         <section class="screen-view" id="view-patient-referrals">
