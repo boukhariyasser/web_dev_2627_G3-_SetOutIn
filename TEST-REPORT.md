@@ -1,4 +1,6 @@
-# Shifaa Lab 6 — Test Report
+# Historical Shifaa Lab 6 Test Report
+
+> This report records the earlier Lab 6 snapshot. Its browser results are not verification of the current reorganized branch.
 
 ## Automated checks passed
 
@@ -13,7 +15,7 @@
 - Doctor browser tests passed: initial patient list, search, completed filter, name sort, adding a patient, pagination and profile dialog.
 - Patient browser tests passed: tab switching, document and timeline list creation, document preview, unavailable-document feedback and Help dialog.
 - All four page variants were checked at 1440, 1024, 768, 390 and 320 CSS pixels. Document and body widths matched each viewport, so the pages did not introduce page-level horizontal overflow at those widths.
-- The supplied Shifaa SVG is used byte-for-byte as `assets/logo.svg`; Chromium loaded the image at 140 × 66 pixels.
+- The current application references the official logo at `assets/images/logo/mainlogo.png`. This repository reference audit is static; the current rendered image was not browser-tested.
 - HTML, CSS and JavaScript source files contain no comments.
 - All local HTML asset references resolve to existing package files.
 - The final ZIP passes `unzip -t`.
