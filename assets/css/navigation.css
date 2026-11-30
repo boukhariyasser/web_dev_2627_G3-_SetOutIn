@@ -228,3 +228,81 @@ html body[data-shifaa-role] :where(h1,h2,h3,h4,h5,h6) {
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+
+
+/* SHIFAA CROSS-PAGE VISUAL CONSISTENCY
+   Shared typography, content rhythm and surface treatment for every signed-in page.
+   Page-specific styles remain responsible for their unique content and layouts. */
+:root {
+  --shifaa-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --shifaa-text-xs: 12px;
+  --shifaa-text-sm: 13px;
+  --shifaa-text-base: 14px;
+  --shifaa-text-lg: 16px;
+  --shifaa-heading-sm: 18px;
+  --shifaa-heading-md: 22px;
+  --shifaa-heading-lg: 28px;
+  --shifaa-content-width: 1440px;
+  --shifaa-content-gutter: clamp(16px, 3vw, 36px);
+  --shifaa-card-radius: 14px;
+  --shifaa-card-border: 1px solid var(--shifaa-line);
+  --shifaa-card-shadow: 0 6px 22px rgba(20, 55, 75, .06);
+}
+html body[data-shifaa-role] {
+  font-family: var(--shifaa-font) !important;
+  font-size: var(--shifaa-text-base) !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+}
+html body[data-shifaa-role] :where(h1,h2,h3,h4,h5,h6,p,a,button,input,select,textarea,label,small,strong,em,span,li,th,td,legend,summary,figcaption) {
+  font-family: var(--shifaa-font) !important;
+}
+html body[data-shifaa-role] :where(.main-content,.main,.patient-main) {
+  width: 100%;
+  max-width: var(--shifaa-content-width);
+  margin-inline: auto;
+  padding: clamp(20px, 3vw, 36px) var(--shifaa-content-gutter) !important;
+}
+html body[data-shifaa-role] :where(.page-heading h1,.dashboard-intro h2,.topbar-title,.topbar__title) {
+  color: var(--shifaa-ink) !important;
+  font-size: var(--shifaa-heading-lg) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.025em !important;
+}
+html body[data-shifaa-role] :where(.page-heading p,.dashboard-intro p) {
+  color: var(--shifaa-muted) !important;
+  font-size: var(--shifaa-text-sm) !important;
+  line-height: 1.55 !important;
+}
+html body[data-shifaa-role] :where(.panel,.card,.dashboard-card,.encounter-panel,.referrals-panel,.directory-panel,.patient-identity-card,.settings-card,.health-information-card,.health-documents-card,.health-timeline-card,.visits-history,.documents-patient,.detail-panel) {
+  border-color: var(--shifaa-line) !important;
+  border-radius: var(--shifaa-card-radius) !important;
+  box-shadow: var(--shifaa-card-shadow) !important;
+}
+html body[data-shifaa-role] :where(button,.button,.btn,.shifaa-button,input,select,textarea) {
+  font-family: var(--shifaa-font) !important;
+}
+html body[data-shifaa-role] :where(input,select,textarea) {
+  border-color: var(--shifaa-line);
+}
+html body[data-shifaa-role] :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible) {
+  outline: 3px solid rgba(28,159,162,.3);
+  outline-offset: 2px;
+}
+@media (max-width: 820px) {
+  html body[data-shifaa-role] :where(.main-content,.main,.patient-main) {
+    padding: 22px 18px !important;
+  }
+  html body[data-shifaa-role] :where(.page-heading h1,.dashboard-intro h2,.topbar-title,.topbar__title) {
+    font-size: 23px !important;
+  }
+}
+@media (max-width: 520px) {
+  html body[data-shifaa-role] :where(.main-content,.main,.patient-main) {
+    padding: 18px 14px !important;
+  }
+  html body[data-shifaa-role] :where(.page-heading h1,.dashboard-intro h2) {
+    font-size: 21px !important;
+  }
+}
