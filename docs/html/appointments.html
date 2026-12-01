@@ -14,6 +14,18 @@
   <script src="../js/auth.js" defer></script>
   <script src="../js/app.js" defer></script>
 </head>
+<dialog class="detail-dialog" id="detail-dialog"
+        aria-labelledby="detail-title">
+  <div class="dialog-heading">
+    <div>
+      <p class="dialog-kicker">RECORDED VISIT</p>
+      <h2 id="detail-title">Visit details</h2>
+    </div>
+    <button class="dialog-close" id="close-detail" type="button"
+            aria-label="Close details">×</button>
+  </div>
+  <div class="detail-body" id="detail-body"></div>
+</dialog>
 <body class="page-appointments page-readable">
   <div class="dashboard">
     <aside class="sidebar">
