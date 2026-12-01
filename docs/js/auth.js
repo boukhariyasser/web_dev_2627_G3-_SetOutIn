@@ -1,10 +1,13 @@
 "use strict";
 
-// Returns the first account with this user name AND this password, or undefined.
+// DEMO ONLY: real apps store hashed passwords on a server, never in frontend JS.
+// Returns the first account whose email (or user name) AND password match, or undefined.
 function findAccount(identifier, password) {
   const id = identifier.trim().toLowerCase();
   return siteData.accounts.find(
-    (a) => (a.email.toLowerCase() === id || a.username === id) && a.password === password
+    (account) =>
+      (account.email.toLowerCase() === id || account.username === id) &&
+      account.password === password
   );
 }
 

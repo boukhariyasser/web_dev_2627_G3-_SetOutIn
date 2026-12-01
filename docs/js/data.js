@@ -11,16 +11,17 @@ const siteData = {
   // Doctor shown in the doctor workspace (encounter pages)
   currentDoctor: "Dr. Samir Bensaid",
 
+  // DEMO ONLY: fake passwords (doctor123 / patient123). Real apps store hashed passwords on a server, never in frontend JS.
   // patientCode links a patient account to the "SH-xxxxx" ids used in patients / encounters / documents
   accounts: [
-    { id: 1, name: "Dr. Samir Bensaid", address: "10 rue Larbi Ben M'hidi, Algiers",   email: "samir@example.dz",   username: "samir",   password: "Shifaa2026!", role: "doctor" },
-    { id: 2, name: "Ahmed Benali",      address: "12 rue Didouche, Algiers",           email: "ahmed@example.dz",   username: "ahmed",   password: "Care4ever",   role: "patient", patientCode: "SH-00124" },
-    { id: 3, name: "Lina Haddad",       address: "5 avenue de l'ALN, Oran",            email: "lina@example.dz",    username: "lina",    password: "Loop2026!",   role: "patient", patientCode: "SH-00125" },
-    { id: 4, name: "Yacine Karim",      address: "8 rue des Frères Bouadou, Blida",    email: "yacine@example.dz",  username: "yacine",  password: "Visit2026",   role: "patient", patientCode: "SH-00126" },
-    { id: 5, name: "Meriem Ali",        address: "3 boulevard Zighoud Youcef, Annaba", email: "meriem@example.dz",  username: "meriem",  password: "Health2026",  role: "patient", patientCode: "SH-00127" },
+    { id: 1, name: "Dr. Samir Bensaid", address: "10 rue Larbi Ben M'hidi, Algiers",   email: "samir@example.dz",   username: "samir",   password: "doctor123", role: "doctor" },
+    { id: 2, name: "Ahmed Benali",      address: "12 rue Didouche, Algiers",           email: "ahmed@example.dz",   username: "ahmed",   password: "patient123",   role: "patient", patientCode: "SH-00124" },
+    { id: 3, name: "Lina Haddad",       address: "5 avenue de l'ALN, Oran",            email: "lina@example.dz",    username: "lina",    password: "patient123",   role: "patient", patientCode: "SH-00125" },
+    { id: 4, name: "Yacine Karim",      address: "8 rue des Frères Bouadou, Blida",    email: "yacine@example.dz",  username: "yacine",  password: "patient123",   role: "patient", patientCode: "SH-00126" },
+    { id: 5, name: "Meriem Ali",        address: "3 boulevard Zighoud Youcef, Annaba", email: "meriem@example.dz",  username: "meriem",  password: "patient123",  role: "patient", patientCode: "SH-00127" },
     // Extra accounts that only existed in the first data file (role not given there)
-    { id: 6, name: "Nadia Haddad",      address: "5 Boulevard Colonel Amirouche, Algiers", email: "nadia.haddad@shifaa.dz",    username: "nhaddad",    password: "care2026",  role: "doctor" },
-    { id: 7, name: "Karim Messaoudi",   address: "27 Rue Larbi Ben M'hidi, Oran",          email: "karim.messaoudi@shifaa.dz", username: "kmessaoudi", password: "shifaa456", role: "doctor" },
+    { id: 6, name: "Nadia Haddad",      address: "5 Boulevard Colonel Amirouche, Algiers", email: "nadia.haddad@shifaa.dz",    username: "nhaddad",    password: "doctor123",  role: "doctor" },
+    { id: 7, name: "Karim Messaoudi",   address: "27 Rue Larbi Ben M'hidi, Oran",          email: "karim.messaoudi@shifaa.dz", username: "kmessaoudi", password: "doctor123", role: "doctor" },
   ],
 
   patients: [
