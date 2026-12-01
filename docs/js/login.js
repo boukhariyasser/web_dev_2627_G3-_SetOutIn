@@ -119,6 +119,10 @@ modeToggle.addEventListener("click", () => {
   message.textContent = "";
   passwordInput.value = "";
   render();
+  const card = document.querySelector(".auth-card");
+  card.classList.remove("is-switching");
+  void card.offsetWidth;
+  card.classList.add("is-switching");
 });
 
 showButton.addEventListener("click", () => {

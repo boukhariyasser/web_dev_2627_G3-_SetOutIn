@@ -10,7 +10,7 @@
   <script src="../js/auth.js" defer></script>
   <script src="../js/app.js" defer></script>
   
-  <script src="../js/interactions.js" defer></script>
+  <script src="../js/interactions.js?v=profile-popup-20261201" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -95,7 +95,22 @@
     </div>
   </div>
   <dialog class="dialog" id="addPatientDialog"><form id="addPatientForm"><button class="dialog-close" type="button" data-close="addPatientDialog" aria-label="Close">×</button><p class="eyebrow">DOCTOR WORKSPACE</p><h2>Add patient</h2><p class="dialog-copy">Create a patient entry in this front-end demonstration.</p><label class="form-field"><span>Patient name</span><input id="newPatientName" required placeholder="Full name" /></label><label class="form-field"><span>SHIFAA Patient ID</span><input id="newPatientId" required pattern="SH-[0-9]{5}" title="Use the format SH-00129" placeholder="SH-00129" autocomplete="off" /></label><label class="form-field"><span>Last activity</span><input id="newPatientActivity" value="Patient added · Today" /></label><div class="dialog-actions"><button class="button button-secondary" type="button" data-close="addPatientDialog">Cancel</button><button class="button button-primary" type="submit">Add patient</button></div></form></dialog>
-  <dialog class="dialog" id="profileDialog" aria-labelledby="profilePatientName"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button><p class="eyebrow" id="profilePatientId">SH-00124</p><h2 id="profilePatientName">Ahmed Benali</h2><p class="dialog-copy" id="profilePatientActivity">Patient activity</p><div class="profile-meta"><span>Workspace</span><strong>Doctor patient directory</strong><span>Record type</span><strong>Demonstration patient record</strong></div><button class="button button-primary" type="submit">Done</button></form></dialog>
+  <dialog class="dialog" id="profileDialog" aria-labelledby="profilePatientName">
+  <form method="dialog">
+    <button class="dialog-close" aria-label="Close">×</button>
+    <p class="eyebrow" id="profilePatientId">SH-00124</p>
+    <h2 id="profilePatientName">Ahmed Benali</h2>
+    <p class="dialog-copy" id="profilePatientActivity">Patient activity</p>
+    <div class="profile-meta">
+      <span>Workspace</span><strong>Doctor patient directory</strong>
+      <span>Record type</span><strong>Demonstration patient record</strong>
+    </div>
+    <div class="dialog-actions">
+      <a class="button button-secondary" id="recordPatientEncounter" href="encounter.html">View latest encounter</a>
+      <button class="button button-primary" type="submit">Done</button>
+    </div>
+  </form>
+</dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
