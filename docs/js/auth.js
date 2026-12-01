@@ -1,9 +1,10 @@
 "use strict";
 
 // Returns the first account with this user name AND this password, or undefined.
-function findAccount(username, password) {
+function findAccount(identifier, password) {
+  const id = identifier.trim().toLowerCase();
   return siteData.accounts.find(
-    (account) => account.username === username && account.password === password
+    (a) => (a.email.toLowerCase() === id || a.username === id) && a.password === password
   );
 }
 

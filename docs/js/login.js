@@ -77,10 +77,25 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   message.textContent = "";
   if (!form.reportValidity()) return;
-  message.textContent = isSignup
-    ? "Demo only: your details were not sent or saved. Connect a secure sign-up service to enable account creation."
-    : "Demo only: authentication is not connected, so no sign-in was attempted.";
-  message.classList.remove("is-error");
+
+  if (!isSignup) {
+    const account = findAccount(document.querySelector("#email").value, password.value);
+    if (!account) {
+      message.textContent = "Incorrect email or password.";
+      message.classList.add("is-error");
+      return;
+    }
+    if (account.role !== roleName()) {
+      message.textContent = `This is a ${account.role} account. Select "${account.role}" above.`;
+      message.classList.add("is-error");
+      return;
+    }
+    saveSession(account);
+    location.href = account.role === "doctor" ? "doctor.html" : "patient.html";
+    return;
+  }
+
+  message.textContent = "Demo only: your details were not saved.";
 });
 
 updateFields();
