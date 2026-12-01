@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>My Follow-up — Shifaa Patient Space</title>
+  <link rel="icon" href="../../assets/Shifaa-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles_unified.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/patient-followup.js" defer></script>
+
+</head>
+<body class="page-patient-followup">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 4.2-8.8 10.1-8.8 10.1S3.2 12.9 3.2 8.7A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6zM14 3.5V8h4.5M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-referral" viewBox="0 0 24 24"><path d="M4 7h5l3 10h8"/><path d="m16 13 4 4-4 4"/><path d="m8 4 2 3-3 3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 14l2.1 2.1 5-5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.4a7 7 0 0 1 14 0V21"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.3 1.2-2 1.6-2 3M12 17.4v.1"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><a href="patient.html"><img src="../../assets/Shifaa.png" alt="Shifaa"></a></div>
+      <div class="workspace-label">PATIENT SPACE</div>
+      <div class="sidebar-divider"></div>
+      <nav class="primary-nav" aria-label="Patient navigation">
+        <a class="nav-link" href="patient.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Overview</span></a>
+        <a class="nav-link active" href="myhealthfile.html" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="#i-file"/></svg><span>Health File</span></a>
+        <a class="nav-link" href="patient-referrals.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-referral"/></svg><span>Referrals</span></a>
+        <a class="nav-link" href="my-visits.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Appointments</span></a>
+        <a class="nav-link" href="notifpat.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Notifications</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-divider"></div>
+        <a class="nav-link profile-link" href="patient-profile.html"><svg class="nav-icon" aria-hidden="true"><use href="#i-user"/></svg><span>Profile &amp; settings</span></a>
+      </div>
+      <div class="sidebar-foot">Your care, connected.</div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <h1 class="topbar-title">Health File</h1>
+        <div class="topbar-tools">
+          <button class="help-button" type="button" aria-label="Help"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+          <button class="account-button" type="button"><span id="header-patient-name">Ahmed Benali</span> <span aria-hidden="true">⌄</span></button>
+        </div>
+      </header>
+
+      <main class="main-content patient-followup-main">
+        <div class="patient-followup-intro">
+          <a class="patient-followup-back" href="myhealthfile.html">← Back to health file</a>
+          <h2>My follow-up</h2>
+          <p>Review care instructions and follow-up actions shared by your healthcare team.</p>
+        </div>
+
+        <section class="panel patient-followup-identity" aria-label="Patient information">
+          <div>
+            <strong id="patient-name">Ahmed Benali</strong>
+            <small>SHIFAA Patient ID: <span id="patient-code">SH-00124</span></small>
+          </div>
+          <span>Your personal health information</span>
+        </section>
+
+        <section class="panel patient-followup-card" aria-labelledby="followup-title">
+          <header class="patient-followup-heading">
+            <h2 id="followup-title">Your care actions</h2>
+            <p>Tasks and reminders that are part of your care plan.</p>
+          </header>
+          <ol class="patient-followup-list" id="patient-followup-list" aria-live="polite"></ol>
+          <p class="patient-followup-note">For clarification about an instruction or task, contact your healthcare provider.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+
