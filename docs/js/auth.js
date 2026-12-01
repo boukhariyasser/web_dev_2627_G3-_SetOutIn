@@ -102,33 +102,34 @@ async function createAccount({ role, name, email, password, phone, details }) {
   return account;
 }
 
-// ---- Session: only the id, and it ends when the tab is closed ----
 function saveSession(account) {
   try {
+    localStorage.setItem(SESSION_KEY, String(account.id));
     sessionStorage.setItem(SESSION_KEY, String(account.id));
     return true;
   } catch (err) {
-    return false;
+    try {
+      sessionStorage.setItem(SESSION_KEY, String(account.id));
+      return true;
+    } catch (sessionErr) {
+      return false;
+    }
   }
 }
 
 function getCurrentUser() {
   try {
-    const id = Number(sessionStorage.getItem(SESSION_KEY));
-    return siteData.accounts.find((a) => a.id === id) || null;
+    const id = Number(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY));
+    return siteData.accounts.find((account) => account.id === id) || null;
   } catch (err) {
     return null;
   }
 }
 
 function signOut() {
-  try {
-    sessionStorage.removeItem(SESSION_KEY);
-  } catch (err) {
-    /* nothing to remove */
-  }
+  try { localStorage.removeItem(SESSION_KEY); } catch (err) { /* ignore */ }
+  try { sessionStorage.removeItem(SESSION_KEY); } catch (err) { /* ignore */ }
 }
-
 // Resolve the patient associated with the signed-in session. The demo patient
 // remains the fallback only when no patient session exists.
 function getCurrentPatient() {
@@ -174,3 +175,4 @@ document.addEventListener("DOMContentLoaded", () => {
   link.addEventListener("click", signOut);
   footer.insertBefore(link, footer.querySelector(".sidebar__brand"));
 });
+
