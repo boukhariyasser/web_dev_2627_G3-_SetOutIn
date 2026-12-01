@@ -1,187 +1,139 @@
 "use strict";
 
+// Login page: switches between sign in / sign up and doctor / patient.
+// Needs data.js and auth.js to be loaded first.
+
 const form = document.querySelector("#auth-form");
-const roleButtons = [...document.querySelectorAll(".role-option")];
-const signupFields = [...document.querySelectorAll(".signup-only")];
-const doctorFields = document.querySelector(".doctor-fields");
-const patientFields = document.querySelector(".patient-fields");
-const title = document.querySelector("#form-title");
-const description = document.querySelector("#form-description");
-const submitLabel = document.querySelector("#submit-label");
+const roleButtons = document.querySelectorAll(".role-option");
 const modeToggle = document.querySelector("#mode-toggle");
-const switchPrompt = document.querySelector("#switch-prompt");
 const message = document.querySelector("#form-message");
-const password = document.querySelector("#password");
-const email = document.querySelector("#email");
-const roleName = () => document.querySelector(".role-option.is-selected").dataset.role;
-let isSignup = false;
+const submitButton = document.querySelector(".submit-button");
+const passwordInput = document.querySelector("#password");
+const showButton = document.querySelector(".show-password");
 
-function showMessage(text, isError = false) {
-  message.textContent = text;
-  message.classList.toggle("is-error", isError);
-}
+let role = "doctor";
+let mode = "signin"; // "signin" | "signup"
 
-function updateFields() {
-  const role = roleName();
-  signupFields.forEach((field) => { field.hidden = !isSignup; });
-  // Apply role-specific visibility after the generic signup toggle.
-  doctorFields.hidden = !(isSignup && role === "doctor");
-  patientFields.hidden = !(isSignup && role === "patient");
-  document.querySelector("#full-name").required = isSignup;
-  document.querySelector("#specialty").required = isSignup && role === "doctor";
-  document.querySelector("#license").required = isSignup && role === "doctor";
-  document.querySelector("#privacy-check").required = isSignup;
-  password.autocomplete = isSignup ? "new-password" : "current-password";
-  password.minLength = isSignup ? 8 : 1;
-  document.querySelector("#forgot-link").hidden = isSignup;
-  title.textContent = isSignup ? "Create your " + role + " account" : "Sign in to your account";
-  description.textContent = isSignup
-    ? (role === "patient"
-        ? "Create a local demo account. Optional health details are not saved."
-        : "Set up a local demo account for the care team workspace.")
-    : "Choose how you use SHIFAA to continue.";
-  submitLabel.textContent = isSignup ? "Create account" : "Sign in";
-  switchPrompt.textContent = isSignup ? "Already have an account?" : "New to SHIFAA?";
-  modeToggle.textContent = isSignup ? "Sign in" : "Create an account";
-  showMessage("");
-}
+const value = (selector) => document.querySelector(selector).value;
 
-function bytesToHex(bytes) {
-  return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
+function render() {
+  const signup = mode === "signup";
 
-function hexToBytes(hex) {
-  return new Uint8Array(hex.match(/.{2}/g).map((byte) => Number.parseInt(byte, 16)));
-}
-
-async function hashPassword(value, salt) {
-  const material = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(value),
-    "PBKDF2",
-    false,
-    ["deriveBits"]
-  );
-  const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" },
-    material,
-    256
-  );
-  return bytesToHex(new Uint8Array(bits));
-}
-
-async function verifyPassword(account, value) {
-  if (account.password) return account.password === value;
-  if (!account.passwordHash || !account.passwordSalt) return false;
-  return (await hashPassword(value, hexToBytes(account.passwordSalt))) === account.passwordHash;
-}
-
-function goToPortal(account) {
-  saveSession(account);
-  window.location.href = account.role === "doctor" ? "doctor.html" : "patient.html";
-}
-
-roleButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    roleButtons.forEach((option) => {
-      const selected = option === button;
-      option.classList.toggle("is-selected", selected);
-      option.setAttribute("aria-pressed", String(selected));
-    });
-    if (button.dataset.role === "doctor") {
-      patientFields.querySelectorAll("input, textarea, select").forEach((field) => { field.value = ""; });
-      patientFields.querySelector("details").open = false;
-    } else {
-      doctorFields.querySelectorAll("input, select").forEach((field) => { field.value = ""; });
-    }
-    updateFields();
+  roleButtons.forEach((button) => {
+    const selected = button.dataset.role === role;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
   });
+
+  document.querySelectorAll(".signup-only").forEach((node) => { node.hidden = !signup; });
+  document.querySelector(".doctor-fields").hidden = !(signup && role === "doctor");
+  document.querySelector(".patient-fields").hidden = !(signup && role === "patient");
+  document.querySelector("#forgot-link").hidden = signup;
+
+  document.querySelector("#form-title").textContent = signup ? "Create your account" : "Sign in to your account";
+  document.querySelector("#form-description").textContent = signup
+    ? "Choose your account type and fill in your details."
+    : "Choose how you use SHIFAA to continue.";
+  document.querySelector(".role-label").textContent = signup ? "I’m signing up as" : "I’m signing in as";
+  document.querySelector("#submit-label").textContent = signup ? "Create account" : "Sign in";
+  document.querySelector("#switch-prompt").textContent = signup ? "Already have an account?" : "New to SHIFAA?";
+  modeToggle.textContent = signup ? "Sign in" : "Create an account";
+  passwordInput.autocomplete = signup ? "new-password" : "current-password";
+  passwordInput.placeholder = signup ? "At least 8 characters" : "Enter your password";
+}
+
+// Returns an error text, or "" when the form is valid.
+function validate() {
+  const email = value("#email").trim();
+  if (mode === "signup" && !value("#full-name").trim()) return "Please enter your full name.";
+  if (!email) return "Please enter your email address.";
+  if (!passwordInput.value) return "Please enter your password.";
+  if (mode === "signin") return "";
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email address.";
+  if (role === "doctor" && !value("#specialty")) return "Please select your specialty.";
+  if (role === "doctor" && !value("#license").trim()) return "Please enter your registration number.";
+  if (passwordInput.value.length < 8) return "Use at least 8 characters for your password.";
+  if (!document.querySelector("#privacy-check").checked) return "Please tick the demo notice to continue.";
+  return "";
+}
+
+function enter(account) {
+  if (!saveSession(account)) {
+    message.textContent = "Your browser blocked storage, so you cannot stay signed in.";
+    return;
+  }
+  location.href = HOME_PAGE[account.role];
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const error = validate();
+  message.textContent = error;
+  if (error) return;
+
+  submitButton.disabled = true; // no double sign-up from a double click
+  try {
+    if (mode === "signin") {
+      const account = await findAccount(value("#email"), passwordInput.value);
+      if (!account) message.textContent = "Incorrect email or password.";
+      else if (account.role !== role) message.textContent = `This is a ${account.role} account. Select “${account.role}” above.`;
+      else enter(account);
+    } else {
+      const account = await createAccount({
+        role,
+        name: value("#full-name"),
+        email: value("#email"),
+        password: passwordInput.value,
+        phone: value("#phone"),
+        details: role === "doctor"
+          ? { specialty: value("#specialty"), license: value("#license") }
+          : {
+              birthDate: value("#birth-date"),
+              health: {
+                bloodType: value("#blood-type"),
+                conditions: value("#conditions").trim(),
+                allergies: value("#allergies").trim(),
+                medications: value("#medications").trim(),
+              },
+            },
+      });
+      enter(account);
+    }
+  } catch (err) {
+    message.textContent = err.message;
+  } finally {
+    submitButton.disabled = false;
+  }
 });
+
+// The email field also accepts the demo usernames when signing in.
+roleButtons.forEach((button) => button.addEventListener("click", () => {
+  role = button.dataset.role;
+  message.textContent = "";
+  render();
+}));
 
 modeToggle.addEventListener("click", () => {
-  isSignup = !isSignup;
-  updateFields();
+  mode = mode === "signin" ? "signup" : "signin";
+  message.textContent = "";
+  passwordInput.value = "";
+  render();
 });
 
-document.querySelector(".show-password").addEventListener("click", (event) => {
-  const button = event.currentTarget;
-  const show = password.type === "password";
-  password.type = show ? "text" : "password";
-  button.textContent = show ? "Hide" : "Show";
-  button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+showButton.addEventListener("click", () => {
+  const show = passwordInput.type === "password";
+  passwordInput.type = show ? "text" : "password";
+  showButton.textContent = show ? "Hide" : "Show";
+  showButton.setAttribute("aria-label", show ? "Hide password" : "Show password");
 });
 
 document.querySelector("#forgot-link").addEventListener("click", (event) => {
   event.preventDefault();
-  showMessage("Password reset will be available when authentication is connected.");
+  message.textContent = "Password reset is not available in this frontend demo.";
 });
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  showMessage("");
-  if (!form.reportValidity()) return;
-
-  const identifier = email.value.trim().toLowerCase();
-  const enteredPassword = password.value;
-
-  if (!isSignup) {
-    const account = getAllAccounts().find((item) =>
-      (item.email.toLowerCase() === identifier ||
-        item.username.toLowerCase() === identifier) &&
-      item.role === roleName()
-    );
-    if (!account || !(await verifyPassword(account, enteredPassword))) {
-      showMessage("Email or password is incorrect for the selected account type.", true);
-      return;
-    }
-    goToPortal(account);
-    return;
-  }
-
-  const accounts = getAllAccounts();
-  if (accounts.some((account) => account.email.toLowerCase() === identifier)) {
-    showMessage("An account with this email already exists. Sign in instead.", true);
-    return;
-  }
-
-  if (!window.isSecureContext || !crypto.subtle) {
-    showMessage("Account creation requires a secure local site (HTTPS or localhost).", true);
-    return;
-  }
-
-  try {
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const role = roleName();
-    const fullName = document.querySelector("#full-name").value.trim();
-    const account = {
-      id: Math.max(0, ...accounts.map((item) => Number(item.id) || 0)) + 1,
-      name: fullName,
-      email: identifier,
-      username: identifier,
-      role,
-      phone: document.querySelector("#phone").value.trim(),
-      passwordSalt: bytesToHex(salt),
-      passwordHash: await hashPassword(enteredPassword, salt),
-    };
-
-    if (role === "doctor") {
-      account.specialty = document.querySelector("#specialty").value;
-      account.license = document.querySelector("#license").value.trim();
-    }
-
-    const registeredAccounts = JSON.parse(
-      localStorage.getItem(REGISTERED_ACCOUNTS_KEY) || "[]"
-    );
-    registeredAccounts.push(account);
-    localStorage.setItem(REGISTERED_ACCOUNTS_KEY, JSON.stringify(registeredAccounts));
-    showMessage("Your demo account is ready. Opening your portal…");
-    goToPortal(account);
-  } catch (err) {
-    showMessage("This browser could not save the demo account. Check local storage permissions and try again.", true);
-  }
-});
-
-updateFields();
-
-
-
+// Already signed in? Go straight to the right space.
+const signedIn = getCurrentUser();
+if (signedIn) location.replace(HOME_PAGE[signedIn.role]);
+render();

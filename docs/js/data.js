@@ -153,3 +153,45 @@ const siteData = {
     { id: 8, audience: "patient", icon: "document",  title: "Document available",          text: "A consultation summary is now available to view.", time: "2 days ago", read: true },
   ],
 };
+
+// ---- Saved accounts (accounts created with the sign-up form) ----
+// The data above is the fixed demo data. New accounts are kept in localStorage,
+// which survives reloads and browser restarts, and are added back to siteData
+// here, so every page that loads data.js can see them.
+const USERS_KEY = "shifaa.users.v1";
+
+// Returns the saved accounts. Throws if storage is blocked or the saved text is
+// damaged, so that sign-up never overwrites data it could not read.
+function readSavedAccounts() {
+  const list = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+  if (!Array.isArray(list)) throw new Error("Saved accounts are not a list.");
+  return list;
+}
+
+// Add one saved account to siteData (safe to call twice for the same account).
+function addToSiteData(account) {
+  if (siteData.accounts.some((a) => a.id === account.id)) return;
+  siteData.accounts.push(account);
+  if (account.role !== "patient") return;
+
+  const health = account.health || {};
+  const toList = (text) => (text || "").split(/[,;\n]+/).map((s) => s.trim()).filter(Boolean);
+
+  siteData.patients.push({ id: account.patientCode, name: account.name });
+  siteData.medicalRecords[account.patientCode] = {
+    medicalHistory: "No history recorded",
+    surgicalHistory: "None reported",
+    familyHistory: "Not provided",
+    bloodGroup: health.bloodType || "Not provided",
+    medicalNotes: "Details entered by the patient at sign-up.",
+    conditions: toList(health.conditions).map((name) => ({ name, date: account.createdAt.slice(0, 10), status: "Self-reported", notes: "" })),
+    medications: toList(health.medications).map((name) => ({ name, dose: "Not specified", frequency: "Not specified", status: "Self-reported" })),
+    allergies: toList(health.allergies),
+  };
+}
+
+try {
+  readSavedAccounts().forEach(addToSiteData);
+} catch (err) {
+  console.warn("Could not load saved accounts:", err);
+}
