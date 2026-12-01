@@ -10654,3 +10654,21 @@ html:root body:has(.dashboard, .app-shell) .health-dialog { width: min(440px, ca
 }
 
 
+html:root body.page-notifications:has(.notifications-panel) .notification {
+  height: auto;
+  min-height: 6.5rem;
+  padding: 1rem 0 1.5rem;
+  box-sizing: border-box;
+}
+
+html:root body.page-notifications:has(.notifications-panel)
+  .notification:first-child {
+  height: auto;
+  min-height: 6.5rem;
+}
+
+html:root body.page-notifications:has(.notifications-panel) .notification__content,
+html:root body.page-notifications:has(.notifications-panel)
+  .notification:first-child .notification__content {
+  padding-top: 0;
+}
