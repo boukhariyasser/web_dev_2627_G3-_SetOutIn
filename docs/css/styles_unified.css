@@ -10672,3 +10672,22 @@ html:root body.page-notifications:has(.notifications-panel)
   .notification:first-child .notification__content {
   padding-top: 0;
 }
+/* Tighter notification rows */
+html:root body.page-notifications:has(.notifications-panel)
+  .notification {
+  min-height: 5.5rem;
+  padding: 0.75rem 0;
+}
+
+html:root body.page-notifications:has(.notifications-panel)
+  .notification__content {
+  align-items: center;
+}
+
+/* Reduce gaps below the title and comment */
+html:root body.page-notifications:has(.notifications-panel)
+  .notification__description,
+html:root body.page-notifications:has(.notifications-panel)
+  .notification__time {
+  margin-top: 0.25rem;
+}
