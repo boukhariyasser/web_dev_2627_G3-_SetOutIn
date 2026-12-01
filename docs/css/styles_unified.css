@@ -11008,3 +11008,125 @@ html:root body.page-patient-followup .patient-followup-action:focus-visible {
     justify-self: start;
   }
 }
+
+/* Follow-up page: clearer type and a quieter action layout */
+html:root body.page-patient-followup .patient-followup-main {
+  gap: 18px;
+}
+html:root body.page-patient-followup .patient-followup-intro p,
+html:root body.page-patient-followup .patient-followup-heading p {
+  font-size: 14px;
+}
+html:root body.page-patient-followup .patient-followup-identity {
+  min-height: 68px;
+  padding: 14px 18px;
+}
+html:root body.page-patient-followup .patient-followup-identity strong {
+  font-size: 15px;
+}
+html:root body.page-patient-followup .patient-followup-identity small,
+html:root body.page-patient-followup .patient-followup-identity > span {
+  font-size: 12px;
+}
+html:root body.page-patient-followup .patient-followup-card {
+  min-height: 0;
+  padding: 22px 20px;
+}
+html:root body.page-patient-followup .patient-followup-heading {
+  margin-bottom: 12px;
+}
+html:root body.page-patient-followup .patient-followup-heading h2 {
+  margin-bottom: 5px;
+  font-size: 17px;
+}
+html:root body.page-patient-followup .patient-followup-item {
+  grid-template-columns: 36px minmax(0, 1fr) minmax(170px, 220px);
+  align-items: center;
+  gap: 16px;
+  min-height: 104px;
+  padding: 16px 8px;
+}
+html:root body.page-patient-followup .patient-followup-number {
+  width: 36px;
+  height: 36px;
+  font-size: 12px;
+}
+html:root body.page-patient-followup .patient-followup-copy h3 {
+  font-size: 15px;
+  line-height: 1.45;
+}
+html:root body.page-patient-followup .patient-followup-copy p {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+html:root body.page-patient-followup .patient-followup-trailing {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+html:root body.page-patient-followup .patient-followup-status {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+html:root body.page-patient-followup .patient-followup-action {
+  justify-self: start;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-secondary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+html:root body.page-patient-followup .patient-followup-action:hover {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+}
+html:root body.page-patient-followup .patient-followup-note {
+  margin-top: 20px;
+  font-size: 12px;
+}
+@media (max-width: 820px) {
+  html:root body.page-patient-followup .patient-followup-main {
+    gap: 16px;
+    padding: 18px 20px 24px;
+  }
+}
+@media (max-width: 560px) {
+  html:root body.page-patient-followup .patient-followup-main {
+    gap: 12px;
+    padding: 16px;
+  }
+  html:root body.page-patient-followup .patient-followup-item {
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    min-height: 0;
+    padding: 16px 6px;
+  }
+  html:root body.page-patient-followup .patient-followup-trailing {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  html:root body.page-patient-followup .patient-followup-status {
+    width: auto;
+    min-width: 88px;
+  }
+  html:root body.page-patient-followup .patient-followup-note {
+    margin-top: 16px;
+  }
+}
