@@ -133,7 +133,3 @@ document.querySelector("#forgot-link").addEventListener("click", (event) => {
   message.textContent = "Password reset is not available in this frontend demo.";
 });
 
-// Already signed in? Go straight to the right space.
-const signedIn = getCurrentUser();
-if (signedIn) location.replace(HOME_PAGE[signedIn.role]);
-render();
