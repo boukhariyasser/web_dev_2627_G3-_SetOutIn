@@ -11487,7 +11487,7 @@ html:root body.page-patient-timeline .timeline-empty[hidden] { display: none; }
 /* Documents portal cards use the same restrained hover lift and shadow. */
 html:root body.page-documents .documents-patient,
 html:root body.page-documents main > section.panel {
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition: transform var(--motion-duration) ease, box-shadow var(--motion-duration) ease, border-color var(--motion-duration) ease;
 }
 html:root body.page-documents .documents-patient:hover,
 html:root body.page-documents main > section.panel:hover {
@@ -11500,6 +11500,254 @@ html:root body.page-documents main > section.panel:hover {
   html:root body.page-documents main > section.panel { transition: none; }
   html:root body.page-documents .documents-patient:hover,
   html:root body.page-documents main > section.panel:hover { transform: none; }
+}
+
+/* Patient notifications: mirror the doctor list's fluid rows to prevent text overlap. */
+html:root body.page-post .notifications-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  padding: 0.75rem 1.25rem 1rem;
+  overflow: visible;
+  box-sizing: border-box;
+}
+html:root body.page-post .notifications-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-width: 0;
+}
+html:root body.page-post .notifications-panel__filters {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+html:root body.page-post .notifications-panel__filter,
+html:root body.page-post .notifications-panel__mark-read {
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  height: 2.5rem;
+  padding-inline: 0.875rem;
+  box-sizing: border-box;
+}
+html:root body.page-post .notifications-panel__mark-read { min-width: 9.25rem; }
+html:root body.page-post .notifications-panel__filters .notifications-panel__filter:first-child {
+  flex: 0 0 var(--notification-filter-all-width);
+  width: var(--notification-filter-all-width);
+}
+html:root body.page-post .notifications-panel__filters .notifications-panel__filter:nth-child(2) {
+  flex: 0 0 var(--notification-filter-unread-width);
+  width: var(--notification-filter-unread-width);
+}
+html:root body.page-post .notifications-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  overflow: visible;
+}
+html:root body.page-post .notification,
+html:root body.page-post .notification:first-child {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: var(--border-default);
+  box-sizing: border-box;
+  overflow: visible;
+}
+html:root body.page-post .notification:hover { background: var(--color-row-alternate); }
+html:root body.page-post .notification__content,
+html:root body.page-post .notification:first-child .notification__content {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html:root body.page-post .notification__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+html:root body.page-post .notification__icon svg { width: 18px; height: 18px; }
+html:root body.page-post .notification__body { min-width: 0; }
+html:root body.page-post .notification__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+html:root body.page-post .notification__description {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html:root body.page-post .notification__time {
+  display: block;
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+html:root body.page-post .notification.is-unread {
+  margin: 0;
+  padding: 0;
+  border: var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-blue-light);
+}
+html:root body.page-post .notification.is-unread::before {
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 0.1875rem;
+}
+html:root body.page-post .notification.is-unread .notification__content { padding: 0.5rem 0.75rem; }
+html:root body.page-post .notifications-panel__filter:active,
+html:root body.page-post .notifications-panel__mark-read:active { transform: none; }
+
+/* Follow-up card grows around its contents so the help text stays inside the border. */
+html:root body.page-patient-followup .patient-followup-card {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  box-sizing: border-box;
+}
+html:root body.page-patient-followup .patient-followup-item,
+html:root body.page-patient-followup .patient-followup-copy,
+html:root body.page-patient-followup .patient-followup-trailing { min-width: 0; }
+html:root body.page-patient-followup .patient-followup-copy h3,
+html:root body.page-patient-followup .patient-followup-copy p,
+html:root body.page-patient-followup .patient-followup-action,
+html:root body.page-patient-followup .patient-followup-note { overflow-wrap: anywhere; }
+html:root body.page-patient-followup .patient-followup-note {
+  display: block;
+  margin: 0.875rem 0 0;
+  line-height: 1.5;
+}
+
+/* Patient overview: use the Health File's compact spacing and card typography. */
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-main { gap: 1.25rem; }
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-dashboard-grid { gap: 1.25rem; }
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-dashboard-grid .panel {
+  padding: 1.25rem 1.5rem;
+  border: var(--border-default);
+  border-radius: var(--u-radius);
+  background: var(--color-surface);
+  box-shadow: var(--shifaa-shadow, 0 8px 26px rgba(20, 55, 75, 0.08));
+  transition: transform var(--motion-duration) ease, box-shadow var(--motion-duration) ease, border-color var(--motion-duration) ease;
+}
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-dashboard-grid .panel:hover {
+  transform: translateY(var(--motion-lift));
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+}
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-dashboard-grid h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-referral__main h2 { font-size: 1.25rem; }
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-referral__description,
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-visit__information p,
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-card__header p,
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-update__body p,
+html:root body.page-my-care:has(.patient-dashboard-grid) .patient-quick-access__text > span {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Light lift on referrals, appointment cards, and notification panels/rows. */
+html:root body[data-page="patient-referrals"] .patient-toolbar,
+html:root body[data-page="patient-referrals"] .patient-history-panel,
+html:root body[data-page="doctor-referrals"] .panel,
+html:root body.page-visits .visits-history,
+html:root body.page-visits .visits-after,
+html:root body.page-appointments .panel,
+html:root body.page-notifications .notifications-panel,
+html:root body.page-post .notifications-panel {
+  transition: transform var(--motion-duration) ease, box-shadow var(--motion-duration) ease, border-color var(--motion-duration) ease;
+}
+html:root body[data-page="patient-referrals"] .patient-toolbar:hover,
+html:root body[data-page="patient-referrals"] .patient-history-panel:hover,
+html:root body[data-page="doctor-referrals"] .panel:hover,
+html:root body.page-visits .visits-history:hover,
+html:root body.page-visits .visits-after:hover,
+html:root body.page-appointments .panel:hover,
+html:root body.page-notifications .notifications-panel:hover,
+html:root body.page-post .notifications-panel:hover {
+  transform: translateY(var(--motion-lift));
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+}
+html:root body[data-page="patient-referrals"] .patient-row,
+html:root body[data-page="doctor-referrals"] .doctor-row,
+html:root body.page-visits .visits-item,
+html:root body.page-appointments .visit {
+  transition: background-color var(--motion-duration) ease, box-shadow var(--motion-duration) ease;
+}
+html:root body[data-page="patient-referrals"] .patient-row:hover,
+html:root body[data-page="doctor-referrals"] .doctor-row:hover,
+html:root body.page-visits .visits-item:hover,
+html:root body.page-appointments .visit:hover {
+  background-color: var(--color-row-alternate);
+}
+
+@media (max-width: 820px) {
+  html:root body.page-post .notifications-panel { padding: 0.75rem 1rem; }
+  html:root body.page-post .notifications-panel__header { align-items: flex-start; }
+  html:root body.page-post .notifications-panel__mark-read { margin-left: auto; }
+  html:root body.page-post .notification__content { grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.625rem; }
+  html:root body.page-post .notification.is-unread .notification__content { padding: 0.75rem; }
+}
+@media (max-width: 900px) {
+  html:root body.page-patient-followup .patient-followup-item { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  html:root body.page-patient-followup .patient-followup-trailing { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.875rem; }
+  html:root body.page-patient-followup .patient-followup-status { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body.page-my-care:has(.patient-dashboard-grid) .patient-dashboard-grid .panel,
+  html:root body[data-page="patient-referrals"] .patient-toolbar,
+  html:root body[data-page="patient-referrals"] .patient-history-panel,
+  html:root body[data-page="doctor-referrals"] .panel,
+  html:root body.page-visits .visits-history,
+  html:root body.page-visits .visits-after,
+  html:root body.page-appointments .panel,
+  html:root body.page-notifications .notifications-panel,
+  html:root body.page-post .notifications-panel,
+  html:root body[data-page="patient-referrals"] .patient-row,
+  html:root body[data-page="doctor-referrals"] .doctor-row,
+  html:root body.page-visits .visits-item,
+  html:root body.page-appointments .visit { transition: none; }
+  html:root body.page-my-care:has(.patient-dashboard-grid) .patient-dashboard-grid .panel:hover,
+  html:root body[data-page="patient-referrals"] .patient-toolbar:hover,
+  html:root body[data-page="patient-referrals"] .patient-history-panel:hover,
+  html:root body[data-page="doctor-referrals"] .panel:hover,
+  html:root body.page-visits .visits-history:hover,
+  html:root body.page-visits .visits-after:hover,
+  html:root body.page-appointments .panel:hover,
+  html:root body.page-notifications .notifications-panel:hover,
+  html:root body.page-post .notifications-panel:hover { transform: none; }
 }
 
 html:root body:has(.health-file-tabs) .patient-identity-card,
@@ -11556,4 +11804,534 @@ html:root body.page-patient-followup .patient-followup-card:hover {
   html:root body.page-patient-followup .patient-followup-card:hover {
     transform: none;
   }
+}
+
+/* Patient referrals: use the Health File's compact card scale and consistent motion. */
+html:root body[data-page="patient-referrals"] .main-content {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html:root body[data-page="patient-referrals"] .screen-view { min-width: 0; }
+html:root body[data-page="patient-referrals"] .page-heading {
+  margin: 0 0 1.25rem;
+}
+html:root body[data-page="patient-referrals"] .page-heading h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--u-font);
+  font-size: var(--u-h1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+html:root body[data-page="patient-referrals"] .page-heading p {
+  margin: 0.375rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+html:root body[data-page="patient-referrals"] .patient-toolbar,
+html:root body[data-page="patient-referrals"] .patient-history-panel {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  box-sizing: border-box;
+  padding: 1.25rem 1.5rem;
+  border: var(--border-default);
+  border-radius: var(--u-radius);
+  background: var(--color-surface);
+  box-shadow: var(--shifaa-shadow, 0 8px 26px rgba(20, 55, 75, 0.08));
+  transition: transform var(--motion-duration) ease, box-shadow var(--motion-duration) ease, border-color var(--motion-duration) ease;
+}
+html:root body[data-page="patient-referrals"] .patient-toolbar {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) auto auto;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0 0 1.25rem;
+}
+html:root body[data-page="patient-referrals"] .patient-search {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 2.625rem;
+}
+html:root body[data-page="patient-referrals"] .patient-search input {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  transition: border-color var(--motion-duration) ease, box-shadow var(--motion-duration) ease;
+}
+html:root body[data-page="patient-referrals"] .patient-search input:focus-visible {
+  outline: 0;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.1875rem rgba(21, 93, 145, 0.12);
+}
+html:root body[data-page="patient-referrals"] .segmented-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+html:root body[data-page="patient-referrals"] .segmented-filter button {
+  flex: 0 0 auto;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--motion-duration) ease, background-color var(--motion-duration) ease, border-color var(--motion-duration) ease, color var(--motion-duration) ease, box-shadow var(--motion-duration) ease;
+}
+html:root body[data-page="patient-referrals"] .segmented-filter button:hover {
+  transform: translateY(var(--motion-lift));
+  border-color: var(--color-primary);
+  background: var(--color-blue-light);
+}
+html:root body[data-page="patient-referrals"] .segmented-filter button.selected {
+  border-color: transparent;
+  background: var(--color-blue-light);
+  color: var(--color-secondary);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+html:root body[data-page="patient-referrals"] .segmented-filter button:active { transform: none; }
+html:root body[data-page="patient-referrals"] .segmented-filter button:focus-visible,
+html:root body[data-page="patient-referrals"] .details-action:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+html:root body[data-page="patient-referrals"] .referral-count {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+html:root body[data-page="patient-referrals"] .patient-history-panel {
+  margin: 0;
+  min-height: 0;
+  padding: 1.25rem 1.5rem;
+}
+html:root body[data-page="patient-referrals"] .panel-heading {
+  padding: 0;
+  margin: 0 0 1rem;
+}
+html:root body[data-page="patient-referrals"] .panel-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+html:root body[data-page="patient-referrals"] .panel-heading p {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+html:root body[data-page="patient-referrals"] .patient-table-head,
+html:root body[data-page="patient-referrals"] .patient-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1.25fr) minmax(8rem, 1fr) minmax(9rem, 1.2fr) minmax(6.5rem, 0.75fr) minmax(8.5rem, 1fr) minmax(6.5rem, 0.75fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  box-sizing: border-box;
+}
+html:root body[data-page="patient-referrals"] .patient-table-head {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color-blue-light);
+  color: var(--color-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+html:root body[data-page="patient-referrals"] #patientReferralRows {
+  min-width: 0;
+}
+html:root body[data-page="patient-referrals"] .patient-row {
+  min-height: 4.75rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  background-color: var(--color-surface);
+  transition: none;
+}
+html:root body[data-page="patient-referrals"] .patient-row:nth-child(2) { background-color: var(--color-row-alternate); }
+html:root body[data-page="patient-referrals"] .patient-row:hover {
+  transform: none;
+  background-color: var(--color-surface);
+  box-shadow: none;
+}
+html:root body[data-page="patient-referrals"] .patient-row:nth-child(2):hover { background-color: var(--color-row-alternate); }
+html:root body[data-page="patient-referrals"] .referral-id { gap: 0.25rem; min-width: 0; }
+html:root body[data-page="patient-referrals"] .referral-id strong {
+  color: var(--color-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+html:root body[data-page="patient-referrals"] .referral-id small {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+html:root body[data-page="patient-referrals"] .sent-by,
+html:root body[data-page="patient-referrals"] .date-cell { color: var(--color-text-muted); }
+html:root body[data-page="patient-referrals"] .patient-status {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 1.75rem;
+  height: auto;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-style: normal;
+  line-height: 1.3;
+  white-space: normal;
+}
+html:root body[data-page="patient-referrals"] .patient-status.blue { background: var(--color-blue-light); color: var(--color-secondary); }
+html:root body[data-page="patient-referrals"] .patient-status.green { background: var(--color-accent-light); color: var(--color-secondary); }
+html:root body[data-page="patient-referrals"] .details-action {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.375rem;
+  min-width: 0;
+  min-height: 2rem;
+  height: auto;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease, color var(--motion-duration) ease;
+}
+html:root body[data-page="patient-referrals"] .details-action:hover {
+  border-color: var(--color-border);
+  background: var(--color-blue-light);
+  text-decoration: none;
+}
+html:root body[data-page="patient-referrals"] .details-action svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+html:root body[data-page="patient-referrals"] .patient-toolbar.panel:hover,
+html:root body[data-page="patient-referrals"] .patient-history-panel.panel:hover {
+  transform: translateY(var(--motion-lift)) !important;
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+}
+@media (max-width: 980px) {
+  html:root body[data-page="patient-referrals"] .patient-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  html:root body[data-page="patient-referrals"] .patient-search { grid-column: 1 / -1; }
+  html:root body[data-page="patient-referrals"] .segmented-filter { flex-wrap: wrap; }
+  html:root body[data-page="patient-referrals"] .patient-history-panel { overflow-x: auto; }
+  html:root body[data-page="patient-referrals"] .patient-table-head,
+  html:root body[data-page="patient-referrals"] #patientReferralRows { min-width: 54rem; }
+}
+@media (max-width: 600px) {
+  html:root body[data-page="patient-referrals"] .patient-toolbar,
+  html:root body[data-page="patient-referrals"] .patient-history-panel { padding: 1rem; }
+  html:root body[data-page="patient-referrals"] .patient-toolbar { grid-template-columns: minmax(0, 1fr); }
+  html:root body[data-page="patient-referrals"] .patient-search,
+  html:root body[data-page="patient-referrals"] .referral-count { grid-column: 1; }
+  html:root body[data-page="patient-referrals"] .referral-count { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body[data-page="patient-referrals"] .patient-toolbar,
+  html:root body[data-page="patient-referrals"] .patient-history-panel,
+  html:root body[data-page="patient-referrals"] .patient-row,
+  html:root body[data-page="patient-referrals"] .segmented-filter button,
+  html:root body[data-page="patient-referrals"] .patient-search input,
+  html:root body[data-page="patient-referrals"] .details-action { transition: none; }
+  html:root body[data-page="patient-referrals"] .patient-toolbar:hover,
+  html:root body[data-page="patient-referrals"] .patient-history-panel:hover,
+  html:root body[data-page="patient-referrals"] .patient-row:hover,
+  html:root body[data-page="patient-referrals"] .segmented-filter button:hover,
+  html:root body[data-page="patient-referrals"] .details-action:hover { transform: none; }
+}
+
+/* Match the notification panel's exact card lift on the patient referrals cards. */
+html:root body.page-post .notifications-panel,
+html:root body[data-page="patient-referrals"] .patient-toolbar.panel,
+html:root body[data-page="patient-referrals"] .patient-history-panel.panel {
+  transition: transform var(--motion-duration) ease,
+    box-shadow var(--motion-duration) ease,
+    border-color var(--motion-duration) ease;
+}
+html:root body.page-post .notifications-panel:hover,
+html:root body[data-page="patient-referrals"] .patient-toolbar.panel:hover,
+html:root body[data-page="patient-referrals"] .patient-history-panel.panel:hover {
+  transform: translateY(var(--motion-lift));
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+}
+html:root body[data-page="patient-referrals"] .patient-toolbar.panel:hover,
+html:root body[data-page="patient-referrals"] .patient-history-panel.panel:hover {
+  transform: translateY(var(--motion-lift)) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body.page-post .notifications-panel,
+  html:root body[data-page="patient-referrals"] .patient-toolbar.panel,
+  html:root body[data-page="patient-referrals"] .patient-history-panel.panel { transition: transform var(--motion-duration) ease, box-shadow var(--motion-duration) ease, border-color var(--motion-duration) ease; }
+  html:root body.page-post .notifications-panel:hover { transform: none; }
+}
+
+/* Final patient referrals lift override: keep the card motion independent of
+   transform resets elsewhere in this shared stylesheet. */
+html:root body[data-page="patient-referrals"] .patient-toolbar.panel,
+html:root body[data-page="patient-referrals"] .patient-history-panel.panel {
+  translate: 0 0;
+  transition: translate var(--motion-duration, 220ms) ease,
+    box-shadow var(--motion-duration, 220ms) ease,
+    border-color var(--motion-duration, 220ms) ease;
+  will-change: translate;
+}
+html:root body[data-page="patient-referrals"] .patient-toolbar.panel:hover,
+html:root body[data-page="patient-referrals"] .patient-history-panel.panel:hover {
+  transform: none !important;
+  translate: 0 -4px !important;
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body[data-page="patient-referrals"] .patient-toolbar.panel,
+  html:root body[data-page="patient-referrals"] .patient-history-panel.panel {
+    transition-duration: 0ms;
+  }
+}
+
+/* Referral page card hover motion */
+html:root body[data-page="patient-referrals"] .patient-toolbar.panel:hover,
+html:root body[data-page="patient-referrals"] .patient-history-panel.panel:hover {
+  border-color: var(--color-primary) !important;
+  outline: 1px solid var(--color-primary) !important;
+  outline-offset: -1px;
+}
+html:root body[data-page="doctor-referrals"] .doctor-table-panel {
+  transform: none;
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease !important;
+  will-change: transform;
+}
+html:root body[data-page="doctor-referrals"] .doctor-table-panel:hover {
+  transform: translateY(-4px) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease !important;
+}
+html:root body[data-page="doctor-referrals"] .doctor-row {
+  position: relative;
+  transition: transform var(--motion-duration, 220ms) ease,
+    box-shadow var(--motion-duration, 220ms) ease !important;
+}
+html:root body[data-page="doctor-referrals"] .doctor-row:hover {
+  transform: translateY(-2px) !important;
+  z-index: 1;
+  box-shadow: 0 5px 14px rgba(20, 55, 75, 0.1);
+  transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 220ms ease !important;
+}
+html:root body[data-page="doctor-referrals"] .doctor-row:nth-child(even):hover {
+  background: #f6f8fb;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body[data-page="doctor-referrals"] .doctor-table-panel {
+    transition-duration: var(--motion-duration, 220ms) !important;
+  }
+  html:root body[data-page="doctor-referrals"] .doctor-row {
+    transition-duration: var(--motion-duration, 220ms) !important;
+  }
+}
+
+/* Doctor Patients page: match the Health File card hover lift. */
+html:root body:has(.app-shell) .directory-panel,
+html:root body:has(.app-shell) .directory-row {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease !important;
+}
+html:root body:has(.app-shell) .directory-panel:hover,
+html:root body:has(.app-shell) .directory-row:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body:has(.app-shell) .directory-panel,
+  html:root body:has(.app-shell) .directory-row {
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease !important;
+  }
+}
+
+/* Shared search field hover lift across doctor and patient pages. */
+html:root body :is(.search, .global-search, .field-with-icon, .patient-search):has(input[type="search"]) {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+html:root body :is(.search, .global-search, .field-with-icon, .patient-search):has(input[type="search"]):hover:not(:focus-within) {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(20, 55, 75, 0.1);
+}
+
+/* Patient workspace width: give the content the same generous span as the doctor portal. */
+html:root body:has(.app-shell):has(.primary-nav a[href="patient.html"]) {
+  --patient-page-gutter: clamp(1.5rem, 1.45vw, 1.75rem);
+}
+html:root body:has(.app-shell):has(.primary-nav a[href="patient.html"]) .main,
+html:root body:has(.app-shell):has(.primary-nav a[href="patient.html"]) .main-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-inline: var(--patient-page-gutter);
+}
+@media (max-width: 560px) {
+  html:root body:has(.app-shell):has(.primary-nav a[href="patient.html"]) {
+    --patient-page-gutter: clamp(0.75rem, 3vw, 1.125rem);
+  }
+}
+
+/* Match patient notification row spacing to the doctor notifications list. */
+html:root body.page-post .notifications-list {
+  gap: 0 !important;
+}
+html:root body.page-post .notification,
+html:root body.page-post .notification:first-child {
+  margin-block: 0 !important;
+  padding-block: 0.75rem !important;
+}
+html:root body.page-post .notification.is-unread {
+  margin-block: 0 !important;
+  padding-block: 0.25rem !important;
+}
+html:root body.page-post .notification.is-unread .notification__content {
+  padding: 0 1rem !important;
+}
+
+/* Match patient notification controls and icons to the doctor page dimensions. */
+html:root body.page-post .notifications-panel__filter {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  height: var(--notification-filter-height) !important;
+  min-height: 0 !important;
+  padding: 0 var(--space-2) !important;
+  box-sizing: border-box;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+html:root body.page-post .notifications-panel__filters {
+  align-items: center;
+  gap: var(--notification-filter-gap) !important;
+}
+html:root body.page-post .notifications-panel__filters .notifications-panel__filter:first-child {
+  width: var(--notification-filter-all-width) !important;
+  min-width: var(--notification-filter-all-width) !important;
+}
+html:root body.page-post .notifications-panel__filters .notifications-panel__filter:nth-child(2) {
+  width: var(--notification-filter-unread-width) !important;
+  min-width: var(--notification-filter-unread-width) !important;
+}
+html:root body.page-post .notification__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--notification-icon-size);
+  width: var(--notification-icon-size);
+  height: var(--notification-icon-size);
+}
+html:root body.page-post .notification__icon svg {
+  width: var(--notification-icon-glyph-size);
+  height: var(--notification-icon-glyph-size);
+}
+html:root body.page-post .notification__content {
+  grid-template-columns: var(--notification-icon-size) minmax(0, 1fr) !important;
+  gap: var(--space-3) !important;
+}
+
+/* Referrals pages: use the same wider content gutter in both portals. */
+html:root body[data-page="patient-referrals"],
+html:root body[data-page="doctor-referrals"] {
+  --referrals-page-gutter: clamp(1.5rem, 1.45vw, 1.75rem);
+}
+html:root body[data-page="patient-referrals"] .main-content,
+html:root body[data-page="doctor-referrals"] .main-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-left: var(--referrals-page-gutter);
+  padding-right: var(--u-gutter, 32px);
+}
+@media (max-width: 560px) {
+  html:root body[data-page="patient-referrals"],
+  html:root body[data-page="doctor-referrals"] {
+    --referrals-page-gutter: clamp(0.75rem, 3vw, 1.125rem);
+  }
+}
+/* Doctor action buttons: unified Shifaa blue, icon scale, and card-like hover lift. */
+html:root body[data-page="doctor-referrals"] .create-button,
+html:root body:has(.directory-panel) .patients-toolbar .add-button {
+  color: #fff !important;
+  background: var(--shifaa-blue, #155d91) !important;
+  border: 1px solid var(--shifaa-blue, #155d91) !important;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.05);
+  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease !important;
+}
+html:root body[data-page="doctor-referrals"] .create-button:hover,
+html:root body:has(.directory-panel) .patients-toolbar .add-button:hover {
+  color: #fff !important;
+  background: var(--shifaa-blue-deep, #10466f) !important;
+  border-color: var(--shifaa-blue-deep, #10466f) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14) !important;
+}
+html:root body[data-page="doctor-referrals"] .create-button:active,
+html:root body:has(.directory-panel) .patients-toolbar .add-button:active {
+  transform: translateY(-1px) !important;
+}
+html:root body[data-page="doctor-referrals"] .create-button svg,
+html:root body:has(.directory-panel) .patients-toolbar .add-button svg {
+  display: block;
+  flex: 0 0 1rem;
+  width: 1rem !important;
+  height: 1rem !important;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
