@@ -10745,3 +10745,27 @@ html:root body.page-notifications:has(.notifications-panel)
   .notifications-panel__filter:active {
   transform: none;
 }
+/* Highlight unread notifications using the existing palette */
+.notification.is-unread {
+  position: relative;
+  padding: 0.25rem 0;
+  border: var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-blue-light);
+}
+
+.notification.is-unread::before {
+  content: "";
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  left: 0;
+  width: 3px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-secondary);
+}
+
+.notification.is-unread .notification__content {
+  box-sizing: border-box;
+  padding-inline: var(--space-4);
+}
