@@ -10652,3 +10652,5 @@ html:root body:has(.dashboard, .app-shell) .health-dialog { width: min(440px, ca
   html:root body:has(.dashboard, .app-shell) .health-event { grid-template-columns: 56px 32px minmax(0, 1fr); column-gap: 10px; }
   html:root body:has(.dashboard, .app-shell) .health-event-icon { width: 32px; height: 32px; }
 }
+
+

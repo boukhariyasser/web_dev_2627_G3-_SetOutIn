@@ -176,33 +176,6 @@
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   }
 
-  /* ---------- Global click handling ---------- */
-  document.addEventListener('click', event => {
-    const navButton = event.target.closest('[data-nav-label]');
-    if (navButton) {
-      event.preventDefault();
-      notify(`${navButton.dataset.navLabel} is outside this requested page set.`);
-      return;
-    }
-    const statusChip = event.target.closest('.count-chip');
-    if (statusChip && doctorRows) {
-      document.getElementById('doctorStatus').value = statusChip.dataset.status;
-      filterDoctorRows();
-      return;
-    }
-    const actionButton = event.target.closest('[data-ref]');
-    if (actionButton) {
-      openReferral(actionButton.dataset.ref);
-      return;
-    }
-    const switcher = event.target.closest('#accountSwitch');
-    if (switcher) {
-      flash(`Switched to ${switcher.dataset.switch} workspace.`); // then the link navigates
-      return;
-    }
-    if (event.target.closest('#helpButton')) notify('Shifaa care coordination workspace.');
-  });
-
   /* ---------- Show a toast left by the previous page ---------- */
   try {
     const pending = sessionStorage.getItem(FLASH_KEY);

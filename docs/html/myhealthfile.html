@@ -9,14 +9,18 @@
   <script src="../js/data.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/app.js" defer></script>
-  
   <script src="../js/interactions.js" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 8.8c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+               <path d="M20.8 8.7c0 4.2-8.8 10.1-8.8 10.1S3.2 12.9 3.2 8.7A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6zM14 3.5V8h4.5M9 12h6M9 16h6"/></symbol>
-    <symbol id="i-referral" viewBox="0 0 24 24"><path d="M4 7h10a4 4 0 0 1 4 4v7M14 14l4 4 4-4M20 5H7a3 3 0 0 0-3 3v2"/></symbol>
+    <symbol id="i-referral" viewBox="0 0 24 24">
+                <path d="M4 7h5l3 10h8"/>
+                <path d="m16 13 4 4-4 4"/>
+                <path d="m8 4 2 3-3 3"/>
+              </symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 14l2.1 2.1 5-5"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.4a7 7 0 0 1 14 0V21"/></symbol>
@@ -33,7 +37,7 @@
         <a class="nav-link" href="patient.html" title="Overview" aria-label="Overview" data-demo-nav><svg class="nav-icon"><use href="#i-heart"/></svg><span>Overview</span></a>
         <a class="nav-link active" href="myhealthfile.html" title="Health File" aria-label="Health File"><svg class="nav-icon"><use href="#i-file"/></svg><span>Health File</span></a>
         <a class="nav-link" href="patient-referrals.html" title="Referrals" aria-label="Referrals" data-demo-nav><svg class="nav-icon"><use href="#i-referral"/></svg><span>Referrals</span></a>
-        <a class="nav-link" href="appointments.html" title="Appointments" aria-label="Appointments" data-demo-nav><svg class="nav-icon"><use href="#i-calendar"/></svg><span>Appointments</span></a>
+        <a class="nav-link" href="my-visits.html" title="Appointments" aria-label="Appointments" data-demo-nav><svg class="nav-icon"><use href="#i-calendar"/></svg><span>Appointments</span></a>
         <a class="nav-link" href="notifpat.html" title="Notifications" aria-label="Notifications" data-demo-nav><svg class="nav-icon"><use href="#i-bell"/></svg><span>Notifications</span></a>
       </nav>
       <div class="sidebar-bottom"><div class="sidebar-divider"></div><a class="nav-link profile-link" href="patient-profile.html" title="Profile and settings" aria-label="Profile and settings" data-demo-nav><svg class="nav-icon"><use href="#i-user"/></svg><span>Profile &amp; settings</span></a></div>
@@ -52,7 +56,7 @@
         </section>
         <nav class="health-file-tabs" aria-label="Health file sections" role="tablist">
           <div class="health-tabs-left"><button class="health-tab active" type="button" role="tab" aria-selected="true" aria-controls="tab-overview" data-tab="overview">Overview</button><button class="health-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-medical" data-tab="medical">Medical info</button><button class="health-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-timeline" data-tab="timeline">Timeline</button></div>
-          <div class="health-tabs-right"><button class="health-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-documents" data-tab="documents" onclick="location='my-documents.html'">Documents</button><button class="health-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-followup" data-tab="followup">Follow-up</button></div>
+          <div class="health-tabs-right"><button class="health-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-documents" data-tab="documents" onclick="location.href='my-documents.html'">Documents</button><button class="health-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-followup" data-tab="followup">Follow-up</button></div>
         </nav>
 
         <section class="tab-view" id="tab-overview" role="tabpanel" aria-label="Overview">

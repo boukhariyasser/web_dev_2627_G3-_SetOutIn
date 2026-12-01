@@ -39,7 +39,7 @@
         <p class="breadcrumb"><span>Desktop</span><span aria-hidden="true">/</span><span>Visit Records</span></p>
         <section class="page-heading" aria-labelledby="visits-title">
           <div class="dashboard-intro"><h2 id="visits-title">Recorded visits</h2><p>Review clinical encounters documented in patient files. This section contains recorded visits, not appointment booking.</p></div>
-          <button class="button button--primary record-button" type="button" id="record-button" onclick="location='encounter.html'">Record encounter</button>
+          <button class="button button--primary record-button" type="button" id="record-button" onclick="location.href='encounter.html'">Record encounter</button>
         </section>
 
         <section class="visits-layout appointments-layout" aria-label="Recorded visits calendar and daily list">
@@ -66,21 +66,6 @@
     </div>
   </div>
 
-  <dialog class="encounter-dialog" id="encounter-dialog" aria-labelledby="dialog-title">
-    <form id="encounter-form" method="dialog">
-      <div class="dialog-heading"><div><p class="dialog-kicker">VISIT RECORD</p><h2 id="dialog-title">Record an encounter</h2></div><button type="button" class="dialog-close" id="close-dialog" aria-label="Close">×</button></div>
-      <p class="dialog-copy">Add a completed or ongoing visit to the patient record.</p>
-      <label class="form-field"><span>Patient name</span><input name="patient" required placeholder="Enter patient name"></label>
-      <div class="form-row"><label class="form-field"><span>Date</span><input name="date" type="date" required></label><label class="form-field"><span>Time</span><input name="time" type="time" required></label></div>
-      <label class="form-field"><span>Visit type</span><select name="reason" required><option value="">Select visit type</option><option>General consultation</option><option>Follow-up</option><option>Referral review</option><option>Results discussion</option><option>Medication review</option></select></label>
-      <div class="dialog-actions"><button class="button button--secondary" type="button" id="cancel-dialog">Cancel</button><button class="button button--primary" type="submit">Save visit</button></div>
-      <p class="dialog-note">This prototype keeps new entries in this browser session only.</p>
-    </form>
-  </dialog>
-
-  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
-    <div class="dialog-heading"><div><p class="dialog-kicker">VISIT DETAILS</p><h2 id="detail-title">Patient visit</h2></div><button type="button" class="dialog-close" id="close-detail" aria-label="Close">×</button></div>
-    <div class="detail-body" id="detail-body"></div>
-  </dialog>
+  
 </body>
 </html>
