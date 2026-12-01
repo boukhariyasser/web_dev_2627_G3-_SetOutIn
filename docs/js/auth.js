@@ -28,3 +28,16 @@ function getCurrentUser() {
     return null;
   }
 }
+
+// Resolve the patient associated with the signed-in session. The demo patient
+// remains the fallback only when no patient session exists (e.g. direct preview).
+function getCurrentPatient() {
+  const user = getCurrentUser();
+  if (user?.role === "patient" && user.patientCode) return user;
+  const code = siteData.currentPatientId;
+  return siteData.accounts.find((account) => account.role === "patient" && account.patientCode === code) || null;
+}
+
+function getCurrentPatientCode() {
+  return getCurrentPatient()?.patientCode || siteData.currentPatientId;
+}

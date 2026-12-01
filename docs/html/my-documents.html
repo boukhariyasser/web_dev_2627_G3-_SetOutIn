@@ -7,8 +7,10 @@
   <title>SHIFAA | My Documents</title>
   <link rel="icon" href="../../assets/Shifaa-icon.png" type="image/png">
   <link rel="stylesheet" href="../css/styles_unified.css"/>
-   <script src="../js/data.js" defer></script> 
+   <script src="../js/data.js" defer></script>
   <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/patient-context.js" defer></script>
   <script src="../js/my-documents.js" defer></script>
 </head>
 
@@ -69,7 +71,7 @@
         <h1 class="topbar__title">Health File</h1>
         <div class="patient-topbar__actions">
           <button class="account" type="button" aria-label="Patient account">
-            <span>Ahmed Benali</span>
+            <span data-account-name>Ahmed Benali</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
           </button>
         </div>
@@ -84,8 +86,8 @@
 
         <section class="panel documents-patient" aria-label="Patient">
           <div>
-            <strong>Ahmed Benali</strong>
-            <small>SHIFAA Patient ID: SH-00124</small>
+            <strong data-patient-name>Ahmed Benali</strong>
+            <small>SHIFAA Patient ID: <span data-patient-code>SH-00124</span></small>
           </div>
           <span>Your personal health information</span>
         </section>

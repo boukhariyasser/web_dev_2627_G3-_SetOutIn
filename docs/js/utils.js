@@ -102,8 +102,18 @@ function showMessage(box, text, kind) {
 
 // Show the logged-in user's name in the top bar
 function showUserName(user) {
-  const label = document.querySelector(".account span");
-  if (label && user) label.textContent = user.name;
+  if (!user) return;
+  document.querySelectorAll(".account span").forEach((label) => { label.textContent = user.name; });
+  document.querySelectorAll(".account-button").forEach((button) => {
+    const name = button.querySelector("#header-patient-name, [data-account-name]");
+    if (name) {
+      name.textContent = user.name;
+      return;
+    }
+    const caret = button.querySelector("span[aria-hidden='true']") || button.querySelector("span:last-child");
+    button.replaceChildren(document.createTextNode(`${user.name} `));
+    if (caret) button.append(caret);
+  });
 }
 
 function findReferral(id) {

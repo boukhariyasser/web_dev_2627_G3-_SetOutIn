@@ -7,6 +7,10 @@
   const timeline = document.querySelector(".visits-timeline");
   const buttons = document.querySelectorAll(".visits-filter");
   const title = document.getElementById("recent-title");
+  const patient = getCurrentPatient();
+  const patientCode = getCurrentPatientCode();
+  showUserName(patient);
+  const patientId = patient?.id;
   let mode = "recent";
 
   /* One visit -> one <li> (same classes as the original HTML) */
@@ -26,10 +30,15 @@
   }
 
   function render() {
-    const mine = sortedEncounters().filter(function (e) {
-      return e.patientId === siteData.currentPatientId;
-    });
-    const shown = mode === "recent" ? mine.slice(0, RECENT_COUNT) : mine;
+    const mine = sortedEncounters().filter((encounter) => encounter.patientId === patientCode);
+    const visitFallbacks = siteData.visits
+      .filter((visit) => visit.patientId === patientId && !mine.some((encounter) => encounter.date === visit.date))
+      .map((visit) => ({
+        id: `VIS-${visit.id}`, date: visit.date, time: visit.time, type: visit.type,
+        location: visit.doctor || "Clinic not recorded",
+      }));
+    const allMine = mine.concat(visitFallbacks).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+    const shown = mode === "recent" ? allMine.slice(0, RECENT_COUNT) : allMine;
 
     timeline.textContent = "";
     if (shown.length === 0) {
@@ -40,7 +49,7 @@
 
     /* Computed value: number of visits shown / total */
     title.textContent = (mode === "recent" ? "Recent visits" : "All visits") +
-      " (" + shown.length + (mode === "recent" ? " of " + mine.length : "") + ")";
+      " (" + shown.length + (mode === "recent" ? " of " + allMine.length : "") + ")";
   }
 
   buttons.forEach(function (btn, index) {

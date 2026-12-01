@@ -5,6 +5,11 @@
   const tbody = document.querySelector(".documents-table tbody");
   const subtitle = document.querySelector(".documents-panel__subtitle");
   const note = document.querySelector(".documents-note");
+  const patient = getCurrentPatient();
+  const patientCode = getCurrentPatientCode();
+  showUserName(patient);
+  document.querySelector("[data-patient-name]").textContent = patient?.name || "Patient";
+  document.querySelector("[data-patient-code]").textContent = patientCode;
 
   /* Message area for the preview simulation */
   const preview = el("p", "documents-note");
@@ -46,7 +51,7 @@
 
   function render() {
     const mine = siteData.documents.filter(function (d) {
-      return d.patientId === siteData.currentPatientId;
+      return d.patientId === patientCode;
     });
     tbody.textContent = "";
     if (mine.length === 0) {

@@ -163,7 +163,13 @@
       'REF-00119': ['Clinical review', 'Your referral is being reviewed by the receiving doctor.', 'In progress'],
       'REF-00107': ['Follow-up review', 'This referral has been completed.', 'Completed']
     };
-    const item = details[ref] || ['Referral details', 'A new referral has been created and is awaiting a response.', 'Awaiting response'];
+    const storedReferral = typeof siteData !== 'undefined' && siteData.referrals.find(r =>
+      r.code === ref || `REF-${String(100 + r.id).padStart(5, '0')}` === ref
+    );
+    const statusLabels = { waiting: 'Awaiting response', accepted: 'Accepted', progress: 'In progress', completed: 'Completed' };
+    const item = storedReferral
+      ? [storedReferral.label || 'Referral details', `Shared on ${storedReferral.updated}. ${storedReferral.doctor} is handling this referral.`, statusLabels[storedReferral.status] || 'Awaiting response']
+      : (details[ref] || ['Referral details', 'A new referral has been created and is awaiting a response.', 'Awaiting response']);
     document.getElementById('dialogRef').textContent = ref;
     document.getElementById('dialogTitle').textContent = item[0];
     document.getElementById('dialogDescription').textContent = item[1];
@@ -179,6 +185,13 @@
     if (!button) return;
     const row = button.closest('.doctor-row');
     const receiver = row ? row.querySelector('span').textContent : '';
+    openReferral(button.dataset.ref, receiver);
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.details-action[data-ref]');
+    if (!button) return;
+    const row = button.closest('.patient-row');
+    const receiver = row?.querySelector('.sent-by')?.textContent || '';
     openReferral(button.dataset.ref, receiver);
   });
   if (dialog) {

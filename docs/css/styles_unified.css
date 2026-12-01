@@ -11484,6 +11484,24 @@ html:root body.page-patient-timeline .timeline-empty[hidden] { display: none; }
 }
 
 /* Patient Health File cards: match the doctor's overview hover lift */
+/* Documents portal cards use the same restrained hover lift and shadow. */
+html:root body.page-documents .documents-patient,
+html:root body.page-documents main > section.panel {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+html:root body.page-documents .documents-patient:hover,
+html:root body.page-documents main > section.panel:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body.page-documents .documents-patient,
+  html:root body.page-documents main > section.panel { transition: none; }
+  html:root body.page-documents .documents-patient:hover,
+  html:root body.page-documents main > section.panel:hover { transform: none; }
+}
+
 html:root body:has(.health-file-tabs) .patient-identity-card,
 html:root body:has(.health-file-tabs) .health-information-card,
 html:root body:has(.health-file-tabs) .health-documents-card,

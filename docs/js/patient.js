@@ -1,8 +1,7 @@
 "use strict";
 
 // ---- Who is the patient? (login session, or Ahmed for the demo) ----
-const sessionUser = getCurrentUser();
-const patient = sessionUser && sessionUser.role === "patient" ? sessionUser : findById(siteData.accounts, 2);
+const patient = getCurrentPatient();
 showUserName(patient);
 
 // ---- Select once ----

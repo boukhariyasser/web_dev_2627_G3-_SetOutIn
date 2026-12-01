@@ -7,6 +7,10 @@
   <title>Shifaa — Profile &amp; Settings</title>
   <link rel="icon" href="../../assets/Shifaa-icon.png" type="image/png">
   <link rel="stylesheet" href="../css/styles_unified.css"/>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/patient-context.js" defer></script>
 </head>
 <body data-page="patient-profile" data-role="patient">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -51,7 +55,7 @@
               type="button"
               aria-label="Ahmed Benali account"
             >
-              <span>Ahmed Benali</span>
+              <span data-account-name>Ahmed Benali</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m7 10 5 5 5-5" />
               </svg>
@@ -68,11 +72,11 @@
           <div class="settings-layout patient-settings-layout">
             <form class="panel settings-card personal-card" id="patientProfileForm">
               <h2>Personal information</h2>
-              <label class="settings-field"><span>Full name</span><input value="Ahmed Benali" /></label>
-              <label class="settings-field"><span>Email address (optional)</span><input type="email" value="patient@example.com" /></label>
-              <label class="settings-field"><span>Phone number</span><input value="+213 XXX XXX XXX" /></label>
-              <label class="settings-field"><span>Date of birth</span><input value="12 May 1998" /></label>
-              <label class="settings-field readonly-field"><span>SHIFAA Patient ID (sign-in ID)</span><input value="SH-00124" readonly /></label>
+              <label class="settings-field"><span>Full name</span><input data-profile-name value="Ahmed Benali" /></label>
+              <label class="settings-field"><span>Email address (optional)</span><input data-profile-email type="email" value="patient@example.com" /></label>
+              <label class="settings-field"><span>Phone number</span><input placeholder="Not recorded" /></label>
+              <label class="settings-field"><span>Date of birth</span><input placeholder="Not recorded" /></label>
+              <label class="settings-field readonly-field"><span>SHIFAA Patient ID (sign-in ID)</span><input data-profile-code value="SH-00124" readonly /></label>
               <p class="field-footnote">This internal SHIFAA account ID is used to sign in. It is not a national identity number.</p>
               <button type="submit" class="button button-primary save-settings">Save changes</button>
             </form>
