@@ -11482,3 +11482,60 @@ html:root body.page-patient-timeline .timeline-empty[hidden] { display: none; }
   html:root body.page-patient-timeline .patient-timeline-marker { width: 28px; height: 28px; }
   html:root body.page-patient-timeline .patient-timeline-date { min-width: 54px; font-size: 10px; }
 }
+
+/* Patient Health File cards: match the doctor's overview hover lift */
+html:root body:has(.health-file-tabs) .patient-identity-card,
+html:root body:has(.health-file-tabs) .health-information-card,
+html:root body:has(.health-file-tabs) .health-documents-card,
+html:root body:has(.health-file-tabs) .health-timeline-card,
+html:root body.page-patient-medical .patient-subpage-identity,
+html:root body.page-patient-medical .medical-card,
+html:root body.page-patient-timeline .patient-subpage-identity,
+html:root body.page-patient-timeline .patient-timeline-card,
+html:root body.page-patient-followup .patient-followup-identity,
+html:root body.page-patient-followup .patient-followup-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+html:root body:has(.health-file-tabs) .patient-identity-card:hover,
+html:root body:has(.health-file-tabs) .health-information-card:hover,
+html:root body:has(.health-file-tabs) .health-documents-card:hover,
+html:root body:has(.health-file-tabs) .health-timeline-card:hover,
+html:root body.page-patient-medical .patient-subpage-identity:hover,
+html:root body.page-patient-medical .medical-card:hover,
+html:root body.page-patient-timeline .patient-subpage-identity:hover,
+html:root body.page-patient-timeline .patient-timeline-card:hover,
+html:root body.page-patient-followup .patient-followup-identity:hover,
+html:root body.page-patient-followup .patient-followup-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body:has(.health-file-tabs) .patient-identity-card,
+  html:root body:has(.health-file-tabs) .health-information-card,
+  html:root body:has(.health-file-tabs) .health-documents-card,
+  html:root body:has(.health-file-tabs) .health-timeline-card,
+  html:root body.page-patient-medical .patient-subpage-identity,
+  html:root body.page-patient-medical .medical-card,
+  html:root body.page-patient-timeline .patient-subpage-identity,
+  html:root body.page-patient-timeline .patient-timeline-card,
+  html:root body.page-patient-followup .patient-followup-identity,
+  html:root body.page-patient-followup .patient-followup-card {
+    transition: none;
+  }
+  html:root body:has(.health-file-tabs) .patient-identity-card:hover,
+  html:root body:has(.health-file-tabs) .health-information-card:hover,
+  html:root body:has(.health-file-tabs) .health-documents-card:hover,
+  html:root body:has(.health-file-tabs) .health-timeline-card:hover,
+  html:root body.page-patient-medical .patient-subpage-identity:hover,
+  html:root body.page-patient-medical .medical-card:hover,
+  html:root body.page-patient-timeline .patient-subpage-identity:hover,
+  html:root body.page-patient-timeline .patient-timeline-card:hover,
+  html:root body.page-patient-followup .patient-followup-identity:hover,
+  html:root body.page-patient-followup .patient-followup-card:hover {
+    transform: none;
+  }
+}
