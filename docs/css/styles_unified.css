@@ -11130,3 +11130,412 @@ html:root body.page-patient-followup .patient-followup-note {
     margin-top: 16px;
   }
 }
+
+/* Patient Health File subpages: medical information and care timeline */
+html:root body.page-patient-medical .patient-medical-main,
+html:root body.page-patient-timeline .patient-timeline-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 32px 32px;
+}
+html:root body.page-patient-medical .patient-subpage-heading,
+html:root body.page-patient-timeline .patient-subpage-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+html:root body.page-patient-medical .patient-subpage-back,
+html:root body.page-patient-timeline .patient-subpage-back {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  color: var(--color-secondary);
+  font-size: 13px;
+  text-decoration: none;
+}
+html:root body.page-patient-medical .patient-subpage-back:hover,
+html:root body.page-patient-timeline .patient-subpage-back:hover { text-decoration: underline; }
+html:root body.page-patient-medical .patient-subpage-heading h2,
+html:root body.page-patient-timeline .patient-subpage-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+html:root body.page-patient-medical .patient-subpage-heading p,
+html:root body.page-patient-timeline .patient-subpage-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+html:root body.page-patient-medical .patient-subpage-identity,
+html:root body.page-patient-timeline .patient-subpage-identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 66px;
+  padding: 14px 18px;
+  white-space: normal;
+}
+html:root body.page-patient-medical .patient-subpage-identity > div,
+html:root body.page-patient-timeline .patient-subpage-identity > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+html:root body.page-patient-medical .patient-subpage-identity strong,
+html:root body.page-patient-timeline .patient-subpage-identity strong {
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+html:root body.page-patient-medical .patient-subpage-identity small,
+html:root body.page-patient-timeline .patient-subpage-identity small,
+html:root body.page-patient-medical .patient-subpage-identity > span,
+html:root body.page-patient-timeline .patient-subpage-identity > span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+html:root body.page-patient-medical .patient-medical-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+}
+html:root body.page-patient-medical .medical-card {
+  min-width: 0;
+  min-height: 250px;
+  padding: 18px;
+  white-space: normal;
+}
+html:root body.page-patient-medical .medical-card-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+html:root body.page-patient-medical .medical-card-heading p {
+  margin: 5px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+html:root body.page-patient-medical .medical-history-list {
+  margin: 14px 0 0;
+}
+html:root body.page-patient-medical .medical-history-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(120px, 1.15fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 1px solid var(--color-border);
+}
+html:root body.page-patient-medical .medical-history-row:last-child { border-bottom: 0; }
+html:root body.page-patient-medical .medical-history-row dt {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+html:root body.page-patient-medical .medical-history-row dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+html:root body.page-patient-medical .medical-empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 158px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--color-bg);
+}
+html:root body.page-patient-medical .medical-empty-state[hidden] { display: none; }
+html:root body.page-patient-medical .medical-empty-state strong {
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+html:root body.page-patient-medical .medical-empty-state p {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+html:root body.page-patient-medical .medical-condition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+html:root body.page-patient-medical .medical-condition-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+html:root body.page-patient-medical .medical-condition-row strong { font-size: 13px; }
+html:root body.page-patient-medical .medical-condition-row p {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+html:root body.page-patient-medical .medical-condition-status,
+html:root body.page-patient-medical .allergy-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--ice);
+  color: var(--color-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+html:root body.page-patient-medical .medications-card { min-height: 280px; }
+html:root body.page-patient-medical .medical-table-wrap {
+  width: 100%;
+  margin-top: 16px;
+  overflow-x: auto;
+}
+html:root body.page-patient-medical .medical-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+html:root body.page-patient-medical .medical-table th {
+  padding: 10px;
+  background: var(--ice);
+  color: var(--color-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+html:root body.page-patient-medical .medical-table th:first-child { border-radius: 6px 0 0 6px; }
+html:root body.page-patient-medical .medical-table th:last-child { border-radius: 0 6px 6px 0; }
+html:root body.page-patient-medical .medical-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+html:root body.page-patient-medical .allergies-card { min-height: 280px; }
+html:root body.page-patient-medical .allergy-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+html:root body.page-patient-medical .allergy-tag { background: var(--ice); }
+html:root body.page-patient-medical .medical-caution {
+  margin: 18px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Timeline subpage */
+html:root body.page-patient-timeline .patient-timeline-card {
+  min-width: 0;
+  padding: 20px;
+  white-space: normal;
+}
+html:root body.page-patient-timeline .patient-timeline-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+html:root body.page-patient-timeline .patient-timeline-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 650;
+}
+html:root body.page-patient-timeline .patient-timeline-heading p {
+  margin: 5px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+html:root body.page-patient-timeline .timeline-count {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--ice);
+  color: var(--color-secondary);
+  font-size: 11px;
+}
+html:root body.page-patient-timeline .patient-timeline-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html:root body.page-patient-timeline .patient-timeline-list::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 102px;
+  width: 1px;
+  background: var(--color-border);
+}
+html:root body.page-patient-timeline .patient-timeline-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+html:root body.page-patient-timeline .patient-timeline-row:last-child { border-bottom: 0; }
+html:root body.page-patient-timeline .patient-timeline-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 58px;
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--ice);
+  color: var(--color-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+html:root body.page-patient-timeline .patient-timeline-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-secondary);
+}
+html:root body.page-patient-timeline .patient-timeline-marker svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html:root body.page-patient-timeline .patient-timeline-copy { min-width: 0; }
+html:root body.page-patient-timeline .patient-timeline-copy h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+html:root body.page-patient-timeline .patient-timeline-copy p {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+html:root body.page-patient-timeline .timeline-empty {
+  margin: 16px 0 0;
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+html:root body.page-patient-timeline .timeline-empty[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  html:root body.page-patient-medical .patient-medical-grid { grid-template-columns: minmax(0, 1fr); }
+  html:root body.page-patient-medical .medical-card { min-height: 0; }
+}
+@media (max-width: 560px) {
+  html:root body.page-patient-medical .patient-medical-main,
+  html:root body.page-patient-timeline .patient-timeline-main { gap: 14px; padding: 16px; }
+  html:root body.page-patient-medical .patient-subpage-heading h2,
+  html:root body.page-patient-timeline .patient-subpage-heading h2 { font-size: 22px; }
+  html:root body.page-patient-medical .patient-subpage-identity,
+  html:root body.page-patient-timeline .patient-subpage-identity { align-items: flex-start; flex-direction: column; gap: 6px; }
+  html:root body.page-patient-medical .medical-card { padding: 16px; }
+  html:root body.page-patient-medical .medical-history-row { grid-template-columns: minmax(100px, 1fr) minmax(100px, 1fr); gap: 8px; }
+  html:root body.page-patient-medical .medical-table { min-width: 560px; }
+  html:root body.page-patient-timeline .patient-timeline-card { padding: 16px; }
+  html:root body.page-patient-timeline .patient-timeline-list::before { left: 86px; }
+  html:root body.page-patient-timeline .patient-timeline-row { grid-template-columns: 60px 28px minmax(0, 1fr); gap: 10px; padding: 12px 2px; }
+  html:root body.page-patient-timeline .patient-timeline-marker { width: 28px; height: 28px; }
+  html:root body.page-patient-timeline .patient-timeline-date { min-width: 54px; font-size: 10px; }
+}
+
+/* Patient Health File cards: match the doctor's overview hover lift */
+html:root body:has(.health-file-tabs) .patient-identity-card,
+html:root body:has(.health-file-tabs) .health-information-card,
+html:root body:has(.health-file-tabs) .health-documents-card,
+html:root body:has(.health-file-tabs) .health-timeline-card,
+html:root body.page-patient-medical .patient-subpage-identity,
+html:root body.page-patient-medical .medical-card,
+html:root body.page-patient-timeline .patient-subpage-identity,
+html:root body.page-patient-timeline .patient-timeline-card,
+html:root body.page-patient-followup .patient-followup-identity,
+html:root body.page-patient-followup .patient-followup-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+html:root body:has(.health-file-tabs) .patient-identity-card:hover,
+html:root body:has(.health-file-tabs) .health-information-card:hover,
+html:root body:has(.health-file-tabs) .health-documents-card:hover,
+html:root body:has(.health-file-tabs) .health-timeline-card:hover,
+html:root body.page-patient-medical .patient-subpage-identity:hover,
+html:root body.page-patient-medical .medical-card:hover,
+html:root body.page-patient-timeline .patient-subpage-identity:hover,
+html:root body.page-patient-timeline .patient-timeline-card:hover,
+html:root body.page-patient-followup .patient-followup-identity:hover,
+html:root body.page-patient-followup .patient-followup-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(20, 55, 75, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body:has(.health-file-tabs) .patient-identity-card,
+  html:root body:has(.health-file-tabs) .health-information-card,
+  html:root body:has(.health-file-tabs) .health-documents-card,
+  html:root body:has(.health-file-tabs) .health-timeline-card,
+  html:root body.page-patient-medical .patient-subpage-identity,
+  html:root body.page-patient-medical .medical-card,
+  html:root body.page-patient-timeline .patient-subpage-identity,
+  html:root body.page-patient-timeline .patient-timeline-card,
+  html:root body.page-patient-followup .patient-followup-identity,
+  html:root body.page-patient-followup .patient-followup-card {
+    transition: none;
+  }
+  html:root body:has(.health-file-tabs) .patient-identity-card:hover,
+  html:root body:has(.health-file-tabs) .health-information-card:hover,
+  html:root body:has(.health-file-tabs) .health-documents-card:hover,
+  html:root body:has(.health-file-tabs) .health-timeline-card:hover,
+  html:root body.page-patient-medical .patient-subpage-identity:hover,
+  html:root body.page-patient-medical .medical-card:hover,
+  html:root body.page-patient-timeline .patient-subpage-identity:hover,
+  html:root body.page-patient-timeline .patient-timeline-card:hover,
+  html:root body.page-patient-followup .patient-followup-identity:hover,
+  html:root body.page-patient-followup .patient-followup-card:hover {
+    transform: none;
+  }
+}
