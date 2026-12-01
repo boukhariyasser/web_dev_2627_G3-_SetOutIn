@@ -3690,7 +3690,7 @@ body.page-visits:where(:not(:has(.app-shell, .auth-layout, .site-header)))
 }
 
 body:where(:not(:has(.app-shell, .auth-layout, .site-header))) .visits-history {
-  min-height: 540px;
+  min-height: 0;
 }
 
 body:where(:not(:has(.app-shell, .auth-layout, .site-header)))

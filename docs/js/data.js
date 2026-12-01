@@ -31,6 +31,15 @@ const siteData = {
     { id: "SH-00127", name: "Meriem Ali" }
   ],
 
+  // Fictional demonstration-only health summaries used to make the patient
+  // Health File screens visible before a backend is connected.
+  medicalRecords: {
+    "SH-00124": { medicalHistory: "Seasonal asthma", surgicalHistory: "None reported", familyHistory: "Not provided", bloodGroup: "O+", medicalNotes: "Uses a rescue inhaler as needed.", conditions: [{ name: "Asthma", date: "2024-03-12", status: "Active", notes: "Seasonal symptoms" }], medications: [{ name: "Salbutamol inhaler", dose: "As prescribed", frequency: "As needed", status: "Current" }], allergies: ["Pollen"] },
+    "SH-00125": { medicalHistory: "No history recorded", surgicalHistory: "None reported", familyHistory: "Not provided", bloodGroup: "A+", medicalNotes: "Cardiology referral review in progress.", conditions: [{ name: "Cardiology review", date: "2026-10-23", status: "Under review", notes: "Follow-up with receiving clinic" }], medications: [], allergies: [] },
+    "SH-00126": { medicalHistory: "No history recorded", surgicalHistory: "None reported", familyHistory: "Not provided", bloodGroup: "B+", medicalNotes: "Imaging request is being handled by the receiving clinic.", conditions: [{ name: "Imaging request", date: "2026-10-24", status: "In progress", notes: "Awaiting clinic update" }], medications: [], allergies: ["Not provided"] },
+    "SH-00127": { medicalHistory: "No history recorded", surgicalHistory: "None reported", familyHistory: "Not provided", bloodGroup: "AB+", medicalNotes: "Routine follow-up summary available.", conditions: [], medications: [{ name: "Medication review", dose: "See care team", frequency: "Not specified", status: "Review requested" }], allergies: [] },
+  },
+
   encounterTypes: [
     "Follow-up consultation",
     "Consultation",
@@ -53,13 +62,27 @@ const siteData = {
     { id: "ENC-00318", patientId: "SH-00124", type: "Follow-up consultation", date: "2026-11-02", time: "10:30", location: "Shifaa partner clinic", referralId: "REF-00124", doctor: "Dr. Samir Bensaid", status: "completed", summary: "Follow-up after specialist assessment." },
     { id: "ENC-00317", patientId: "SH-00124", type: "Referral review",       date: "2026-10-24", time: "11:00", location: "Receiving clinic",      referralId: "REF-00124", doctor: "Dr. Samir Bensaid", status: "completed", summary: "Referral reviewed by the receiving clinic." },
     { id: "ENC-00316", patientId: "SH-00124", type: "Routine consultation",  date: "2026-10-20", time: "09:30", location: "Your clinic",           referralId: "",          doctor: "Dr. Samir Bensaid", status: "completed", summary: "Routine check-up." },
-    { id: "ENC-00315", patientId: "SH-00124", type: "Consultation",          date: "2026-09-15", time: "14:00", location: "Your clinic",           referralId: "",          doctor: "Dr. Samir Bensaid", status: "completed", summary: "Initial consultation." }
+    { id: "ENC-00315", patientId: "SH-00124", type: "Consultation",          date: "2026-09-15", time: "14:00", location: "Your clinic",           referralId: "",          doctor: "Dr. Samir Bensaid", status: "completed", summary: "Initial consultation." },
+    { id: "ENC-00314", patientId: "SH-00125", type: "Referral review",       date: "2026-10-23", time: "11:00", location: "Receiving clinic",      referralId: "REF-00125", doctor: "Dr. Nadia Saidi", status: "completed", summary: "Receiving clinic accepted the referral." },
+    { id: "ENC-00313", patientId: "SH-00125", type: "Follow-up consultation",date: "2026-09-18", time: "09:30", location: "Your clinic",           referralId: "",          doctor: "Dr. Samir Bensaid", status: "completed", summary: "Routine follow-up." },
+    { id: "ENC-00312", patientId: "SH-00126", type: "Consultation",          date: "2026-11-02", time: "14:15", location: "Shifaa partner clinic", referralId: "REF-00126", doctor: "Dr. Samir Bensaid", status: "completed", summary: "Consultation recorded." },
+    { id: "ENC-00311", patientId: "SH-00126", type: "Imaging review",        date: "2026-10-24", time: "10:00", location: "Receiving clinic",      referralId: "REF-00126", doctor: "Dr. Amine", status: "completed", summary: "Imaging referral reviewed." },
+    { id: "ENC-00310", patientId: "SH-00126", type: "Initial consultation", date: "2026-09-12", time: "13:30", location: "Your clinic",           referralId: "",          doctor: "Dr. Samir Bensaid", status: "completed", summary: "Initial consultation." },
+    { id: "ENC-00309", patientId: "SH-00127", type: "Consultation",          date: "2026-11-02", time: "15:00", location: "Shifaa partner clinic", referralId: "",          doctor: "Dr. Samir Bensaid", status: "completed", summary: "Consultation recorded." },
+    { id: "ENC-00308", patientId: "SH-00127", type: "Follow-up consultation",date: "2026-10-21", time: "10:30", location: "Your clinic",           referralId: "",          doctor: "Dr. Samir Bensaid", status: "completed", summary: "Follow-up after referral completion." },
+    { id: "ENC-00307", patientId: "SH-00127", type: "Initial consultation", date: "2026-09-20", time: "15:30", location: "Your clinic",           referralId: "",          doctor: "Dr. Samir Bensaid", status: "completed", summary: "Initial consultation." }
   ],
 
   documents: [
     { id: 1, patientId: "SH-00124", name: "Consultation summary", type: "PDF", uploaded: "2026-10-22", available: true },
     { id: 2, patientId: "SH-00124", name: "Referral document",    type: "PDF", uploaded: "2026-10-22", available: true },
-    { id: 3, patientId: "SH-00124", name: "Lab report",           type: "PDF", uploaded: null,         available: false }
+    { id: 3, patientId: "SH-00124", name: "Lab report",           type: "PDF", uploaded: null,         available: false },
+    { id: 4, patientId: "SH-00125", name: "Referral summary", type: "PDF", uploaded: "2026-10-23", available: true },
+    { id: 5, patientId: "SH-00125", name: "Cardiology notes", type: "PDF", uploaded: null, available: false },
+    { id: 6, patientId: "SH-00126", name: "Imaging referral", type: "PDF", uploaded: "2026-10-24", available: true },
+    { id: 7, patientId: "SH-00126", name: "Imaging report", type: "PDF", uploaded: null, available: false },
+    { id: 8, patientId: "SH-00127", name: "Consultation summary", type: "PDF", uploaded: "2026-10-21", available: true },
+    { id: 9, patientId: "SH-00127", name: "Follow-up plan", type: "PDF", uploaded: "2026-10-21", available: true }
   ],
 
   visits: [
@@ -68,6 +91,14 @@ const siteData = {
     { id: 3, patientId: 4, date: "2026-11-02", time: "14:15", type: "Consultation",    doctor: "Dr. Samir Bensaid" },
     { id: 4, patientId: 5, date: "2026-11-02", time: "15:00", type: "Consultation",    doctor: "Dr. Samir Bensaid" },
     { id: 5, patientId: 3, date: "2026-11-02", time: "16:30", type: "Follow-up",       doctor: "Dr. Samir Bensaid" },
+    { id: 6, patientId: 2, date: "2026-10-20", time: "09:30", type: "Routine consultation", doctor: "Dr. Samir Bensaid" },
+    { id: 7, patientId: 2, date: "2026-09-15", time: "14:00", type: "Initial consultation", doctor: "Dr. Samir Bensaid" },
+    { id: 8, patientId: 3, date: "2026-10-23", time: "11:00", type: "Referral review", doctor: "Dr. Nadia Saidi" },
+    { id: 9, patientId: 3, date: "2026-09-18", time: "09:30", type: "Follow-up consultation", doctor: "Dr. Samir Bensaid" },
+    { id: 10, patientId: 4, date: "2026-10-24", time: "10:00", type: "Imaging review", doctor: "Dr. Amine" },
+    { id: 11, patientId: 4, date: "2026-09-12", time: "13:30", type: "Initial consultation", doctor: "Dr. Samir Bensaid" },
+    { id: 12, patientId: 5, date: "2026-10-21", time: "10:30", type: "Follow-up consultation", doctor: "Dr. Samir Bensaid" },
+    { id: 13, patientId: 5, date: "2026-09-20", time: "15:30", type: "Initial consultation", doctor: "Dr. Samir Bensaid" },
   ],
 
   // followUps (capital U): follow-up tasks of the doctor page
