@@ -10691,3 +10691,57 @@ html:root body.page-notifications:has(.notifications-panel)
   .notification__time {
   margin-top: 0.25rem;
 }
+/* Let the notification panel fit its contents */
+html:root body.page-notifications:has(.notifications-panel)
+  .notifications-panel {
+  height: auto;
+  min-height: 0;
+  padding-bottom: 1rem;
+  overflow: visible;
+}
+
+/* Give every notification, including the first, the same compact spacing */
+html:root body.page-notifications:has(.notifications-panel)
+  .notification,
+html:root body.page-notifications:has(.notifications-panel)
+  .notification:first-child {
+  height: auto;
+  min-height: 0;
+  padding: 0.75rem 0;
+}
+
+/* Keep icons centered within each row */
+html:root body.page-notifications:has(.notifications-panel)
+  .notification__content {
+  align-items: center;
+  padding-top: 0;
+}
+
+/* Tighten the description and timestamp spacing */
+html:root body.page-notifications:has(.notifications-panel)
+  .notification__description,
+html:root body.page-notifications:has(.notifications-panel)
+  .notification__time {
+  margin-top: 0.25rem;
+}
+
+/* Keep each filter button the same width when selected or unselected */
+html:root body.page-notifications:has(.notifications-panel)
+  .notifications-panel__filters .notifications-panel__filter:first-child {
+  flex: 0 0 var(--notification-filter-all-width);
+  width: var(--notification-filter-all-width);
+  box-sizing: border-box;
+}
+
+html:root body.page-notifications:has(.notifications-panel)
+  .notifications-panel__filters .notifications-panel__filter:nth-child(2) {
+  flex: 0 0 var(--notification-filter-unread-width);
+  width: var(--notification-filter-unread-width);
+  box-sizing: border-box;
+}
+
+/* Prevent the pressed button from shifting down */
+html:root body.page-notifications:has(.notifications-panel)
+  .notifications-panel__filter:active {
+  transform: none;
+}
