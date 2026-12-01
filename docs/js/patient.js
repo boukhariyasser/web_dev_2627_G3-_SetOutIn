@@ -1,7 +1,8 @@
 "use strict";
 
 // ---- Who is the patient? (login session, or Ahmed for the demo) ----
-const patient = getCurrentPatient();
+const sessionUser = getCurrentUser();
+const patient = sessionUser && sessionUser.role === "patient" ? sessionUser : findById(siteData.accounts, 2);
 showUserName(patient);
 
 // ---- Select once ----
@@ -32,7 +33,16 @@ function renderReferral() {
   const latest = siteData.referrals
     .filter((r) => r.patientId === patient.id)
     .sort((a, b) => b.updated.localeCompare(a.updated))[0];
-  if (!latest) return;
+  if (!latest) {
+    // New account: replace the demo placeholder text with an honest empty state.
+    document.querySelector("#referral-title").textContent = "No active referral";
+    referralDescription.textContent = "When your doctor sends a referral, its progress will appear here.";
+    referralNext.textContent = "Nothing is needed from you right now.";
+    referralStatus.hidden = true;
+    document.querySelector(".patient-referral__main .button").hidden = true;
+    document.querySelector(".patient-care-loop").hidden = true;
+    return;
+  }
 
   const text = REFERRAL_TEXT[latest.status];
   referralDescription.textContent = text.description;
@@ -50,7 +60,11 @@ function renderLatestVisit() {
   const latest = siteData.visits
     .filter((v) => v.patientId === patient.id)
     .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))[0];
-  if (!latest) return;
+  if (!latest) {
+    document.querySelector(".patient-visit__details").hidden = true;
+    visitDoctor.textContent = "No visits recorded yet.";
+    return;
+  }
 
   const { day, month } = dateParts(latest.date);
   visitDate.dateTime = latest.date;

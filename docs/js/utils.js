@@ -110,9 +110,9 @@ function showUserName(user) {
       name.textContent = user.name;
       return;
     }
-    const caret = button.querySelector("span[aria-hidden='true']") || button.querySelector("span:last-child");
+    const arrow = button.querySelector("svg") || button.querySelector("span[aria-hidden='true']") || button.querySelector("span:last-child");
     button.replaceChildren(document.createTextNode(`${user.name} `));
-    if (caret) button.append(caret);
+    if (arrow) button.append(arrow);
   });
 }
 
