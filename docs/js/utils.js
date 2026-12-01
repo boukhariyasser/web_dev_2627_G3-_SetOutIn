@@ -123,3 +123,9 @@ function findEncounter(id) {
         return e.id === id;
     });
 }
+
+function statusBadge(label, modifier) {
+    const s = el("span", "status status--" + modifier);
+    s.append(el("span", "status__dot"), label);
+    return s;
+}

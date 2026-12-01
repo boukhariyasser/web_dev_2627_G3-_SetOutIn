@@ -14,7 +14,7 @@
     const li = el("li", "visits-item");
 
     const when = el("div", "visits-item__when");
-    const parts = formatDayMonth(enc.date);
+    const parts = formatShortDate(enc.date);
     when.append(el("span", "", parts), el("strong", "", enc.time));
 
     const details = el("div", "visits-item__details");
