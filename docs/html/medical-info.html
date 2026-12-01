@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Medical information — Shifaa Patient Space</title>
+  <link rel="icon" href="../../assets/Shifaa-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles_unified.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/medical-info.js" defer></script>
+</head>
+<body class="page-patient-medical">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 4.2-8.8 10.1-8.8 10.1S3.2 12.9 3.2 8.7A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6zM14 3.5V8h4.5M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-referral" viewBox="0 0 24 24"><path d="M4 7h5l3 10h8"/><path d="m16 13 4 4-4 4"/><path d="m8 4 2 3-3 3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 14l2.1 2.1 5-5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.4a7 7 0 0 1 14 0V21"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.3 1.2-2 1.6-2 3M12 17.4v.1"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><a href="patient.html"><img src="../../assets/Shifaa.png" alt="Shifaa"></a></div>
+      <div class="workspace-label">PATIENT SPACE</div><div class="sidebar-divider"></div>
+      <nav class="primary-nav" aria-label="Patient navigation">
+        <a class="nav-link" href="patient.html"><svg class="nav-icon"><use href="#i-heart"/></svg><span>Overview</span></a>
+        <a class="nav-link active" href="myhealthfile.html" aria-current="page"><svg class="nav-icon"><use href="#i-file"/></svg><span>Health File</span></a>
+        <a class="nav-link" href="patient-referrals.html"><svg class="nav-icon"><use href="#i-referral"/></svg><span>Referrals</span></a>
+        <a class="nav-link" href="my-visits.html"><svg class="nav-icon"><use href="#i-calendar"/></svg><span>Appointments</span></a>
+        <a class="nav-link" href="notifpat.html"><svg class="nav-icon"><use href="#i-bell"/></svg><span>Notifications</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-divider"></div><a class="nav-link profile-link" href="patient-profile.html"><svg class="nav-icon"><use href="#i-user"/></svg><span>Profile &amp; settings</span></a></div>
+      <div class="sidebar-foot">Your care, connected.</div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><h1 class="topbar-title">Health File</h1><div class="topbar-tools"><button class="help-button" type="button" aria-label="Help"><svg><use href="#i-help"/></svg></button><button class="account-button" type="button"><span id="header-patient-name">Ahmed Benali</span> <span aria-hidden="true">⌄</span></button></div></header>
+      <main class="main-content patient-medical-main">
+        <header class="patient-subpage-heading"><a class="patient-subpage-back" href="myhealthfile.html">← Back to health file</a><h2>Medical information</h2><p>A clear summary of the health information currently recorded in your file.</p></header>
+        <section class="panel patient-subpage-identity" aria-label="Patient information"><div><strong id="patient-name">Ahmed Benali</strong><small>SHIFAA Patient ID: <span id="patient-code">SH-00124</span></small></div><span>Your personal health information</span></section>
+        <div class="patient-medical-grid">
+          <section class="panel medical-card medical-history-card" aria-labelledby="medical-history-title">
+            <header class="medical-card-heading"><h2 id="medical-history-title">Medical history</h2><p>Background information in your health record.</p></header>
+            <dl class="medical-history-list">
+              <div class="medical-history-row"><dt>Medical history</dt><dd id="medical-history">Not recorded</dd></div>
+              <div class="medical-history-row"><dt>Surgical history</dt><dd id="surgical-history">Not recorded</dd></div>
+              <div class="medical-history-row"><dt>Family history</dt><dd id="family-history">Not recorded</dd></div>
+              <div class="medical-history-row"><dt>Blood group</dt><dd id="blood-group">Not recorded</dd></div>
+            </dl>
+          </section>
+          <section class="panel medical-card conditions-card" aria-labelledby="conditions-title">
+            <header class="medical-card-heading"><h2 id="conditions-title">Conditions &amp; diagnoses</h2><p>Conditions documented by your healthcare provider.</p></header>
+            <div class="medical-empty-state" id="conditions-empty"><strong>No condition details recorded</strong><p>When a condition is documented, it will appear here with its recorded date and status.</p></div>
+            <ul class="medical-condition-list" id="condition-list" aria-live="polite"></ul>
+          </section>
+          <section class="panel medical-card medications-card" aria-labelledby="medications-title">
+            <header class="medical-card-heading"><h2 id="medications-title">Medications</h2><p>Current and previous medication details.</p></header>
+            <div class="medical-table-wrap"><table class="medical-table"><thead><tr><th scope="col">Medication</th><th scope="col">Dose</th><th scope="col">Frequency</th><th scope="col">Status</th></tr></thead><tbody id="medication-list"><tr><td colspan="4">No medication details are currently displayed in your health file.</td></tr></tbody></table></div>
+          </section>
+          <section class="panel medical-card allergies-card" aria-labelledby="allergies-title">
+            <header class="medical-card-heading"><h2 id="allergies-title">Allergies &amp; reactions</h2></header>
+            <div id="allergy-tags" class="allergy-tags"><span class="allergy-tag">Not recorded</span></div>
+            <p class="medical-caution" id="allergy-caution">Not recorded does not mean that no allergies are present. Ask your healthcare provider to update this information.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
