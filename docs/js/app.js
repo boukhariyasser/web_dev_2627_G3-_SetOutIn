@@ -152,7 +152,7 @@
   });
 
   /* ---------- Referral details dialog ---------- */
-  function openReferral(ref) {
+  function openReferral(ref, receiver) {
     if (!dialog) return;
     const details = {
       'REF-00124': ['Specialist Referral', 'Specialist assessment. Created 22 October 2026. The receiving doctor has been notified and a response is pending.', 'Awaiting response'],
@@ -168,9 +168,19 @@
     document.getElementById('dialogTitle').textContent = item[0];
     document.getElementById('dialogDescription').textContent = item[1];
     document.getElementById('dialogStatus').textContent = item[2];
+    const receiverEl = document.getElementById('dialogReceiver');
+    if (receiverEl && receiver) receiverEl.textContent = receiver;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else notify(`${ref}: ${item[2]}`);
   }
+  // One listener for every "Open" button (event delegation), also for rows added later
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.table-action[data-ref]');
+    if (!button) return;
+    const row = button.closest('.doctor-row');
+    const receiver = row ? row.querySelector('span').textContent : '';
+    openReferral(button.dataset.ref, receiver);
+  });
   if (dialog) {
     document.getElementById('dialogDone').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
