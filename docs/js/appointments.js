@@ -167,16 +167,19 @@ function moveMonth(offset) {
   render();
 }
 
-$("#record-button").addEventListener("click", () => {
+$("#record-button")?.addEventListener("click", () => {
+  if (!encounterForm || !encounterDialog) return;
+
   encounterForm.elements.date.value = isoDate(selectedDate);
   encounterForm.elements.time.value = "09:00";
   encounterDialog.showModal();
 });
-$("#close-dialog").addEventListener("click", () => encounterDialog.close());
-$("#cancel-dialog").addEventListener("click", () => encounterDialog.close());
-$("#close-detail").addEventListener("click", () => detailDialog.close());
 
-encounterForm.addEventListener("submit", (event) => {
+$("#close-dialog")?.addEventListener("click", () => encounterDialog?.close());
+$("#cancel-dialog")?.addEventListener("click", () => encounterDialog?.close());
+$("#close-detail")?.addEventListener("click", () => detailDialog?.close());
+
+encounterForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!encounterForm.reportValidity()) return;
   const values = new FormData(encounterForm);
