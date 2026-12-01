@@ -10769,3 +10769,37 @@ html:root body.page-notifications:has(.notifications-panel)
   box-sizing: border-box;
   padding-inline: var(--space-4);
 }
+/* Keep workspace pages within the viewport */
+html:root:has(.dashboard, .app-shell),
+html:root:has(.dashboard, .app-shell) body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html:root body:has(.dashboard, .app-shell) .dashboard,
+html:root body:has(.dashboard, .app-shell) .app-shell {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html:root body:has(.dashboard, .app-shell) .workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+html:root body:has(.dashboard, .app-shell) .topbar {
+  flex: 0 0 var(--u-topbar);
+}
+
+html:root body:has(.dashboard, .app-shell) .main,
+html:root body:has(.dashboard, .app-shell) .main-content {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  overflow-y: auto;
+}
