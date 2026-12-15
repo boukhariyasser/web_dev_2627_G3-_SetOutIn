@@ -12259,3 +12259,48 @@ body:where(:has(.auth-layout)) .auth-card.is-switching .patient-fields:not([hidd
     transition: none !important;
   }
 }
+/* Fluid type and overflow safeguards shared by every page. */
+html {
+  font-size: clamp(15px, 0.25vw + 14px, 17px);
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-wrap: anywhere;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+input, select, textarea, button {
+  max-width: 100%;
+  font: inherit;
+}
+
+.profile-signout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-top: 1rem;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  html:root body:has(.app-shell, .dashboard) .workspace,
+  html:root body:has(.app-shell, .dashboard) .main-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  html:root body:has(.app-shell, .dashboard) .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html:root body:has(.app-shell, .dashboard) .settings-card,
+  html:root body:has(.app-shell, .dashboard) .security-card {
+    min-width: 0;
+  }
+}

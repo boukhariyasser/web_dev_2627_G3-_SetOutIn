@@ -164,15 +164,16 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) guardPage(); });
   if (user?.role === "doctor") siteData.currentDoctor = user.name;
 })();
 
-// ---- "Sign out" link, added to every sidebar ----
+// ---- Sign out action on the profile page ----
 document.addEventListener("DOMContentLoaded", () => {
-  const footer = document.querySelector(".sidebar__footer");
-  if (!footer || !getCurrentUser()) return;
+  const profile = document.querySelector("[data-page$='-profile'] .settings-layout");
+  if (!profile || !getCurrentUser()) return;
   const link = document.createElement("a");
   link.href = "login.html";
-  link.className = "sidebar__link";
-  link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/></svg><span>Sign out</span>';
+  link.className = "button button-secondary profile-signout";
+  link.textContent = "Sign out";
   link.addEventListener("click", signOut);
-  footer.insertBefore(link, footer.querySelector(".sidebar__brand"));
+  const securityCard = profile.querySelector(".security-card");
+  (securityCard || profile).append(link);
 });
 
